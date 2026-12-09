@@ -79,3 +79,59 @@ def test_monitoring_recent_and_drift(client, sample_run):
     assert len(rows) == 50 and {"probability", "latency_ms", "actual"} <= set(rows[0])
     drift = client.get("/monitoring/drift").json()
     assert drift["n_current"] >= 100 and "features" in drift and "dataset_drift" in drift
+
+def test_predict_explains_itself(client, sample_run):
+    """Every single prediction comes with readable reasons; impacts are probability changes."""
+    body = client.post("/predict", json=sample_run).json()
+    factors = body["top_factors"]
+    assert 1 <= len(factors) <= 5
+    for f in factors:
+        assert {"factor", "title", "detail", "impact", "effect"} <= set(f)
+        assert -1 <= f["impact"] <= 1 and f["detail"]
+    impacts = [abs(f["impact"]) for f in factors]
+    assert impacts == sorted(impacts, reverse=True)
+    assert "top_factors" not in client.post("/predict?explain=false", json=sample_run).json()
+
+
+def test_history_keys_match_between_csv_and_api():
+    """Workflow ids are ints when read from CSV and strings in API requests: both must hit the same history."""
+    from cicd_predictor.features import HistoryStore
+    h = HistoryStore()
+    h.update("org/r", 12345, "dev", "2025-01-01T00:00:00Z", True)
+    assert h.features("org/r", "12345", "dev", "2025-01-02T00:00:00Z")["wf_prev_failed"] == 1
+    old = HistoryStore(wf={("org/r", 7): [1.0]}, wf_streak={("org/r", 7): 1})
+    assert old.normalize_keys().features("org/r", "7", "x", "2025-01-01T00:00:00Z")["wf_fail_streak"] == 1
+
+
+def test_predict_uses_shap_and_adds_up(client, sample_run, trained):
+    """With SHAP, starting point + all contributions = the predicted probability."""
+    import pandas as pd
+
+    from cicd_predictor.api.main import RunRequest, state, to_frame
+    from cicd_predictor.explain import shap_contributions
+    body = client.post("/predict", json=sample_run).json()
+    assert body["explanation_method"] == "shap"
+    X = to_frame([RunRequest(**sample_run)])
+    contrib, base = shap_contributions(state.bundle, X, background=state.background)
+    p = state.bundle.predict_proba(X)[0]
+    assert abs(base + contrib.iloc[0].sum() - p) < 0.02
+    assert isinstance(contrib, pd.DataFrame)
+
+
+def test_model_importance(client):
+    body = client.get("/model/importance").json()
+    feats = body["features"]
+    assert feats and abs(sum(f["share"] for f in feats) - 1) < 0.01
+    assert all(f["label"] for f in feats)
+
+
+def test_explanations_work_without_shap(client, sample_run, monkeypatch):
+    """SHAP_ENABLED=0 (small hosts) falls back to the what-if method with the same response shape."""
+    from cicd_predictor.api.main import state
+    monkeypatch.setenv("SHAP_ENABLED", "0")
+    body = client.post("/predict", json=sample_run).json()
+    assert body["explanation_method"] == "what-if" and body["top_factors"]
+    state.importance = {}
+    imp = client.get("/model/importance").json()
+    assert "what-if" in imp["method"] and abs(sum(f["share"] for f in imp["features"]) - 1) < 0.01
+    state.importance = {}
