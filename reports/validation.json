@@ -1,0 +1,8 @@
+{
+  "rows": 53838,
+  "failure_rate": 0.0843,
+  "repos": 22,
+  "start": "2025-02-24T12:58:46Z",
+  "end": "2026-02-28T23:22:21Z",
+  "duplicate_sha_runs": 13877
+}

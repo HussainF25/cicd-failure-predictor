@@ -1,0 +1,26 @@
+data:
+  raw_path: data/raw/runs.csv
+  processed_path: data/processed/features.parquet
+  reference_path: data/reference/reference.parquet
+  synthetic_n_runs: 12000
+  seed: 42
+split:
+  test_fraction: 0.2        # last 20% of runs by time = test set (time-based split, no leakage)
+train:
+  models: [logistic_regression, random_forest, xgboost, lightgbm]
+  primary_metric: pr_auc
+  threshold: 0.5
+gate:                        # promotion gate used by the feedback loop
+  min_pr_auc: 0.45
+  min_f1: 0.45
+  min_improvement: 0.0       # candidate must be >= production on primary metric
+  max_p95_latency_ms: 50
+monitoring:
+  psi_warn: 0.1
+  psi_alert: 0.25
+  drift_feature_share: 0.3   # retrain if >30% of features drift at alert level
+  min_live_f1: 0.45
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: cicd-failure-predictor
+  registered_model: cicd-failure-predictor

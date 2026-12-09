@@ -1,0 +1,61 @@
+"""API tests: contract, validation errors, feedback loop endpoints, metrics."""
+import pytest
+from fastapi.testclient import TestClient
+
+
+@pytest.fixture(scope="module")
+def client(trained):
+    from cicd_predictor.api.main import app
+    with TestClient(app) as c:
+        yield c
+
+
+def test_health(client):
+    assert client.get("/health").json() == {"status": "ok", "model_loaded": True}
+
+
+def test_model_info(client):
+    info = client.get("/model").json()
+    assert {"model_name", "threshold", "metrics", "data_version"} <= set(info)
+
+
+def test_predict(client, sample_run):
+    r = client.post("/predict", json=sample_run)
+    assert r.status_code == 200
+    body = r.json()
+    assert 0 <= body["failure_probability"] <= 1
+    assert body["risk_level"] in {"low", "medium", "high"}
+    assert "prediction_id" in body
+
+
+def test_predict_from_changed_files(client, sample_run):
+    req = dict(sample_run, changed_files=["src/a.py", ".github/workflows/ci.yml", "requirements.txt"])
+    assert client.post("/predict", json=req).status_code == 200
+
+
+def test_predict_batch(client, sample_run):
+    r = client.post("/predict/batch", json=[sample_run, dict(sample_run, additions=5000)])
+    assert r.status_code == 200 and len(r.json()) == 2
+
+
+@pytest.mark.parametrize("patch", [{"additions": -1}, {"run_attempt": 0}, {"repo": None}])
+def test_invalid_input_rejected(client, sample_run, patch):
+    assert client.post("/predict", json=dict(sample_run, **patch)).status_code == 422
+
+
+def test_empty_batch_rejected(client):
+    assert client.post("/predict/batch", json=[]).status_code == 422
+
+
+def test_feedback_and_monitoring(client, sample_run):
+    pid = client.post("/predict", json=sample_run).json()["prediction_id"]
+    assert client.post("/feedback", json={"prediction_id": pid, "failed": True}).json() == {"updated": 1}
+    assert client.post("/feedback", json={"prediction_id": 10**9, "failed": True}).status_code == 404
+    s = client.get("/monitoring/summary").json()
+    assert s["n_predictions"] >= 1 and s["n_labeled"] >= 1 and "latency_p95_ms" in s
+
+
+def test_prometheus_metrics(client, sample_run):
+    client.post("/predict", json=sample_run)
+    text = client.get("/metrics").text
+    assert "predictions_total" in text and "prediction_latency_seconds" in text

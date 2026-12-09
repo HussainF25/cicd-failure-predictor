@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cicd-predictor"
+version = "0.1.0"
+description = "AI CI/CD Failure Predictor - MS Data Science capstone (Production AI & MLOps)"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = ["ignore::RuntimeWarning", "ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 140
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E731", "B008"]
+[tool.ruff.lint.per-file-ignores]
+"tests/conftest.py" = ["E402"]

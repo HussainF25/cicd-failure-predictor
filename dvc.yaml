@@ -1,0 +1,52 @@
+# Reproducible, versioned pipeline:  dvc repro
+# Data and model artifacts are tracked by DVC (hashes in dvc.lock), code by git.
+stages:
+  ingest:
+    cmd: python -m cicd_predictor.data.adapt_mendeley data/external/final_research_dataset_MASTER.csv --out data/raw/runs.csv --holdout-after 2026-03-01
+    deps:
+      - data/external/final_research_dataset_MASTER.csv
+      - src/cicd_predictor/data/adapt_mendeley.py
+    outs:
+      - data/raw/runs.csv
+      - data/incoming:
+          persist: true
+  validate:
+    cmd: python -m cicd_predictor.data.validate data/raw/runs.csv reports/validation.json
+    deps:
+      - data/raw/runs.csv
+      - src/cicd_predictor/data/validate.py
+    metrics:
+      - reports/validation.json:
+          cache: false
+  featurize:
+    cmd: python -m cicd_predictor.features data/raw/runs.csv data/processed/features.parquet
+    deps:
+      - data/raw/runs.csv
+      - reports/validation.json
+      - src/cicd_predictor/features.py
+    outs:
+      - data/processed/features.parquet
+  train:
+    cmd: python -m cicd_predictor.train --no-promote --tag dvc
+    deps:
+      - data/processed/features.parquet
+      - src/cicd_predictor/train.py
+      - src/cicd_predictor/model.py
+    params:
+      - split
+      - train
+    outs:
+      - models/candidate
+    metrics:
+      - reports/train_metrics.json:
+          cache: false
+    plots:
+      - reports/model_comparison.csv:
+          cache: false
+  promote:
+    cmd: python -m cicd_predictor.pipeline.promote
+    deps:
+      - models/candidate
+    params:
+      - gate
+    # models/production is small and tracked in git so the Docker image always ships the champion

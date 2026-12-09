@@ -1,0 +1,18 @@
+# One image for the API, the dashboard and the pipeline jobs.
+FROM python:3.12-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
+    MLFLOW_DISABLE_AGENT_HINT=1 CICD_ROOT=/app
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 curl && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY requirements.txt requirements-dev.txt ./
+RUN pip install -r requirements.txt streamlit plotly
+COPY pyproject.toml params.yaml ./
+COPY src ./src
+RUN pip install --no-deps -e .
+COPY dashboard ./dashboard
+COPY scripts ./scripts
+# models/ and data/ are mounted as volumes (docker-compose) or baked in by the CD pipeline
+COPY models ./models
+EXPOSE 8000 8501
+HEALTHCHECK --interval=30s --timeout=5s CMD curl -fs http://localhost:8000/health || exit 1
+CMD ["uvicorn", "cicd_predictor.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

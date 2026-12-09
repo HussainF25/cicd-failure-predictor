@@ -1,0 +1,59 @@
+name: Retrain (feedback loop)
+# Scheduled MLOps loop: collect fresh CI runs from GitHub -> validate -> drift/performance check
+# -> retrain -> promotion gate -> if promoted, open a PR with the new production model.
+# Needs a DVC remote holding data/raw (see README "DVC remote"); secrets: DVC remote credentials.
+on:
+  schedule:
+    - cron: "0 3 * * 1"   # Mondays 03:00 UTC
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Force retraining even without drift"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-dev.txt && pip install -e .
+      - name: Pull versioned data
+        env:
+          DAGSHUB_TOKEN: ${{ secrets.DAGSHUB_TOKEN }}
+        run: |
+          if [ -z "$DAGSHUB_TOKEN" ]; then echo "No DVC remote configured; skipping"; echo "SKIP=1" >> $GITHUB_ENV; exit 0; fi
+          dvc remote modify origin --local password "$DAGSHUB_TOKEN"
+          dvc pull
+      - name: Collect new CI runs from GitHub
+        if: env.SKIP != '1'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python -m cicd_predictor.data.collect_github --repos $(cat config/repos.txt) --max-runs 150 \
+            --out data/incoming/github_$(date +%Y%m%d).csv
+      - name: Run feedback loop
+        if: env.SKIP != '1'
+        run: |
+          python -m cicd_predictor.pipeline.feedback_loop data/incoming/github_$(date +%Y%m%d).csv \
+            ${{ inputs.force && '--force-retrain' || '' }}
+      - name: Open PR with promoted model
+        if: env.SKIP != '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet models/production; then echo "Model unchanged"; exit 0; fi
+          dvc push || true
+          BR=retrain/$(date +%Y%m%d)
+          git config user.name "mlops-bot"; git config user.email "mlops-bot@users.noreply.github.com"
+          git checkout -b $BR && git add models/production reports && git commit -m "Promote retrained model ($BR)"
+          git push origin $BR
+          gh pr create --title "Promote retrained model ($BR)" --body-file reports/feedback_loop/$(ls -t reports/feedback_loop | grep json | head -1)

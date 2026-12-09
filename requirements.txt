@@ -1,0 +1,15 @@
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.5
+xgboost>=2.1
+lightgbm>=4.5
+mlflow>=3.0
+pandera>=0.22
+pyarrow>=17
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.8
+prometheus-client>=0.21
+requests>=2.32
+pyyaml>=6
+joblib>=1.4

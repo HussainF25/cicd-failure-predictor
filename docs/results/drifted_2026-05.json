@@ -1,0 +1,112 @@
+{
+  "batch": "drifted_2026-05",
+  "started_at": "2026-12-09T14:50:30.836953+00:00",
+  "validation": {
+    "rows": 20280,
+    "failure_rate": 0.1997,
+    "repos": 30,
+    "start": "2026-05-02T00:04:58Z",
+    "end": "2026-05-19T15:17:07Z",
+    "duplicate_sha_runs": 2403,
+    "new_rows": 20280
+  },
+  "production_model": 1,
+  "live_metrics": {
+    "pr_auc": 0.513959441011828,
+    "roc_auc": 0.6996394773962888,
+    "f1": 0.4632305921473334,
+    "precision": 0.48037135278514587,
+    "recall": 0.4472709310940973,
+    "base_rate": 0.19965483234714004
+  },
+  "drift": {
+    "n_reference": 43070,
+    "n_current": 20280,
+    "n_drifted": 10,
+    "drift_share": 0.345,
+    "dataset_drift": true,
+    "prediction_psi": 1.6532,
+    "mean_pred_reference": 0.27306500171881587,
+    "mean_pred_current": 0.462491563413252,
+    "label_rate_reference": 0.0799164151381472,
+    "label_rate_current": 0.19965483234714004
+  },
+  "top_drifted_features": [
+    {
+      "feature": "author_fail_rate",
+      "psi": 1.3957,
+      "ks_pvalue": 0.0,
+      "status": "alert"
+    },
+    {
+      "feature": "author_prior_runs",
+      "psi": 1.308,
+      "ks_pvalue": 0.0,
+      "status": "alert"
+    },
+    {
+      "feature": "files_changed",
+      "psi": 0.9068,
+      "ks_pvalue": 0.0,
+      "status": "alert"
+    },
+    {
+      "feature": "wf_recent_fail_rate",
+      "psi": 0.7441,
+      "ks_pvalue": 0.0,
+      "status": "alert"
+    },
+    {
+      "feature": "weekday",
+      "psi": 0.6277,
+      "ks_pvalue": 0.0,
+      "status": "alert"
+    },
+    {
+      "feature": "hours_since_last_run",
+      "psi": 0.3602,
+      "ks_pvalue": 0.0,
+      "status": "alert"
+    },
+    {
+      "feature": "deletions",
+      "psi": 0.3178,
+      "ks_pvalue": 0.0,
+      "status": "alert"
+    },
+    {
+      "feature": "log_churn",
+      "psi": 0.3053,
+      "ks_pvalue": 0.0,
+      "status": "alert"
+    }
+  ],
+  "retrain_triggered": true,
+  "trigger_reasons": [
+    "data drift (10 features over PSI 0.25)",
+    "performance drop (live F1 0.463, PR-AUC 0.514)"
+  ],
+  "candidate_version": 2,
+  "candidate_model": "lightgbm",
+  "decision": "promoted",
+  "decision_reason": "all gates passed",
+  "candidate_metrics": {
+    "pr_auc": 0.5763932519392053,
+    "roc_auc": 0.7638345901704289,
+    "f1": 0.5191986644407346,
+    "precision": 0.4778314310798946,
+    "recall": 0.5684073107049609,
+    "base_rate": 0.1989403698317058,
+    "latency_p95_ms": 6.749004700020576
+  },
+  "production_metrics": {
+    "pr_auc": 0.5177557893326532,
+    "roc_auc": 0.6979101944155597,
+    "f1": 0.4606110426085765,
+    "precision": 0.48457768809455176,
+    "recall": 0.43890339425587466,
+    "base_rate": 0.1989403698317058
+  },
+  "action": "retrained; candidate promoted",
+  "finished_at": "2026-12-09T14:51:17.193165+00:00"
+}

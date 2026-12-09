@@ -1,0 +1,11 @@
+.venv
+.git
+data/external
+data/raw
+data/processed
+data/monitoring
+mlruns
+mlflow.db
+**/__pycache__
+.pytest_cache
+models/archive

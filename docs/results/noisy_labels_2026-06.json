@@ -1,0 +1,111 @@
+{
+  "batch": "noisy_labels_2026-06",
+  "started_at": "2026-12-09T14:51:20.211072+00:00",
+  "validation": {
+    "rows": 22140,
+    "failure_rate": 0.306,
+    "repos": 29,
+    "start": "2026-04-01T00:00:32Z",
+    "end": "2026-05-01T23:49:54Z",
+    "duplicate_sha_runs": 3772,
+    "new_rows": 22140
+  },
+  "production_model": 2,
+  "live_metrics": {
+    "pr_auc": 0.3030594313290162,
+    "roc_auc": 0.4966821657022297,
+    "f1": 0.3448013202996065,
+    "precision": 0.3024835727809333,
+    "recall": 0.40088560885608854,
+    "base_rate": 0.30600722673893405
+  },
+  "drift": {
+    "n_reference": 77006,
+    "n_current": 22140,
+    "n_drifted": 6,
+    "drift_share": 0.207,
+    "dataset_drift": false,
+    "prediction_psi": 2.3987,
+    "mean_pred_reference": 0.2255012159978046,
+    "mean_pred_current": 0.6131122717015254,
+    "label_rate_reference": 0.08222735890709815,
+    "label_rate_current": 0.30600722673893405
+  },
+  "top_drifted_features": [
+    {
+      "feature": "wf_recent_fail_rate",
+      "psi": 3.002,
+      "ks_pvalue": 0.0,
+      "status": "alert"
+    },
+    {
+      "feature": "author_fail_rate",
+      "psi": 1.0196,
+      "ks_pvalue": 0.0,
+      "status": "alert"
+    },
+    {
+      "feature": "wf_fail_streak",
+      "psi": 0.4752,
+      "ks_pvalue": 0.0,
+      "status": "alert"
+    },
+    {
+      "feature": "author_prior_runs",
+      "psi": 0.3536,
+      "ks_pvalue": 0.0,
+      "status": "alert"
+    },
+    {
+      "feature": "wf_prev_failed",
+      "psi": 0.3497,
+      "ks_pvalue": 0.0,
+      "status": "alert"
+    },
+    {
+      "feature": "weekday",
+      "psi": 0.2758,
+      "ks_pvalue": 0.0,
+      "status": "alert"
+    },
+    {
+      "feature": "is_off_hours",
+      "psi": 0.0758,
+      "ks_pvalue": 0.0,
+      "status": "ok"
+    },
+    {
+      "feature": "hours_since_last_run",
+      "psi": 0.0747,
+      "ks_pvalue": 0.0,
+      "status": "ok"
+    }
+  ],
+  "retrain_triggered": true,
+  "trigger_reasons": [
+    "performance drop (live F1 0.345, PR-AUC 0.303)"
+  ],
+  "candidate_version": 3,
+  "candidate_model": "logistic_regression",
+  "decision": "rejected",
+  "decision_reason": "failed: f1>=0.45, beats_production",
+  "candidate_metrics": {
+    "pr_auc": 0.5187500502782021,
+    "roc_auc": 0.7390135303125451,
+    "f1": 0.3529862441232805,
+    "precision": 0.21436426698248878,
+    "recall": 0.9990143899073527,
+    "base_rate": 0.21423141891891892,
+    "latency_p95_ms": 5.950968300101067
+  },
+  "production_metrics": {
+    "pr_auc": 0.530244941351179,
+    "roc_auc": 0.7384340030195572,
+    "f1": 0.47920277296360486,
+    "precision": 0.4275552806556363,
+    "recall": 0.5450423812339839,
+    "base_rate": 0.21423141891891892
+  },
+  "action": "retrained; candidate rejected",
+  "finished_at": "2026-12-09T14:52:12.905372+00:00"
+}

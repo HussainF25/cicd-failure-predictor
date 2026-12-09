@@ -1,0 +1,51 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements-dev.txt && pip install -e .
+      - name: Lint
+        run: ruff check src tests dashboard scripts
+      - name: Data, model and API tests
+        run: pytest -q --junitxml=reports/junit.xml
+      - name: Pipeline smoke test (simulated data end to end)
+        env:
+          CICD_ROOT: ${{ runner.temp }}/smoke
+        run: |
+          mkdir -p $CICD_ROOT/data/raw $CICD_ROOT/data/processed $CICD_ROOT/reports $CICD_ROOT/models
+          cp params.yaml $CICD_ROOT/
+          python -m cicd_predictor.data.synthetic --n 3000 --out $CICD_ROOT/data/raw/runs.csv
+          python -m cicd_predictor.data.validate $CICD_ROOT/data/raw/runs.csv $CICD_ROOT/reports/validation.json
+          python -m cicd_predictor.features $CICD_ROOT/data/raw/runs.csv $CICD_ROOT/data/processed/features.parquet
+          python -m cicd_predictor.train --models logistic_regression lightgbm --tag ci-smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-reports
+          path: reports/
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t cicd-predictor:${{ github.sha }} .
+      - name: Container smoke test
+        run: |
+          docker run -d -p 8000:8000 --name api cicd-predictor:${{ github.sha }}
+          for i in $(seq 1 30); do curl -fs localhost:8000/health && break; sleep 2; done
+          curl -fs localhost:8000/health | grep '"model_loaded":true'
+          curl -fs -X POST localhost:8000/predict -H 'content-type: application/json' \
+            -d '{"repo":"numpy/numpy","event":"push","additions":120,"deletions":10,"files_changed":3}'
