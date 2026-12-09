@@ -83,6 +83,8 @@ def main():
     src = sys.argv[1] if len(sys.argv) > 1 else "data/raw/runs.csv"
     out = sys.argv[2] if len(sys.argv) > 2 else "reports/validation.json"
     _, report = validate(pd.read_csv(src))
+    from pathlib import Path
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w") as f:
         json.dump(report, f, indent=2)
     print(json.dumps(report, indent=2))

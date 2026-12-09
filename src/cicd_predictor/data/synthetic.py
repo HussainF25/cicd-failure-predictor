@@ -110,6 +110,8 @@ def main():
     ap.add_argument("--out", default="data/raw/runs.csv")
     a = ap.parse_args()
     df = generate(a.n, a.seed, a.start, a.drift, a.offset)
+    from pathlib import Path
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(a.out, index=False)
     print(f"wrote {len(df)} runs to {a.out} (failure rate {(df.conclusion == 'failure').mean():.1%})")
 

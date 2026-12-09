@@ -143,6 +143,8 @@ def main():
     out = sys.argv[2] if len(sys.argv) > 2 else "data/processed/features.parquet"
     raw, _ = validate(pd.read_csv(src))
     feats = build_features(raw)
+    from pathlib import Path
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
     feats.to_parquet(out, index=False)
     print(f"wrote {feats.shape} to {out}")
 

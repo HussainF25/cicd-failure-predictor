@@ -84,6 +84,8 @@ def main():
     ap.add_argument("--holdout-after", default=None,
                     help="e.g. 2026-03-01: runs after this date go to data/incoming/ as monthly batches")
     a = ap.parse_args()
+    from pathlib import Path
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     out, stats = adapt(pd.read_csv(a.src, low_memory=False))
     print(stats)
     if a.holdout_after:

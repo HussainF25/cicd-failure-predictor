@@ -7,6 +7,7 @@ install:            ## install all dependencies
 	pip install -r requirements-dev.txt && pip install -e .
 
 data:               ## real dataset -> data/raw/runs.csv (+ monthly batches after 2026-03-01 in data/incoming)
+	mkdir -p data/raw data/processed data/incoming data/monitoring reports
 	$(PY) -m cicd_predictor.data.adapt_mendeley $(DATA) --out data/raw/runs.csv --holdout-after 2026-03-01
 	$(PY) scripts/simulate_drift.py data/incoming/batch_2026-04.csv data/incoming/drifted_2026-05.csv
 	$(PY) scripts/simulate_drift.py data/incoming/batch_2026-03.csv data/incoming/noisy_labels_2026-06.csv --noisy-labels --seed 11

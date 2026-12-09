@@ -119,6 +119,7 @@ def main():
     df = pd.DataFrame(rows, columns=RAW_COLUMNS)
     if a.append and os.path.exists(a.out):
         df = pd.concat([pd.read_csv(a.out), df]).drop_duplicates("run_id")
+    os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     df.to_csv(a.out, index=False)
     print(f"wrote {len(df)} runs to {a.out}; failure rate {(df.conclusion == 'failure').mean():.1%}")
 
