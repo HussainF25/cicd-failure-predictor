@@ -1,0 +1,120 @@
+schema: '2.0'
+stages:
+  ingest:
+    cmd: python -m cicd_predictor.data.adapt_mendeley 
+      data/external/final_research_dataset_MASTER.csv --out data/raw/runs.csv 
+      --holdout-after 2026-03-01
+    deps:
+    - path: data/external/final_research_dataset_MASTER.csv
+      hash: md5
+      md5: 02f483f08172d462cc6ec0df62307f42
+      size: 194638363
+    - path: src/cicd_predictor/data/adapt_mendeley.py
+      hash: md5
+      md5: 56074a8ef7f4fc671e17b2aadaa0c4e5
+      size: 4715
+    outs:
+    - path: data/incoming
+      hash: md5
+      md5: 5219137d79efda21fa30f501d2271677.dir
+      size: 31956767
+      nfiles: 5
+    - path: data/raw/runs.csv
+      hash: md5
+      md5: a26d6eae7f8c1d372df373bf20565003
+      size: 16160278
+  validate:
+    cmd: python -m cicd_predictor.data.validate data/raw/runs.csv 
+      reports/validation.json
+    deps:
+    - path: data/raw/runs.csv
+      hash: md5
+      md5: a26d6eae7f8c1d372df373bf20565003
+      size: 16160278
+    - path: src/cicd_predictor/data/validate.py
+      hash: md5
+      md5: aff9a12da306e64e04c59781119a88bd
+      size: 4023
+    outs:
+    - path: reports/validation.json
+      hash: md5
+      md5: 189513147974367609cea2e32630a128
+      size: 159
+  featurize:
+    cmd: python -m cicd_predictor.features data/raw/runs.csv 
+      data/processed/features.parquet
+    deps:
+    - path: data/raw/runs.csv
+      hash: md5
+      md5: a26d6eae7f8c1d372df373bf20565003
+      size: 16160278
+    - path: reports/validation.json
+      hash: md5
+      md5: 189513147974367609cea2e32630a128
+      size: 159
+    - path: src/cicd_predictor/features.py
+      hash: md5
+      md5: 44bf5019a2542b4d1c86541afbc4a34c
+      size: 7679
+    outs:
+    - path: data/processed/features.parquet
+      hash: md5
+      md5: 6bddc150c23338561a3b422159e4b87f
+      size: 1765108
+  train:
+    cmd: python -m cicd_predictor.train --no-promote --tag dvc
+    deps:
+    - path: data/processed/features.parquet
+      hash: md5
+      md5: 6bddc150c23338561a3b422159e4b87f
+      size: 1765108
+    - path: src/cicd_predictor/model.py
+      hash: md5
+      md5: a1d77ae6f4715b5855d25ef78c555329
+      size: 6259
+    - path: src/cicd_predictor/train.py
+      hash: md5
+      md5: 922e9990d823ff6f2cad11546d3f4ac2
+      size: 9829
+    params:
+      params.yaml:
+        split:
+          test_fraction: 0.2
+        train:
+          models:
+          - baseline_recent_fail_rate
+          - logistic_regression
+          - random_forest
+          - xgboost
+          - lightgbm
+          primary_metric: pr_auc
+          threshold: 0.5
+    outs:
+    - path: models/candidate
+      hash: md5
+      md5: 11cd44a8c71f727e86d876914d6a8202.dir
+      size: 16450642
+      nfiles: 4
+    - path: reports/model_comparison.csv
+      hash: md5
+      md5: d0785d5e502ff5c72637e4339f99dc64
+      size: 1123
+    - path: reports/train_metrics.json
+      hash: md5
+      md5: 1bd603f8828fb302a324a450a7a0120c
+      size: 320
+  promote:
+    cmd: python -m cicd_predictor.pipeline.promote
+    deps:
+    - path: models/candidate
+      hash: md5
+      md5: 11cd44a8c71f727e86d876914d6a8202.dir
+      size: 16450642
+      nfiles: 4
+    params:
+      params.yaml:
+        gate:
+          min_pr_auc: 0.45
+          min_f1: 0.45
+          min_improvement: 0.0
+          max_p95_latency_ms: 50

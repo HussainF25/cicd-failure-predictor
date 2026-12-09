@@ -7,7 +7,7 @@ data:
 split:
   test_fraction: 0.2        # last 20% of runs by time = test set (time-based split, no leakage)
 train:
-  models: [logistic_regression, random_forest, xgboost, lightgbm]
+  models: [baseline_recent_fail_rate, logistic_regression, random_forest, xgboost, lightgbm]
   primary_metric: pr_auc
   threshold: 0.5
 gate:                        # promotion gate used by the feedback loop
@@ -20,6 +20,7 @@ monitoring:
   psi_alert: 0.25
   drift_feature_share: 0.3   # retrain if >30% of features drift at alert level
   min_live_f1: 0.45
+  max_label_shift: 0.1         # retrain trigger: batch failure rate moves >10 points from recent history
 mlflow:
   tracking_uri: sqlite:///mlflow.db
   experiment: cicd-failure-predictor

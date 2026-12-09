@@ -10,6 +10,7 @@ import joblib
 import numpy as np
 import pandas as pd
 from lightgbm import LGBMClassifier
+from sklearn.base import BaseEstimator, ClassifierMixin
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
@@ -21,16 +22,34 @@ from xgboost import XGBClassifier
 from cicd_predictor.features import CATEGORICAL, FEATURES, NUMERIC
 
 
-def _preprocessor(scale: bool) -> ColumnTransformer:
+def _preprocessor(scale: bool, numeric: list[str] | None = None) -> ColumnTransformer:
     num = StandardScaler() if scale else "passthrough"
     return ColumnTransformer([
-        ("num", num, NUMERIC),
+        ("num", num, list(numeric or NUMERIC)),
         ("cat", OneHotEncoder(handle_unknown="ignore", categories=[["push", "pull_request", "schedule", "other"]]),
          CATEGORICAL),
     ])
 
 
-def make_model(name: str, pos_weight: float = 3.0, seed: int = 42) -> Pipeline:
+class RecentFailRateBaseline(BaseEstimator, ClassifierMixin):
+    """Naive baseline, no learning: P(fail) = this workflow's failure rate over its last 10 finished runs.
+    Any ML model has to beat this simple rule to justify itself."""
+
+    def fit(self, X, y=None):
+        self.classes_ = np.array([0, 1])
+        return self
+
+    def predict_proba(self, X):
+        p = np.clip(np.asarray(X["wf_recent_fail_rate"], dtype=float), 0, 1)
+        return np.column_stack([1 - p, p])
+
+    def predict(self, X):
+        return (self.predict_proba(X)[:, 1] >= 0.5).astype(int)
+
+
+def make_model(name: str, pos_weight: float = 3.0, seed: int = 42, numeric: list[str] | None = None):
+    if name == "baseline_recent_fail_rate":
+        return RecentFailRateBaseline()
     if name == "logistic_regression":
         clf, scale = LogisticRegression(max_iter=2000, class_weight="balanced"), True
     elif name == "random_forest":
@@ -46,11 +65,11 @@ def make_model(name: str, pos_weight: float = 3.0, seed: int = 42) -> Pipeline:
                                     scale_pos_weight=pos_weight, random_state=seed, verbose=-1), False
     else:
         raise ValueError(f"unknown model {name}")
-    return Pipeline([("prep", _preprocessor(scale)), ("clf", clf)])
+    return Pipeline([("prep", _preprocessor(scale, numeric)), ("clf", clf)])
 
 
-def make_cause_model(seed: int = 42) -> Pipeline:
-    return Pipeline([("prep", _preprocessor(False)),
+def make_cause_model(seed: int = 42, numeric: list[str] | None = None) -> Pipeline:
+    return Pipeline([("prep", _preprocessor(False, numeric)),
                      ("clf", LGBMClassifier(n_estimators=200, learning_rate=0.05, class_weight="balanced",
                                             random_state=seed, verbose=-1))])
 
@@ -114,7 +133,7 @@ class ModelBundle:
 
     def save(self, directory: Path):
         directory.mkdir(parents=True, exist_ok=True)
-        joblib.dump(self, directory / "bundle.joblib")
+        joblib.dump(self, directory / "bundle.joblib", compress=3)
         (directory / "metadata.json").write_text(json.dumps(self.metadata, indent=2, default=str))
 
     @staticmethod

@@ -42,14 +42,18 @@ def _psi(r, c, eps=1e-4) -> float:
 
 
 def drift_report(reference: pd.DataFrame, current: pd.DataFrame,
-                 ref_pred: np.ndarray | None = None, cur_pred: np.ndarray | None = None) -> dict:
+                 ref_pred: np.ndarray | None = None, cur_pred: np.ndarray | None = None,
+                 features: list[str] | None = None) -> dict:
+    """features: the model's active features (default: all). Constant features are skipped."""
     cfg = params()["monitoring"]
+    numeric = [f for f in NUMERIC if features is None or f in features]
+    categorical = [f for f in CATEGORICAL if features is None or f in features]
     rows = []
-    for f in NUMERIC:
+    for f in numeric:
         psi = psi_numeric(reference[f], current[f])
         ks_p = float(ks_2samp(reference[f], current[f]).pvalue) if current[f].nunique() > 1 else 1.0
         rows.append({"feature": f, "psi": round(psi, 4), "ks_pvalue": round(ks_p, 5)})
-    for f in CATEGORICAL:
+    for f in categorical:
         rows.append({"feature": f, "psi": round(psi_categorical(reference[f], current[f]), 4), "ks_pvalue": None})
     for r in rows:
         r["status"] = "alert" if r["psi"] >= cfg["psi_alert"] else "warn" if r["psi"] >= cfg["psi_warn"] else "ok"

@@ -10,8 +10,8 @@ fresh by an automated retrain, revalidate, promote-or-reject loop.
 |---|---|
 | **Problem** | Failed CI runs waste developer time and compute and delay releases. Flagging risky runs early lets teams review, split or fix a change before burning a pipeline. |
 | **Data** | 96,258 real GitHub Actions runs from 30 large open-source repos (Feb 2025 to Apr 2026), from the public [Mendeley CI/CD failure-forecasting dataset](https://data.mendeley.com/datasets/mggwn7rj9f). 8% failures. |
-| **Model** | Logistic Regression, Random Forest, XGBoost and LightGBM compared on a time-based split. Production model: **ROC-AUC 0.88, PR-AUC 0.59** (baseline 0.10), recall 0.61 at precision 0.52, p95 latency about 6 ms. |
-| **MLOps** | DVC, pandera validation, MLflow tracking and registry, pytest (48 tests), Docker, GitHub Actions CI/CD, FastAPI, Streamlit, Prometheus and Grafana, PSI drift detection, champion/challenger gate. |
+| **Model** | A no-ML baseline rule plus Logistic Regression, Random Forest, XGBoost and LightGBM, compared on a time-based split and **selected on a validation slice**. Production model: Random Forest, **test ROC-AUC 0.87, PR-AUC 0.56** (random = 0.10, simple rule = 0.52), p95 latency about 20 ms. |
+| **MLOps** | DVC, pandera validation, MLflow tracking and registry, pytest (49 tests), Docker, GitHub Actions CI/CD, FastAPI, Streamlit, Prometheus and Grafana, PSI drift detection, champion/challenger gate. |
 
 ## Architecture
 
@@ -43,9 +43,9 @@ flowchart LR
 |---|---|---|
 | 1 | Problem & data | This README, `docs/REPORT.md`, `src/cicd_predictor/data/adapt_mendeley.py`, `collect_github.py` |
 | 2 | Data pipeline (source, ingestion, validation, versioning) | `data/adapt_mendeley.py` → `data/validate.py` (pandera contract) → `features.py`; `dvc.yaml` stages |
-| 3 | Model development (train, compare, justify) | `train.py`, `model.py`; `reports/model_comparison.csv`; dashboard "Models" tab |
+| 3 | Model development (train, compare, justify) | `train.py`, `model.py`: naive baseline + 4 models, selection on validation, test reported once; `reports/model_comparison.csv`; dashboard "Models" tab |
 | 4 | Experiment & model tracking | MLflow (`mlflow.db`): every run logs params, metrics and data-version hash; registry with `champion`/`challenger` aliases and gate tags |
-| 5 | Automated testing | `tests/`: data contract, leakage, online/offline parity, model quality, behavioural, latency, gate, API (48 tests) |
+| 5 | Automated testing | `tests/`: data contract, leakage, online/offline parity, model quality, behavioural, latency, gate, API (49 tests) |
 | 6 | Repeatable deployment | `Dockerfile`, `docker-compose.yml`, `.github/workflows/ci.yml` + `cd.yml` (GHCR image, Render deploy hook) |
 | 7 | Production application | FastAPI (`/predict`, `/predict/batch`, `/feedback`, `/model`, `/monitoring/summary`, `/metrics`) + Streamlit dashboard |
 | 8 | Monitoring | Latency, errors, confidence, prediction distribution, live accuracy/F1 from feedback, PSI data and prediction drift, Prometheus/Grafana |
@@ -59,7 +59,7 @@ make install
 
 # put final_research_dataset_MASTER.csv in data/external/ (download from Mendeley, link above)
 make pipeline        # ingest -> validate -> features -> train 4 models -> register -> promote
-make test            # 48 tests
+make test            # 49 tests
 make api             # http://localhost:8000/docs
 make dashboard       # http://localhost:8501   (in a second terminal)
 make mlflow-ui       # http://localhost:5000   (in a third terminal)
@@ -76,10 +76,10 @@ The model is trained on runs up to **28 Feb 2026**. Later months arrive as "new 
 
 | Command | Scenario | Result |
 |---|---|---|
-| `make demo-ok` | Real March 2026 runs (22k) | Live PR-AUC 0.62, ROC-AUC 0.89, 1 of 29 features drifted. **No retrain, model kept.** |
+| `make demo-ok` | Real March 2026 runs (22k) | Live PR-AUC 0.56, ROC-AUC 0.89, 1 of 20 features drifted. **No retrain, model kept.** |
 | `make demo-corrupt` | Batch with negative line counts and invalid outcomes | **Stopped at the validation gate**, nothing ingested |
-| `make demo-drift` | Drifted month: new contributors, 6x larger changes, nightly builds breaking | 10 features drifted, live F1 dropped to 0.46. **Retrained → LightGBM won → promoted** (PR-AUC 0.576 vs 0.518) |
-| `make demo-reject` | Broken label source (outcomes random) | Live ROC-AUC 0.50. **Retrained → candidate failed the gate (F1 0.35 < 0.45, worse than champion) → rejected**, production untouched |
+| `make demo-drift` | Drifted month: new contributors, 6x larger changes, nightly builds breaking | 10 features drifted, failure rate 6.9% → 20%, live F1 dropped to 0.46. **Retrained → LightGBM selected → promoted** (PR-AUC 0.572 vs champion 0.510) |
+| `make demo-reject` | Broken label source (outcomes random) | Live ROC-AUC 0.50. **Retrained → candidate failed the gate (F1 0.37 < 0.45, worse than champion) → rejected**; the suspect batch is **quarantined** (`data/quarantine/`) and removed from the training data |
 
 `make demo-reset` returns to the initial state. All steps are also runnable from the dashboard's "Feedback loop" tab.
 
@@ -126,9 +126,39 @@ monitoring/    Prometheus + Grafana provisioning
 .github/       CI, CD, scheduled retraining
 ```
 
+## DVC remote (data versioning)
+
+`dvc.lock` is committed, so the exact data and model hashes of every pipeline stage are recorded in git and
+`dvc repro` reproduces them. To also store the data itself remotely (needed for the scheduled `retrain.yml`):
+
+1. Create a free [DagsHub](https://dagshub.com) account and connect this GitHub repo.
+2. `dvc remote add -d origin https://dagshub.com/<user>/cicd-failure-predictor.dvc`
+3. `dvc remote modify origin --local auth basic && dvc remote modify origin --local user <user> && dvc remote modify origin --local password <dagshub token>`
+4. `dvc push`, then add the token as the `DAGSHUB_TOKEN` secret in GitHub (Settings → Secrets → Actions).
+
+Until this is set up, the scheduled retraining workflow skips itself; the feedback loop is demonstrated locally.
+
+## Methodology notes (for the viva)
+
+- **No look-ahead in history features.** A run's outcome only counts as history once that run has *finished*
+  (start + duration), exactly like production, where the API learns outcomes through `/feedback`. In this data,
+  24% of runs start while the previous run of the same workflow is still running, so this matters.
+  `test_unfinished_runs_are_not_history` checks it, and `test_history_store_matches_batch_features` checks that
+  the API computes exactly the same features as training.
+- **Selection on validation, test reported once.** Models are compared on a validation slice (the last 15% of the
+  training period); the winner is chosen there, within the latency budget, and the test set is only reported.
+- **Naive baseline.** "Predict this workflow's recent failure rate" already gets PR-AUC 0.52. The ML models add about
+  0.04 to 0.05 on top, mostly by combining history with change size and timing. Most of the signal is pipeline history.
+- **Close call.** The four ML models are within 0.01 PR-AUC of each other on test; Random Forest was best on validation.
+- **Constant features dropped.** The Mendeley data has no per-file paths, so the 9 file-type features are always 0.
+  Training detects and drops constant features automatically (recorded in the model metadata and MLflow);
+  they become active with data from the GitHub collector.
+
 ## Known limitations
 
-- The Mendeley file has no per-file paths or failure causes. File-type features and the cause model become active
-  with data from the GitHub collector.
+- The Mendeley file has no per-file paths or failure causes, so file-type features and the cause model are only
+  active with data from the GitHub collector.
+- No public URL yet (optional; see the Render steps in the handoff doc). `/admin/reload` has no authentication,
+  which is fine for a demo but would need a token in a real deployment.
 - The drift and broken-label scenarios are simulated from real batches. The March and April 2026 batches are real.
 - History features (recent failure rate, author record) are the strongest signals, so brand-new repos start with priors.

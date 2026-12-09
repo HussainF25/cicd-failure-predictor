@@ -53,7 +53,8 @@ def run(batch_path: str, force_retrain: bool = False) -> dict:
     proba = prod.predict_proba(feats)
     live = evaluate(feats[TARGET], proba, prod.threshold)
     ref = pd.read_parquet(PRODUCTION_DIR / "reference.parquet")
-    drift = drift_report(ref, feats[FEATURES + [TARGET]], prod.predict_proba(ref.sample(min(len(ref), 20000), random_state=0)), proba)
+    drift = drift_report(ref, feats[FEATURES + [TARGET]], prod.predict_proba(ref.sample(min(len(ref), 20000), random_state=0)),
+                         proba, features=prod.metadata.get("features"))
     train_metrics = prod.metadata.get("metrics", {})
     perf_drop = live["f1"] < mon["min_live_f1"] or live["pr_auc"] < train_metrics.get("pr_auc", 0) * 0.9
     report |= {"production_model": prod.metadata.get("registry_version"), "live_metrics": live,
@@ -66,15 +67,21 @@ def run(batch_path: str, force_retrain: bool = False) -> dict:
         reasons.append(f"data drift ({drift['n_drifted']} features over PSI {mon['psi_alert']})")
     if perf_drop:
         reasons.append(f"performance drop (live F1 {live['f1']:.3f}, PR-AUC {live['pr_auc']:.3f})")
+    # label shift: the failure rate of the new batch moved far from the recent history
+    hist_rate = float((history.sort_values("created_at").tail(len(batch))["conclusion"] == "failure").mean())
+    batch_rate = float((batch["conclusion"] == "failure").mean())
+    report["label_rate"] = {"recent_history": round(hist_rate, 4), "batch": round(batch_rate, 4)}
+    if abs(batch_rate - hist_rate) > mon.get("max_label_shift", 0.1):
+        reasons.append(f"label shift (failure rate {hist_rate:.1%} -> {batch_rate:.1%})")
     if force_retrain:
         reasons.append("forced")
     report["retrain_triggered"] = bool(reasons)
     report["trigger_reasons"] = reasons
 
-    # 4. new data becomes part of the versioned training set either way (labels are now known)
+    # 4. new data joins the versioned training set (labels are now known). If the retrained model is
+    #    rejected, the batch is suspect: it is taken back out and quarantined (see step 7).
     pd.concat([history, batch], ignore_index=True).to_csv(raw_path, index=False)
-    full = build_features(pd.read_csv(raw_path))
-    full.to_parquet(ROOT / p["data"]["processed_path"], index=False)
+    _rebuild_features(raw_path, p)
 
     if not reasons:
         report["action"] = "no retrain needed; production model kept"
@@ -91,7 +98,20 @@ def run(batch_path: str, force_retrain: bool = False) -> dict:
     report["action"] = f"retrained; candidate {decision['decision']}"
     if decision["decision"] == "promoted":
         _reload_api(report)
+    else:
+        # quarantine: keep the suspect batch out of future training until someone reviews it
+        history.to_csv(raw_path, index=False)
+        _rebuild_features(raw_path, p)
+        qdir = ROOT / "data" / "quarantine"
+        qdir.mkdir(parents=True, exist_ok=True)
+        batch.to_csv(qdir / f"{batch_name}.csv", index=False)
+        report["quarantined_to"] = str(qdir / f"{batch_name}.csv")
+        report["action"] += "; batch quarantined (removed from training data)"
     return _save(report)
+
+
+def _rebuild_features(raw_path, p):
+    build_features(pd.read_csv(raw_path)).to_parquet(ROOT / p["data"]["processed_path"], index=False)
 
 
 def _reload_api(report: dict):

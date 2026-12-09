@@ -1,6 +1,6 @@
 {
   "batch": "batch_2026-03",
-  "started_at": "2026-12-09T14:50:23.085062+00:00",
+  "started_at": "2026-12-09T17:52:24.031159+00:00",
   "validation": {
     "rows": 22140,
     "failure_rate": 0.071,
@@ -12,41 +12,41 @@
   },
   "production_model": 1,
   "live_metrics": {
-    "pr_auc": 0.6215873600835685,
-    "roc_auc": 0.8921800880440774,
-    "f1": 0.5536332179930796,
-    "precision": 0.5063291139240507,
-    "recall": 0.6106870229007634,
+    "pr_auc": 0.5640940066571576,
+    "roc_auc": 0.8910168609703257,
+    "f1": 0.4981738495252009,
+    "precision": 0.5849056603773585,
+    "recall": 0.43384223918575066,
     "base_rate": 0.07100271002710028
   },
   "drift": {
     "n_reference": 43070,
     "n_current": 22140,
     "n_drifted": 1,
-    "drift_share": 0.034,
+    "drift_share": 0.05,
     "dataset_drift": false,
-    "prediction_psi": 0.0673,
-    "mean_pred_reference": 0.27306500171881587,
-    "mean_pred_current": 0.2850987607733617,
+    "prediction_psi": 0.4978,
+    "mean_pred_reference": 0.19275821245433625,
+    "mean_pred_current": 0.19361230414077443,
     "label_rate_reference": 0.0799164151381472,
     "label_rate_current": 0.07100271002710028
   },
   "top_drifted_features": [
     {
       "feature": "author_prior_runs",
-      "psi": 0.8199,
+      "psi": 0.4404,
       "ks_pvalue": 0.0,
       "status": "alert"
     },
     {
       "feature": "hours_since_last_run",
-      "psi": 0.1857,
+      "psi": 0.1964,
       "ks_pvalue": 0.0,
       "status": "warn"
     },
     {
       "feature": "author_fail_rate",
-      "psi": 0.1377,
+      "psi": 0.1356,
       "ks_pvalue": 0.0,
       "status": "warn"
     },
@@ -81,8 +81,12 @@
       "status": "ok"
     }
   ],
+  "label_rate": {
+    "recent_history": 0.0792,
+    "batch": 0.071
+  },
   "retrain_triggered": false,
   "trigger_reasons": [],
   "action": "no retrain needed; production model kept",
-  "finished_at": "2026-12-09T14:50:26.539230+00:00"
+  "finished_at": "2026-12-09T17:52:32.773467+00:00"
 }

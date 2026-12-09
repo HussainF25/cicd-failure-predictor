@@ -1,6 +1,6 @@
 # AI CI/CD Failure Predictor: Project Report (draft)
 
-*MS Data Science Capstone: Production AI & MLOps. Team: [names]. Date: [date].*
+*MS Data Science Capstone: Production AI & MLOps. Team: **[TODO: team member names]**. Date: **[TODO: submission date]**.*
 
 ## 1. Problem
 Continuous integration pipelines fail often, and each failure costs developer waiting time, CI compute minutes
@@ -26,35 +26,50 @@ and serve that prediction in a monitored, self-improving production system.
 All features are known before the run starts:
 - **Change:** files changed, lines added and deleted, log churn, file-type counts (source, test, docs, CI config, dependency manifests), docs-only flag.
 - **Context:** event type, default branch, hour, weekday, off-hours, rerun attempt, commit message keywords (fix, wip, revert) and length.
-- **History (leak-free, shifted):** workflow failure rate over the last 10 runs, previous run failed, current failure streak, hours since the last run, author's prior runs and smoothed failure rate.
+- **History (leak-free):** workflow failure rate over the last 10 finished runs, last finished run failed, current failure streak, hours since the last finished run, author's prior finished runs and smoothed failure rate.
+
+A run only counts as history once it has **finished** (start time + duration earlier than the current run's start).
+In this data 24% of runs start while the previous run of the same workflow is still running, so a naive "previous row"
+shift would leak outcomes that were not yet known. The offline pipeline replays start and finish events through the
+same `HistoryStore` the API uses, and a test checks that training and serving compute identical features.
+
+The Mendeley data has no per-file paths, so the 9 file-type features (source/test/docs/CI/dependency counts and flags)
+are always zero. Training drops constant features automatically, so the model uses **20 features**.
 
 ## 4. Models and results
-Time-based split: oldest 80% for training (last 15% of that for threshold tuning), newest 20% for testing.
+Time-based split: oldest 80% for training, of which the last 15% is a **validation slice** used to tune each model's
+threshold and to **choose the model**; the newest 20% is the test set, reported once and never used for selection.
 
-| Model | PR-AUC | ROC-AUC | F1 | Precision | Recall | p95 latency |
-|---|---|---|---|---|---|---|
-| **Logistic Regression** | **0.587** | **0.880** | **0.557** | 0.516 | 0.605 | 6.3 ms |
-| Random Forest | 0.581 | 0.878 | 0.526 | 0.601 | 0.468 | 110.6 ms |
-| XGBoost | 0.572 | 0.875 | 0.521 | 0.565 | 0.483 | 5.9 ms |
-| LightGBM | 0.570 | 0.874 | 0.514 | 0.567 | 0.470 | 4.4 ms |
+| Model | Validation PR-AUC | Test PR-AUC | Test ROC-AUC | Test F1 | Precision | Recall | p95 latency |
+|---|---|---|---|---|---|---|---|
+| Baseline rule: recent failure rate (no ML) | 0.491 | 0.515 | 0.838 | 0.503 | 0.446 | 0.577 | 0.6 ms |
+| Logistic Regression | 0.553 | 0.556 | 0.863 | 0.525 | 0.523 | 0.528 | 6.0 ms |
+| **Random Forest (selected)** | **0.585** | 0.562 | 0.866 | 0.522 | 0.622 | 0.450 | 19.7 ms |
+| XGBoost | 0.577 | 0.562 | 0.868 | 0.526 | 0.542 | 0.511 | 3.6 ms |
+| LightGBM | 0.577 | 0.561 | 0.866 | 0.527 | 0.554 | 0.502 | 4.3 ms |
 
-Test-set failure rate is 10.2%, so a random model would have PR-AUC around 0.10. **Logistic Regression was selected:**
-it had the best PR-AUC and F1, low latency and interpretable coefficients. The strongest signals are pipeline history
-(recent failure rate, previous run failed) and change size.
+Test-set failure rate is 10.2%, so a random model would have PR-AUC around 0.10. **Random Forest was selected** because it
+had the best validation PR-AUC within the 50 ms latency budget. On the test set the four ML models are within 0.01 of
+each other, so this is a close call rather than a clear win; the honest conclusion is that tree ensembles and logistic
+regression perform similarly here.
+
+**What the ML adds over a simple rule:** predicting each workflow's recent failure rate already reaches PR-AUC 0.52.
+The models add about 0.04 to 0.05 PR-AUC (and +0.03 ROC-AUC) by combining pipeline history with change size, timing,
+reruns and author history. Most of the predictive signal is pipeline history.
 
 ## 5. System architecture
 See the diagram in README.md. Components: data adapter and GitHub collector, validation, DVC, training with MLflow
 tracking and registry, promotion gate, FastAPI service in Docker, Streamlit dashboard, Prometheus and Grafana, and the feedback loop.
 
 ## 6. Testing
-48 automated tests run in GitHub Actions on every push:
-data contract and validation, labeling rules, dataset adapter, feature leakage, online/offline feature parity, model
+49 automated tests run in GitHub Actions on every push:
+data contract and validation, labeling rules, dataset adapter, feature leakage (including runs still in progress), online/offline feature parity, model
 quality against the baseline, behavioural tests (risky change scores above a docs-only change), latency budget,
 drift detection, promotion gate rejection, and API contract, errors and metrics.
 
 ## 7. Deployment
 Docker image (API, dashboard and jobs) and docker-compose for the full stack. GitHub Actions CI (lint, tests, smoke pipeline,
-image build, container smoke test) and CD (publish to GHCR, trigger the Render deploy hook). [Add the deployed URL here.]
+image build, container smoke test) and CD (publish to GHCR, trigger the Render deploy hook). **[TODO: deployed URL, if the Render deployment is done; otherwise state that the image is published to GitHub Container Registry and run with docker compose.]**
 
 ## 8. Monitoring
 Prediction log with ground-truth feedback (live precision, recall, F1 and PR-AUC), latency, error rate, prediction
@@ -63,12 +78,16 @@ distribution, PSI and KS input drift per feature, prediction drift, Prometheus m
 ## 9. MLOps feedback loop: results
 | New data | Detection | Action | Outcome |
 |---|---|---|---|
-| March 2026 (real) | Live PR-AUC 0.62, ROC-AUC 0.89; 1 of 29 features drifted (author history, expected) | none needed | Champion kept |
+| March 2026 (real) | Live PR-AUC 0.56, ROC-AUC 0.89; 1 of 20 features drifted (author history, expected as the dataset grows) | none needed | Champion kept |
 | Corrupt batch | Validation failed (negative counts, invalid outcomes) | blocked | Nothing ingested |
-| Drifted month (simulated from April) | 10 features drifted (prediction PSI 1.65); live F1 0.46, PR-AUC 0.51 | Retrained 4 models | LightGBM PR-AUC 0.576 vs champion 0.518 → **promoted** (v2), API hot-reloaded |
-| Broken labels (simulated) | Live ROC-AUC 0.50 | Retrained | Candidate F1 0.35 < 0.45 and below champion → **rejected**, production unchanged |
+| Drifted month (simulated from April) | 10 features drifted; failure rate 6.9% → 20%; live F1 0.46, PR-AUC 0.50 | Retrained baseline + 4 models | LightGBM selected on validation; test PR-AUC 0.572 vs champion 0.510 → **promoted** (v2), API hot-reloaded |
+| Broken labels (simulated) | Live ROC-AUC 0.50; failure rate 18.8% → 30.6% | Retrained | Candidate F1 0.37 < 0.45 and below champion → **rejected**; batch **quarantined** and removed from training data |
+
+Screenshots: **[TODO: add screenshots of the dashboard tabs, MLflow runs and registry, and the GitHub Actions runs.]**
 
 ## 10. Limitations and future work
 - The public dataset lacks per-file paths and failure causes. The GitHub collector provides both, enabling the cause classifier.
-- Two of the loop scenarios are simulated from real data. The scheduled `retrain.yml` uses live GitHub data once a DVC remote is configured.
+- Two of the loop scenarios are simulated from real data. The scheduled `retrain.yml` is written but inactive until a DVC remote (DagsHub) is configured; the loop is demonstrated locally.
+- `dvc.lock` records the data and model hashes; the data itself is not yet pushed to a DVC remote.
+- `/admin/reload` has no authentication (acceptable for a demo).
 - Next steps: a PR bot that comments the risk score, per-repo calibration, and SHAP explanations per prediction.

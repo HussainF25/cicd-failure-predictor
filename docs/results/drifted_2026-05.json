@@ -1,6 +1,6 @@
 {
   "batch": "drifted_2026-05",
-  "started_at": "2026-12-09T14:50:30.836953+00:00",
+  "started_at": "2026-12-09T17:52:36.193136+00:00",
   "validation": {
     "rows": 20280,
     "failure_rate": 0.1997,
@@ -12,35 +12,35 @@
   },
   "production_model": 1,
   "live_metrics": {
-    "pr_auc": 0.513959441011828,
-    "roc_auc": 0.6996394773962888,
-    "f1": 0.4632305921473334,
-    "precision": 0.48037135278514587,
-    "recall": 0.4472709310940973,
+    "pr_auc": 0.5042105374335597,
+    "roc_auc": 0.7216199851370949,
+    "f1": 0.4555212468754595,
+    "precision": 0.5628633720930233,
+    "recall": 0.3825635959496172,
     "base_rate": 0.19965483234714004
   },
   "drift": {
     "n_reference": 43070,
     "n_current": 20280,
     "n_drifted": 10,
-    "drift_share": 0.345,
+    "drift_share": 0.5,
     "dataset_drift": true,
-    "prediction_psi": 1.6532,
-    "mean_pred_reference": 0.27306500171881587,
-    "mean_pred_current": 0.462491563413252,
+    "prediction_psi": 2.2659,
+    "mean_pred_reference": 0.19275821245433625,
+    "mean_pred_current": 0.38339929391390326,
     "label_rate_reference": 0.0799164151381472,
     "label_rate_current": 0.19965483234714004
   },
   "top_drifted_features": [
     {
       "feature": "author_fail_rate",
-      "psi": 1.3957,
+      "psi": 1.3396,
       "ks_pvalue": 0.0,
       "status": "alert"
     },
     {
       "feature": "author_prior_runs",
-      "psi": 1.308,
+      "psi": 1.1764,
       "ks_pvalue": 0.0,
       "status": "alert"
     },
@@ -52,7 +52,7 @@
     },
     {
       "feature": "wf_recent_fail_rate",
-      "psi": 0.7441,
+      "psi": 0.6872,
       "ks_pvalue": 0.0,
       "status": "alert"
     },
@@ -64,7 +64,7 @@
     },
     {
       "feature": "hours_since_last_run",
-      "psi": 0.3602,
+      "psi": 0.4378,
       "ks_pvalue": 0.0,
       "status": "alert"
     },
@@ -81,32 +81,37 @@
       "status": "alert"
     }
   ],
+  "label_rate": {
+    "recent_history": 0.0692,
+    "batch": 0.1997
+  },
   "retrain_triggered": true,
   "trigger_reasons": [
     "data drift (10 features over PSI 0.25)",
-    "performance drop (live F1 0.463, PR-AUC 0.514)"
+    "performance drop (live F1 0.456, PR-AUC 0.504)",
+    "label shift (failure rate 6.9% -> 20.0%)"
   ],
   "candidate_version": 2,
   "candidate_model": "lightgbm",
   "decision": "promoted",
   "decision_reason": "all gates passed",
   "candidate_metrics": {
-    "pr_auc": 0.5763932519392053,
-    "roc_auc": 0.7638345901704289,
-    "f1": 0.5191986644407346,
-    "precision": 0.4778314310798946,
-    "recall": 0.5684073107049609,
+    "pr_auc": 0.5721758518337628,
+    "roc_auc": 0.7664495517407062,
+    "f1": 0.5225009956192752,
+    "precision": 0.5314609775857413,
+    "recall": 0.5138381201044386,
     "base_rate": 0.1989403698317058,
-    "latency_p95_ms": 6.749004700020576
+    "latency_p95_ms": 4.38447124993786
   },
   "production_metrics": {
-    "pr_auc": 0.5177557893326532,
-    "roc_auc": 0.6979101944155597,
-    "f1": 0.4606110426085765,
-    "precision": 0.48457768809455176,
-    "recall": 0.43890339425587466,
+    "pr_auc": 0.5101281089788445,
+    "roc_auc": 0.7231572474708912,
+    "f1": 0.45900108915512683,
+    "precision": 0.5679630342703119,
+    "recall": 0.38511749347258484,
     "base_rate": 0.1989403698317058
   },
   "action": "retrained; candidate promoted",
-  "finished_at": "2026-12-09T14:51:17.193165+00:00"
+  "finished_at": "2026-12-09T17:53:16.825489+00:00"
 }

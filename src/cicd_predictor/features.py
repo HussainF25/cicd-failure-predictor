@@ -52,30 +52,28 @@ def commit_features(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def history_features(df: pd.DataFrame) -> pd.DataFrame:
-    """Leak-free history features. df must be sorted by created_at."""
-    out = pd.DataFrame(index=df.index)
-    failed = (df["conclusion"] == "failure").astype(float)
-    ts = pd.to_datetime(df["created_at"], utc=True)
-    g = failed.groupby([df["repo"], df["workflow"]])
-    prev = g.shift(1)
-    out["wf_prev_failed"] = prev.fillna(0)
-    out["wf_recent_fail_rate"] = g.transform(lambda s: s.shift(1).rolling(WINDOW, min_periods=1).mean()).fillna(PRIOR_RATE)
-    # current failure streak before this run
-    streak = []
-    state: dict = {}
-    for key, f in zip(zip(df["repo"], df["workflow"], strict=False), failed, strict=False):
-        s = state.get(key, 0)
-        streak.append(s)
-        state[key] = s + 1 if f else 0
-    out["wf_fail_streak"] = np.array(streak, dtype=float)
-    last_ts = ts.groupby([df["repo"], df["workflow"]]).shift(1)
-    out["hours_since_last_run"] = ((ts - last_ts).dt.total_seconds() / 3600).fillna(24 * 7).clip(upper=24 * 30)
-    ga = failed.groupby(df["actor"])
-    prior_runs = ga.cumcount().astype(float)
-    prior_fails = ga.cumsum() - failed
-    out["author_prior_runs"] = prior_runs
-    out["author_fail_rate"] = (prior_fails + PRIOR_RATE * PRIOR_N) / (prior_runs + PRIOR_N)
-    return out
+    """Leak-free history features. df must be sorted by created_at.
+
+    A run's outcome only becomes history once that run has FINISHED (start + duration), exactly as
+    in production, where the API learns an outcome when /feedback reports it. Runs still in progress
+    when the current run starts are invisible to it. Implemented as an event sweep through the same
+    HistoryStore the API uses, so offline training and online serving compute identical features.
+    """
+    starts = pd.to_datetime(df["created_at"], utc=True)
+    ends = starts + pd.to_timedelta(df["duration_sec"].fillna(0).clip(lower=0), unit="s")
+    failed = (df["conclusion"] == "failure").to_numpy()
+    repos, wfs, actors = df["repo"].to_numpy(), df["workflow"].to_numpy(), df["actor"].to_numpy()
+    # events: (time, kind, row). kind 0 = start, 1 = finish -> at equal times a start does not see the finish
+    events = sorted([(t, 0, i) for i, t in enumerate(starts)] + [(t, 1, i) for i, t in enumerate(ends)],
+                    key=lambda e: (e[0], e[1], e[2]))
+    store = HistoryStore()
+    rows: list = [None] * len(df)
+    for t, kind, i in events:
+        if kind == 0:
+            rows[i] = store.features(repos[i], wfs[i], actors[i], t)
+        else:
+            store.update(repos[i], wfs[i], actors[i], starts.iloc[i], bool(failed[i]))
+    return pd.DataFrame(rows, index=df.index)
 
 
 def build_features(raw: pd.DataFrame) -> pd.DataFrame:
@@ -104,10 +102,19 @@ class HistoryStore:
     author: dict = field(default_factory=dict)      # actor -> [runs, fails]
 
     @classmethod
-    def from_raw(cls, raw: pd.DataFrame) -> HistoryStore:
+    def from_raw(cls, raw: pd.DataFrame, as_of=None) -> HistoryStore:
+        """State after replaying every run that had finished (strictly) before `as_of` (default: all runs),
+        in order of finishing time, the same order the offline event sweep uses."""
+        d = raw.copy()
+        d["t_start"] = pd.to_datetime(d["created_at"], utc=True)
+        d["t_end"] = d["t_start"] + pd.to_timedelta(d["duration_sec"].fillna(0).clip(lower=0), unit="s")
+        if as_of is not None:
+            d = d[d["t_end"] < _utc(as_of)]
+        d = d.reset_index(drop=True)
+        d["i_ord"] = d.index
         st = cls()
-        for r in raw.sort_values("created_at").itertuples():
-            st.update(r.repo, r.workflow, r.actor, r.created_at, r.conclusion == "failure")
+        for r in d.sort_values(["t_end", "i_ord"]).itertuples():
+            st.update(r.repo, r.workflow, r.actor, r.t_start, r.conclusion == "failure")
         return st
 
     def update(self, repo, workflow, actor, created_at, failed: bool):

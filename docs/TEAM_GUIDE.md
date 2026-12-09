@@ -11,7 +11,7 @@ for the questions listed under it.
   (push, pull_request, schedule, workflow_dispatch), with a final success or failure outcome. That leaves 96,258 runs, 30 repos, 8% failures.
 - Why other rows are dropped: about 114k have no timestamp or workflow (older sources), and skipped or cancelled runs have no outcome.
 - The data contract (`schema.py`) and pandera checks: types, ranges, allowed values, row-level consistency, minimum rows, failure-rate range.
-- DVC: data is versioned by hash. Every model in MLflow is tagged with the `data_version` it was trained on.
+- DVC: `dvc.lock` (committed) records the hash of every data and model artifact per stage. Every model in MLflow is tagged with the `data_version` it was trained on. A remote (DagsHub) is optional; steps in the README.
 **Likely questions:** How do you know the data is good? What happens with a bad batch? How would you collect new data? (GitHub collector)
 
 ## 2. Features and models
@@ -20,13 +20,17 @@ for the questions listed under it.
 **Know:**
 - Features are all available *before* the run: change size, file types, time, rerun, commit message keywords, and
   history (workflow recent failure rate, previous run failed, failure streak, author record).
-- Leakage prevention: history features only use earlier runs (shift by 1). The test `test_history_features_do_not_use_current_outcome` proves it.
+- Leakage prevention: history features only use runs that had **finished** before the current run started (24% of runs
+  overlap with a still-running previous run). Tests: `test_unfinished_runs_are_not_history`, `test_history_features_do_not_use_current_outcome`.
 - Time-based split (train on the past, test on the future). A random split would leak future information.
 - Why PR-AUC is the main metric: classes are imbalanced (8 to 10% failures), so accuracy would be misleading.
-- Results: LR PR-AUC 0.587, RF 0.581, XGB 0.572, LGBM 0.570. LR chosen: best PR-AUC, 6 ms latency, interpretable.
-  Random Forest is about 17 times slower (110 ms p95).
-- Threshold tuned on a validation slice to maximize F1 (0.72).
-**Likely questions:** Why not deep learning? (tabular, 50k rows, latency, interpretability) Why did LightGBM win after drift? (non-linear patterns appear in the shifted data)
+- Model choice is made on a **validation slice**, never the test set. Test is reported once.
+- Test PR-AUC: baseline rule 0.515, LR 0.556, RF 0.562, XGB 0.562, LGBM 0.561. Random Forest was best on validation
+  (0.585) within the 50 ms latency budget. It's a close call: the ML models are within 0.01 on test.
+- The no-ML baseline (workflow's recent failure rate) already gets 0.515: most signal is pipeline history; ML adds about 0.05.
+- 9 file-type features are always 0 in this dataset (no file paths), so training drops constant features: 20 features used.
+- Threshold tuned on the validation slice to maximize F1 (0.71 for RF).
+**Likely questions:** Why not deep learning? (tabular, 50k rows, latency, interpretability) Is the model better than a simple rule? (yes, +0.05 PR-AUC; be honest that history dominates) Why did LightGBM win after drift? (selected on validation for the new data)
 
 ## 3. API, Docker and CI/CD
 **Files:** `api/main.py`, `Dockerfile`, `docker-compose.yml`, `.github/workflows/ci.yml`, `cd.yml`
@@ -34,7 +38,7 @@ for the questions listed under it.
 **Know:**
 - Endpoints: `/predict`, `/predict/batch`, `/feedback`, `/model`, `/monitoring/summary`, `/metrics`, `/admin/reload`.
 - The API fills history features from an online `HistoryStore`. A test checks it matches the offline pipeline exactly.
-- CI: lint, 48 tests, end-to-end smoke pipeline, Docker build, container smoke test. CD: push image to GHCR, then trigger the Render deploy hook.
+- CI: lint, 49 tests, end-to-end smoke pipeline, Docker build, container smoke test. CD: push image to GHCR, then trigger the Render deploy hook.
 **Likely questions:** How is deployment repeatable? What happens if the model file is missing? (`/health` says `no_model`, 503 on predict)
 
 ## 4. Dashboard and monitoring
@@ -50,8 +54,8 @@ for the questions listed under it.
 **Files:** `pipeline/feedback_loop.py`, `pipeline/promote.py`, `scripts/simulate_drift.py`, `.github/workflows/retrain.yml`
 **Run:** `make demo-reset`, `make demo-ok`, `make demo-drift`, `make demo-reject`
 **Know:**
-- Loop steps: validate the batch, score it with production, check drift and performance, add the data to the versioned set,
-  retrain if triggered, gate, then promote (hot-reload the API) or reject.
+- Loop steps: validate the batch, score it with production, check drift, performance and label shift, add the data to the versioned set,
+  retrain if triggered, gate, then promote (hot-reload the API) or reject and quarantine the batch (`data/quarantine/`).
 - Gate: PR-AUC ≥ 0.45, F1 ≥ 0.45, p95 latency ≤ 50 ms, and at least as good as the current champion on the same newest data.
 - Every decision goes to `reports/decisions.jsonl` and is tagged on the MLflow model version. Old production models are archived in `models/archive/`.
 **Likely questions:** Why not always deploy the newest model? (the noisy-label demo) How would this run on a schedule? (`retrain.yml`)

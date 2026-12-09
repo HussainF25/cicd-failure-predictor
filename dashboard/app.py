@@ -155,7 +155,7 @@ with tab_drift:
             feats = pd.read_sql_query("SELECT features FROM predictions ORDER BY id DESC LIMIT 3000", c)
         if len(feats) >= 100:
             cur = pd.DataFrame([json.loads(f) for f in feats["features"]])
-            rep = drift_report(pd.read_parquet(ref_p), cur)
+            rep = drift_report(pd.read_parquet(ref_p), cur, features=(model or {}).get("features"))
             d1, d2 = st.columns(2)
             d1.metric("Drifted features", f"{rep['n_drifted']} / {len(rep['features'])}")
             d2.metric("Dataset drift", "YES" if rep["dataset_drift"] else "no")
