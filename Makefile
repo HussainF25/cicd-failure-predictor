@@ -1,4 +1,5 @@
 PY ?= python
+PORT ?= 8010
 DATA ?= data/external/final_research_dataset_MASTER.csv
 
 .PHONY: install data validate features train pipeline test lint api dashboard up down traffic demo-reset demo-ok demo-drift demo-reject demo-corrupt synthetic
@@ -34,13 +35,13 @@ lint:
 	ruff check src tests dashboard scripts
 
 api:
-	uvicorn cicd_predictor.api.main:app --reload --port 8000
+	$(PY) -m uvicorn cicd_predictor.api.main:app --reload --port $(PORT)
 
 dashboard:
-	streamlit run dashboard/app.py
+	API_URL=http://localhost:$(PORT) $(PY) -m streamlit run dashboard/app.py --browser.gatherUsageStats false
 
 mlflow-ui:
-	mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000
+	$(PY) -m mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000
 
 up:
 	docker compose up --build -d
@@ -48,7 +49,7 @@ down:
 	docker compose down
 
 traffic:            ## replay real runs against the API (with ground-truth feedback)
-	$(PY) scripts/simulate_traffic.py data/incoming/batch_2026-03.csv --n 500
+	$(PY) scripts/simulate_traffic.py data/incoming/batch_2026-03.csv --n 500 --api http://localhost:$(PORT)
 
 demo-reset:         ## back to the initial state (trained on data up to Feb 2026)
 	rm -rf models/production models/candidate models/archive reports/feedback_loop reports/decisions.jsonl mlflow.db mlruns data/monitoring
