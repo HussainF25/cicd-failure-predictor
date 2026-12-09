@@ -1,8 +1,8 @@
 pandas>=2.2
 numpy>=1.26
-scikit-learn>=1.5
-xgboost>=2.1
-lightgbm>=4.5
+scikit-learn>=1.9,<1.10   # pinned: the committed model pickle must load with the same minor version
+xgboost>=3.4,<3.5
+lightgbm>=4.7,<4.8
 mlflow>=3.0
 pandera>=0.22
 pyarrow>=17
