@@ -45,9 +45,9 @@ flowchart LR
 | 2 | Data pipeline (source, ingestion, validation, versioning) | `data/adapt_mendeley.py` → `data/validate.py` (pandera contract) → `features.py`; `dvc.yaml` stages |
 | 3 | Model development (train, compare, justify) | `train.py`, `model.py`: naive baseline + 4 models, selection on validation, test reported once; `reports/model_comparison.csv`; dashboard "Models" tab |
 | 4 | Experiment & model tracking | MLflow (`mlflow.db`): every run logs params, metrics and data-version hash; registry with `champion`/`challenger` aliases and gate tags |
-| 5 | Automated testing | `tests/`: data contract, leakage, online/offline parity, model quality, behavioural, latency, gate, API (50 tests) |
+| 5 | Automated testing | `tests/`: data contract, leakage, online/offline parity, model quality, behavioural, latency, gate, API (54 tests) |
 | 6 | Repeatable deployment | `Dockerfile`, `docker-compose.yml`, `.github/workflows/ci.yml` + `cd.yml` (GHCR image), `render.yaml` (public deploy on Render, redeploys only after CI passes) |
-| 7 | Production application | FastAPI (`/predict`, `/predict/batch`, `/feedback`, `/model`, `/monitoring/summary`, `/monitoring/recent`, `/monitoring/drift`, `/metrics`) + Streamlit dashboard |
+| 7 | Production application | FastAPI (`/predict` with SHAP reasons, `/predict/batch`, `/feedback`, `/model`, `/model/importance`, `/monitoring/summary`, `/monitoring/recent`, `/monitoring/drift`, `/metrics`) + Streamlit dashboard (plain-English Overview, SHAP "why" charts, explain mode, glossary) |
 | 8 | Monitoring | Latency, errors, confidence, prediction distribution, live accuracy/F1 from feedback, PSI data and prediction drift, Prometheus/Grafana |
 | 9 | Feedback loop | `pipeline/feedback_loop.py` + `pipeline/promote.py`; `.github/workflows/retrain.yml`; 4 demo scenarios (below) |
 

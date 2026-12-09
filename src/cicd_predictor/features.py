@@ -117,8 +117,21 @@ class HistoryStore:
             st.update(r.repo, r.workflow, r.actor, r.t_start, r.conclusion == "failure")
         return st
 
+    @staticmethod
+    def _key(repo, workflow) -> tuple[str, str]:
+        # workflow ids arrive as ints from CSV and as strings from the API: one key type for both
+        return str(repo), str(workflow)
+
+    def normalize_keys(self) -> HistoryStore:
+        """Convert keys of a store pickled before keys were normalized (int workflow ids)."""
+        for d in (self.wf, self.wf_streak, self.wf_last_ts):
+            items = list(d.items())
+            d.clear()
+            d.update({self._key(*k): v for k, v in items})
+        return self
+
     def update(self, repo, workflow, actor, created_at, failed: bool):
-        k = (repo, workflow)
+        k = self._key(repo, workflow)
         hist = self.wf.setdefault(k, [])
         hist.append(float(failed))
         del hist[:-WINDOW]
@@ -129,7 +142,7 @@ class HistoryStore:
         a[1] += int(failed)
 
     def features(self, repo, workflow, actor, created_at) -> dict:
-        k = (repo, workflow)
+        k = self._key(repo, workflow)
         hist = self.wf.get(k)
         last = self.wf_last_ts.get(k)
         now = _utc(created_at)

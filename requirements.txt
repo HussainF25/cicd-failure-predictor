@@ -13,3 +13,4 @@ prometheus-client>=0.21
 requests>=2.32
 pyyaml>=6
 joblib>=1.4
+shap>=0.46

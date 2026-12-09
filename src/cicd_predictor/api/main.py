@@ -22,6 +22,7 @@ from pydantic import BaseModel, Field
 
 from cicd_predictor.config import PREDICTION_LOG, PRODUCTION_DIR
 from cicd_predictor.data.file_types import count_categories
+from cicd_predictor.explain import explain, global_importance, typical_row
 from cicd_predictor.features import FEATURES, HistoryStore, commit_features
 from cicd_predictor.model import ModelBundle, evaluate
 from cicd_predictor.monitoring.store import PredictionStore
@@ -69,6 +70,9 @@ class State:
     bundle: ModelBundle | None = None
     history: HistoryStore = HistoryStore()
     store: PredictionStore | None = None
+    baseline: dict | None = None    # a typical training run, used to explain predictions
+    background: pd.DataFrame | None = None   # small sample of training runs, for SHAP
+    importance: dict = {}           # model version -> global SHAP importance (computed once)
     model_dir: Path = PRODUCTION_DIR
 
 
@@ -80,7 +84,14 @@ def load_model(model_dir: Path | None = None):
     state.model_dir = model_dir
     state.bundle = ModelBundle.load(model_dir)
     hist = model_dir / "history.joblib"
-    state.history = joblib.load(hist) if hist.exists() else HistoryStore()
+    state.history = joblib.load(hist).normalize_keys() if hist.exists() else HistoryStore()
+    ref = model_dir / "reference.parquet"
+    if ref.exists():
+        reference = pd.read_parquet(ref)
+        state.baseline = typical_row(reference)
+        state.background = reference.sample(min(500, len(reference)), random_state=0).reset_index(drop=True)
+    else:
+        state.baseline, state.background = None, None
     MODEL_INFO.clear()
     MODEL_INFO.labels(version=str(state.bundle.metadata.get("registry_version")),
                       name=state.bundle.metadata.get("model_name", "?")).set(1)
@@ -127,13 +138,20 @@ def to_frame(reqs: list[RunRequest]) -> pd.DataFrame:
     return pd.concat([feats, hist], axis=1)[FEATURES]
 
 
-def _predict(reqs: list[RunRequest]) -> list[dict]:
+def _predict(reqs: list[RunRequest], with_reasons: bool = False) -> list[dict]:
     if state.bundle is None:
         raise HTTPException(503, "no model loaded")
     t0 = time.perf_counter()
     X = to_frame(reqs)
     preds = state.bundle.predict(X)
     latency = (time.perf_counter() - t0) * 1000 / len(reqs)
+    if with_reasons:
+        reasons, method, base_p = explain(state.bundle, X, state.baseline, background=state.background)
+        for p, r in zip(preds, reasons, strict=False):
+            p["top_factors"] = r
+            p["explanation_method"] = method
+            if base_p is not None:
+                p["baseline_probability"] = round(base_p, 4)
     version = state.bundle.metadata.get("registry_version")
     now = datetime.now(timezone.utc).isoformat()
     for r, p, (_, x) in zip(reqs, preds, X.iterrows(), strict=False):
@@ -161,8 +179,26 @@ def model_info():
 
 
 @app.post("/predict")
-def predict(req: RunRequest):
-    return _predict([req])[0]
+def predict(req: RunRequest, explain: bool = True):
+    """Failure probability, risk level and (unless explain=false) the top factors behind it in plain language."""
+    return _predict([req], with_reasons=explain)[0]
+
+
+@app.get("/model/importance")
+def model_importance():
+    """Which inputs the production model relies on most overall (mean absolute SHAP contribution)."""
+    if state.bundle is None:
+        raise HTTPException(503, "no model loaded")
+    version = state.bundle.metadata.get("registry_version")
+    if version not in state.importance:
+        if state.background is None:
+            raise HTTPException(404, "no reference data stored with this model")
+        imp = global_importance(state.bundle, state.background)
+        if imp is None:
+            raise HTTPException(404, "SHAP is not available for this model type")
+        state.importance = {version: imp}
+    return {"model_version": version, "method": "mean |SHAP value| on training runs",
+            "features": state.importance[version]}
 
 
 @app.post("/predict/batch")
