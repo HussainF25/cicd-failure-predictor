@@ -89,6 +89,11 @@ def build_features(raw: pd.DataFrame) -> pd.DataFrame:
     return feats
 
 
+def _utc(x) -> pd.Timestamp:
+    t = pd.Timestamp(x)
+    return t.tz_localize("UTC") if t.tzinfo is None else t.tz_convert("UTC")
+
+
 @dataclass
 class HistoryStore:
     """Online state for the API: the caller sends only commit info and the service fills in
@@ -111,7 +116,7 @@ class HistoryStore:
         hist.append(float(failed))
         del hist[:-WINDOW]
         self.wf_streak[k] = self.wf_streak.get(k, 0) + 1 if failed else 0
-        self.wf_last_ts[k] = pd.Timestamp(created_at)
+        self.wf_last_ts[k] = _utc(created_at)
         a = self.author.setdefault(actor, [0, 0])
         a[0] += 1
         a[1] += int(failed)
@@ -120,7 +125,7 @@ class HistoryStore:
         k = (repo, workflow)
         hist = self.wf.get(k)
         last = self.wf_last_ts.get(k)
-        now = pd.Timestamp(created_at)
+        now = _utc(created_at)
         runs, fails = self.author.get(actor, [0, 0])
         hours = 24 * 7.0
         if last is not None:

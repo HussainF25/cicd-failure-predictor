@@ -139,8 +139,10 @@ def _predict(reqs: list[RunRequest]) -> list[dict]:
         PRED_COUNT.labels(risk_level=p["risk_level"]).inc()
         PRED_LATENCY.observe(latency / 1000)
         PRED_PROB.observe(p["failure_probability"])
+        ctx = {"repo": r.repo, "workflow": r.workflow, "actor": r.actor,
+               "created_at": (r.created_at or datetime.now(timezone.utc)).isoformat()}
         p["prediction_id"] = state.store.log(now, r.run_id, r.repo, version, p["failure_probability"],
-                                             p["will_fail"], latency, x.to_dict())
+                                             p["will_fail"], latency, x.to_dict(), ctx)
         p["model_version"] = version
     return preds
 
@@ -176,8 +178,11 @@ def feedback(fb: Feedback):
     n = state.store.feedback(fb.prediction_id, fb.run_id, fb.failed, fb.cause)
     if n == 0:
         raise HTTPException(404, "prediction not found")
-    for pred in state.store.predicted_for(fb.prediction_id, fb.run_id):
+    for pred, ctx in state.store.predicted_for(fb.prediction_id, fb.run_id):
         FEEDBACK.labels(correct=str(pred == int(fb.failed)).lower()).inc()
+        # the finished run becomes history for the next prediction (same as the offline pipeline)
+        if ctx.get("repo"):
+            state.history.update(ctx["repo"], ctx["workflow"], ctx["actor"], ctx["created_at"], fb.failed)
     return {"updated": n}
 
 

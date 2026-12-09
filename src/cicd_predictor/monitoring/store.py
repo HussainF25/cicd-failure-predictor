@@ -21,7 +21,8 @@ CREATE TABLE IF NOT EXISTS predictions (
     latency_ms REAL,
     features TEXT,
     actual INTEGER,
-    actual_cause TEXT
+    actual_cause TEXT,
+    context TEXT
 );
 CREATE TABLE IF NOT EXISTS errors (id INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT, endpoint TEXT, message TEXT);
 """
@@ -34,16 +35,20 @@ class PredictionStore:
         self._lock = threading.Lock()
         with self._conn() as c:
             c.executescript(SCHEMA)
+            cols = {r[1] for r in c.execute("PRAGMA table_info(predictions)")}
+            if "context" not in cols:   # upgrade databases created by older versions
+                c.execute("ALTER TABLE predictions ADD COLUMN context TEXT")
 
     def _conn(self):
         return sqlite3.connect(self.path, timeout=10)
 
-    def log(self, ts, run_id, repo, model_version, prob, pred, latency_ms, features: dict) -> int:
+    def log(self, ts, run_id, repo, model_version, prob, pred, latency_ms, features: dict, context: dict | None = None) -> int:
         with self._lock, self._conn() as c:
             cur = c.execute(
-                "INSERT INTO predictions (ts, run_id, repo, model_version, probability, predicted, latency_ms, features)"
-                " VALUES (?,?,?,?,?,?,?,?)",
-                (ts, run_id, repo, str(model_version), prob, int(pred), latency_ms, json.dumps(features)))
+                "INSERT INTO predictions (ts, run_id, repo, model_version, probability, predicted, latency_ms, features, context)"
+                " VALUES (?,?,?,?,?,?,?,?,?)",
+                (ts, run_id, repo, str(model_version), prob, int(pred), latency_ms, json.dumps(features),
+                 json.dumps(context or {})))
             return int(cur.lastrowid)
 
     def log_error(self, ts, endpoint, message):
@@ -60,13 +65,14 @@ class PredictionStore:
                                 (int(failed), cause, str(run_id)))
             return cur.rowcount
 
-    def predicted_for(self, prediction_id: int | None, run_id: str | None) -> list[int]:
+    def predicted_for(self, prediction_id: int | None, run_id: str | None) -> list[tuple[int, dict]]:
+        """(predicted label, run context) for the matching predictions."""
         with self._conn() as c:
             if prediction_id is not None:
-                rows = c.execute("SELECT predicted FROM predictions WHERE id=?", (prediction_id,)).fetchall()
+                rows = c.execute("SELECT predicted, context FROM predictions WHERE id=?", (prediction_id,)).fetchall()
             else:
-                rows = c.execute("SELECT predicted FROM predictions WHERE run_id=?", (str(run_id),)).fetchall()
-            return [int(r[0]) for r in rows]
+                rows = c.execute("SELECT predicted, context FROM predictions WHERE run_id=?", (str(run_id),)).fetchall()
+            return [(int(r[0]), json.loads(r[1] or "{}")) for r in rows]
 
     def frame(self, limit: int = 5000) -> pd.DataFrame:
         with self._conn() as c:

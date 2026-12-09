@@ -59,3 +59,15 @@ def test_prometheus_metrics(client, sample_run):
     client.post("/predict", json=sample_run)
     text = client.get("/metrics").text
     assert "predictions_total" in text and "prediction_latency_seconds" in text
+
+
+def test_feedback_updates_history(client, sample_run):
+    """A failed run reported via /feedback must raise the risk inputs of the next run (no training/serving skew)."""
+    from cicd_predictor.api.main import state
+    run = dict(sample_run, repo="org/feedback-test", workflow="wf-x", actor="someone-new")
+    pid = client.post("/predict", json=run).json()["prediction_id"]
+    before = state.history.features("org/feedback-test", "wf-x", "someone-new", "2025-08-01T13:00:00Z")
+    client.post("/feedback", json={"prediction_id": pid, "failed": True})
+    after = state.history.features("org/feedback-test", "wf-x", "someone-new", "2025-08-01T13:00:00Z")
+    assert before["wf_prev_failed"] == 0 and after["wf_prev_failed"] == 1
+    assert after["author_prior_runs"] == before["author_prior_runs"] + 1
