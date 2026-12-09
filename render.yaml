@@ -13,6 +13,8 @@ services:
     envVars:
       - key: PREDICTION_DB
         value: /app/data/monitoring/predictions.db
+      - key: SHAP_ENABLED   # SHAP needs more than the free plan's 512 MB; the API falls back to what-if explanations
+        value: "0"
 
   # The Streamlit dashboard, which talks to the API above over HTTPS.
   - type: web
