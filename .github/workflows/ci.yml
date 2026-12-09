@@ -46,6 +46,6 @@ jobs:
         run: |
           docker run -d -p 8000:8000 --name api cicd-predictor:${{ github.sha }}
           for i in $(seq 1 30); do curl -fs localhost:8000/health && break; sleep 2; done
-          curl -fs localhost:8000/health | grep '"model_loaded":true'
+          curl -fs localhost:8000/health | grep '"model_loaded":true' || { docker ps -a; docker logs api; exit 1; }
           curl -fs -X POST localhost:8000/predict -H 'content-type: application/json' \
             -d '{"repo":"numpy/numpy","event":"push","additions":120,"deletions":10,"files_changed":3}'
