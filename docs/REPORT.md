@@ -1,6 +1,6 @@
 # AI CI/CD Failure Predictor: Project Report (draft)
 
-*MS Data Science Capstone: Production AI & MLOps. Team: **[TODO: team member names]**. Date: **[TODO: submission date]**.*
+*MS Data Science Capstone: Production AI & MLOps. Team: Hussain Farooqui, Areeb Younus, Shariq Ahmed Farid. Date: **[TODO: submission date]**.*
 
 ## 1. Problem
 Continuous integration pipelines fail often, and each failure costs developer waiting time, CI compute minutes

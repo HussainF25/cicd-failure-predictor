@@ -2,6 +2,8 @@
 
 **MS Data Science Capstone: Production AI & MLOps (Category G, project 19)**
 
+**Team:** Hussain Farooqui, Areeb Younus, Shariq Ahmed Farid
+
 Predicts, *before a pipeline runs*, whether a CI/CD build (GitHub Actions) will fail, using commit and
 pipeline-history signals. Exposed as an API and a dashboard, monitored for drift and performance, and kept
 fresh by an automated retrain, revalidate, promote-or-reject loop.

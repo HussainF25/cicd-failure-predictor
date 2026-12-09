@@ -1,7 +1,16 @@
 # Team guide: what each member owns and must be able to explain
 
-Every member must be able to explain and defend their part. Read your section, run the commands, and be ready
-for the questions listed under it.
+Team: **Hussain Farooqui, Areeb Younus, Shariq Ahmed Farid.**
+
+Every member must be able to explain and defend their part. The six sections below are grouped into three roles.
+Pick who takes which role, write the name in the table, then read your sections, run the commands, and be ready
+for the questions listed under them. Everyone should be able to give the one-minute overview from the README.
+
+| Role | Sections | Owner |
+|---|---|---|
+| A. Data and models | 1. Data pipeline and validation, 2. Features and models | _(choose)_ |
+| B. Serving, deployment and monitoring | 3. API, Docker and CI/CD (incl. Render), 4. Dashboard and monitoring | _(choose)_ |
+| C. MLOps loop, testing and report | 5. Feedback loop and promotion gate, 6. Report, testing and documentation | _(choose)_ |
 
 ## 1. Data pipeline and validation
 **Files:** `src/cicd_predictor/data/` (schema, adapt_mendeley, collect_github, validate, synthetic), `dvc.yaml`
@@ -60,6 +69,6 @@ for the questions listed under it.
 - Every decision goes to `reports/decisions.jsonl` and is tagged on the MLflow model version. Old production models are archived in `models/archive/`.
 **Likely questions:** Why not always deploy the newest model? (the noisy-label demo) How would this run on a schedule? (`retrain.yml`)
 
-## 6. (6th member) Report, testing and documentation
+## 6. Report, testing and documentation
 **Files:** `docs/REPORT.md`, `tests/`, `README.md`
 **Know:** the test categories (data, features/leakage, model quality and behaviour, latency, drift, gate, API) and how CI runs them.
