@@ -123,3 +123,15 @@ def test_model_importance(client):
     feats = body["features"]
     assert feats and abs(sum(f["share"] for f in feats) - 1) < 0.01
     assert all(f["label"] for f in feats)
+
+
+def test_explanations_work_without_shap(client, sample_run, monkeypatch):
+    """SHAP_ENABLED=0 (small hosts) falls back to the what-if method with the same response shape."""
+    from cicd_predictor.api.main import state
+    monkeypatch.setenv("SHAP_ENABLED", "0")
+    body = client.post("/predict", json=sample_run).json()
+    assert body["explanation_method"] == "what-if" and body["top_factors"]
+    state.importance = {}
+    imp = client.get("/model/importance").json()
+    assert "what-if" in imp["method"] and abs(sum(f["share"] for f in imp["features"]) - 1) < 0.01
+    state.importance = {}

@@ -381,7 +381,8 @@ def page_models():
         fig.update_layout(height=120 + 28 * len(fi), xaxis_tickformat=".0%", yaxis={"categoryorder": "total ascending"})
         st.plotly_chart(fig, width="stretch")
         top = fi.iloc[::-1].head(3)["label"].tolist()
-        ui.explain(f"Using SHAP on hundreds of training runs, this shows how much each input moves the predictions "
+        how = "SHAP" if "SHAP" in imp.get("method", "") else "a what-if test (SHAP is switched off on this server)"
+        ui.explain(f"Using {how} on a sample of training runs, this shows how much each input moves the predictions "
                    f"on average. The model leans most on <b>{', '.join(top)}</b>. In plain words: the best warning "
                    "sign of a failure is a workflow or author that has been failing recently, which matches how "
                    "flaky pipelines behave in practice.")

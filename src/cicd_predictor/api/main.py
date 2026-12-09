@@ -193,12 +193,9 @@ def model_importance():
     if version not in state.importance:
         if state.background is None:
             raise HTTPException(404, "no reference data stored with this model")
-        imp = global_importance(state.bundle, state.background)
-        if imp is None:
-            raise HTTPException(404, "SHAP is not available for this model type")
-        state.importance = {version: imp}
-    return {"model_version": version, "method": "mean |SHAP value| on training runs",
-            "features": state.importance[version]}
+        state.importance = {version: global_importance(state.bundle, state.background)}
+    rows, method = state.importance[version]
+    return {"model_version": version, "method": method, "features": rows}
 
 
 @app.post("/predict/batch")

@@ -21,6 +21,8 @@ avoids splitting the credit between correlated columns.
 """
 from __future__ import annotations
 
+import os
+
 import numpy as np
 import pandas as pd
 
@@ -168,7 +170,10 @@ _EXPLAINERS: dict[int, tuple] = {}     # id(model) -> (model, explainer)
 def shap_contributions(bundle, X: pd.DataFrame, background: pd.DataFrame | None = None,
                        approximate: bool = False) -> tuple[pd.DataFrame, float] | None:
     """SHAP contribution of every original feature for every row of X, in probability units, and the
-    model's starting point (expected probability). Returns None when SHAP cannot explain this model."""
+    model's starting point (expected probability). Returns None when SHAP cannot explain this model,
+    or when it is switched off with SHAP_ENABLED=0 (saves ~110 MB of RAM on small hosts)."""
+    if os.environ.get("SHAP_ENABLED", "1") == "0":
+        return None
     try:
         import shap
     except ImportError:
@@ -229,15 +234,31 @@ def explain(bundle, X: pd.DataFrame, baseline: dict | None, top: int = 5,
     return out, "shap", base_p
 
 
-def global_importance(bundle, sample: pd.DataFrame, n: int = 80) -> list[dict] | None:
-    """What the model relies on overall: mean |SHAP contribution| per input over a sample of training runs."""
+def _what_if_importance(bundle, X: pd.DataFrame) -> pd.Series:
+    """Fallback global importance: mean |change in probability| when one input is set to its typical value."""
+    used = [f for f in (bundle.metadata.get("features") or FEATURES) if f in X]
+    base = typical_row(X)
+    p0 = bundle.predict_proba(X)
+    frames = []
+    for f in used:
+        Z = X.copy()
+        Z[f] = base[f]
+        frames.append(Z)
+    p = bundle.predict_proba(pd.concat(frames, ignore_index=True)).reshape(len(used), len(X))
+    return pd.Series(np.abs(p0[None, :] - p).mean(axis=1), index=used)
+
+
+def global_importance(bundle, sample: pd.DataFrame, n: int = 80) -> tuple[list[dict], str]:
+    """What the model relies on overall: mean |SHAP contribution| per input over a sample of training runs
+    (or the what-if equivalent when SHAP is unavailable). Returns (rows, method)."""
     X = sample.sample(min(n, len(sample)), random_state=0)
     res = shap_contributions(bundle, X, background=sample.sample(min(200, len(sample)), random_state=1))
     if res is None:
-        return None
-    contrib, _ = res
-    imp = contrib.abs().mean().sort_values(ascending=False)
+        imp, method = _what_if_importance(bundle, X), "mean |what-if change| on training runs"
+    else:
+        imp, method = res[0].abs().mean(), "mean |SHAP value| on training runs"
+    imp = imp.sort_values(ascending=False)
     total = float(imp.sum()) or 1.0
     group_of = {f: g for g, fs in GROUPS.items() for f in fs}
     return [{"feature": f, "label": FEATURE_LABELS.get(f, f), "group": GROUP_TITLES.get(group_of.get(f, ""), ""),
-             "mean_abs_impact": round(float(v), 4), "share": round(float(v) / total, 4)} for f, v in imp.items()]
+             "mean_abs_impact": round(float(v), 4), "share": round(float(v) / total, 4)} for f, v in imp.items()], method
