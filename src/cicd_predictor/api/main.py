@@ -5,6 +5,7 @@ Docs at /docs. Prometheus metrics at /metrics.
 """
 from __future__ import annotations
 
+import json
 import os
 import time
 from contextlib import asynccontextmanager
@@ -202,6 +203,32 @@ def monitoring_summary():
             thr = state.bundle.threshold if state.bundle else 0.5
             out["live_metrics"] = evaluate(lab.actual.astype(int), lab.probability.values, thr)
     return out
+
+
+@app.get("/monitoring/recent")
+def monitoring_recent(limit: int = 2000):
+    """Recent prediction log rows (no raw features), so a remote dashboard can draw charts."""
+    df = state.store.frame(min(int(limit), 5000))
+    cols = ["id", "ts", "repo", "model_version", "probability", "predicted", "latency_ms", "actual"]
+    df = df[[c for c in cols if c in df.columns]]
+    return JSONResponse(content=df.astype(object).where(df.notna(), None).to_dict(orient="records"))
+
+
+@app.get("/monitoring/drift")
+def monitoring_drift(limit: int = 3000):
+    """PSI drift of recent live traffic against the production model's training reference."""
+    from cicd_predictor.monitoring.drift import drift_report
+
+    ref_p = Path(state.model_dir) / "reference.parquet"
+    df = state.store.frame(min(int(limit), 5000))
+    if state.bundle is None or not ref_p.exists():
+        raise HTTPException(503, "no model or reference data loaded")
+    if len(df) < 100:
+        return {"n_current": len(df), "message": "need at least 100 logged predictions"}
+    cur = pd.DataFrame([json.loads(f) for f in df["features"]])
+    rep = drift_report(pd.read_parquet(ref_p), cur, features=state.bundle.metadata.get("features"))
+    rep["n_current"] = len(df)
+    return JSONResponse(content=json.loads(json.dumps(rep, default=float)))
 
 
 @app.post("/admin/reload")

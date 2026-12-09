@@ -1,6 +1,7 @@
 name: CD
 # Runs after CI succeeds on main: builds the image and publishes it to GitHub Container Registry,
-# then (optionally) triggers a redeploy on Render. Set the RENDER_DEPLOY_HOOK_URL secret to enable.
+# The Render Blueprint (render.yaml) redeploys by itself after CI passes, so the optional deploy hook below
+# is only needed for a service created by hand. Set the RENDER_DEPLOY_HOOK_URL secret to enable it.
 on:
   workflow_run:
     workflows: [CI]

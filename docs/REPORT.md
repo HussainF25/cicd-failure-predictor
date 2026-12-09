@@ -62,14 +62,14 @@ See the diagram in README.md. Components: data adapter and GitHub collector, val
 tracking and registry, promotion gate, FastAPI service in Docker, Streamlit dashboard, Prometheus and Grafana, and the feedback loop.
 
 ## 6. Testing
-49 automated tests run in GitHub Actions on every push:
+50 automated tests run in GitHub Actions on every push:
 data contract and validation, labeling rules, dataset adapter, feature leakage (including runs still in progress), online/offline feature parity, model
 quality against the baseline, behavioural tests (risky change scores above a docs-only change), latency budget,
 drift detection, promotion gate rejection, and API contract, errors and metrics.
 
 ## 7. Deployment
 Docker image (API, dashboard and jobs) and docker-compose for the full stack. GitHub Actions CI (lint, tests, smoke pipeline,
-image build, container smoke test) and CD (publish to GHCR, trigger the Render deploy hook). **[TODO: deployed URL, if the Render deployment is done; otherwise state that the image is published to GitHub Container Registry and run with docker compose.]**
+image build, container smoke test) and CD (publish to GHCR). A Render Blueprint (`render.yaml`) deploys the API and dashboard as two free public web services that redeploy only after CI passes. Live API: **[TODO: https://...onrender.com/docs]**, dashboard: **[TODO: https://...onrender.com]**.
 
 ## 8. Monitoring
 Prediction log with ground-truth feedback (live precision, recall, F1 and PR-AUC), latency, error rate, prediction

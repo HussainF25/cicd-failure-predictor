@@ -38,7 +38,7 @@ for the questions listed under it.
 **Know:**
 - Endpoints: `/predict`, `/predict/batch`, `/feedback`, `/model`, `/monitoring/summary`, `/metrics`, `/admin/reload`.
 - The API fills history features from an online `HistoryStore`. A test checks it matches the offline pipeline exactly.
-- CI: lint, 49 tests, end-to-end smoke pipeline, Docker build, container smoke test. CD: push image to GHCR, then trigger the Render deploy hook.
+- CI: lint, 50 tests, end-to-end smoke pipeline, Docker build, container smoke test. CD: push image to GHCR. Render (`render.yaml`) redeploys the public API and dashboard only after CI passes.
 **Likely questions:** How is deployment repeatable? What happens if the model file is missing? (`/health` says `no_model`, 503 on predict)
 
 ## 4. Dashboard and monitoring

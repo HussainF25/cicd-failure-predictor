@@ -71,3 +71,11 @@ def test_feedback_updates_history(client, sample_run):
     after = state.history.features("org/feedback-test", "wf-x", "someone-new", "2025-08-01T13:00:00Z")
     assert before["wf_prev_failed"] == 0 and after["wf_prev_failed"] == 1
     assert after["author_prior_runs"] == before["author_prior_runs"] + 1
+
+
+def test_monitoring_recent_and_drift(client, sample_run):
+    client.post("/predict/batch", json=[dict(sample_run, additions=i) for i in range(120)])
+    rows = client.get("/monitoring/recent?limit=50").json()
+    assert len(rows) == 50 and {"probability", "latency_ms", "actual"} <= set(rows[0])
+    drift = client.get("/monitoring/drift").json()
+    assert drift["n_current"] >= 100 and "features" in drift and "dataset_drift" in drift

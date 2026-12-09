@@ -11,7 +11,7 @@ fresh by an automated retrain, revalidate, promote-or-reject loop.
 | **Problem** | Failed CI runs waste developer time and compute and delay releases. Flagging risky runs early lets teams review, split or fix a change before burning a pipeline. |
 | **Data** | 96,258 real GitHub Actions runs from 30 large open-source repos (Feb 2025 to Apr 2026), from the public [Mendeley CI/CD failure-forecasting dataset](https://data.mendeley.com/datasets/mggwn7rj9f). 8% failures. |
 | **Model** | A no-ML baseline rule plus Logistic Regression, Random Forest, XGBoost and LightGBM, compared on a time-based split and **selected on a validation slice**. Production model: Random Forest, **test ROC-AUC 0.87, PR-AUC 0.56** (random = 0.10, simple rule = 0.52), p95 latency about 20 ms. |
-| **MLOps** | DVC, pandera validation, MLflow tracking and registry, pytest (49 tests), Docker, GitHub Actions CI/CD, FastAPI, Streamlit, Prometheus and Grafana, PSI drift detection, champion/challenger gate. |
+| **MLOps** | DVC, pandera validation, MLflow tracking and registry, pytest (50 tests), Docker, GitHub Actions CI/CD, FastAPI, Streamlit, Prometheus and Grafana, PSI drift detection, champion/challenger gate. |
 
 ## Architecture
 
@@ -45,9 +45,9 @@ flowchart LR
 | 2 | Data pipeline (source, ingestion, validation, versioning) | `data/adapt_mendeley.py` → `data/validate.py` (pandera contract) → `features.py`; `dvc.yaml` stages |
 | 3 | Model development (train, compare, justify) | `train.py`, `model.py`: naive baseline + 4 models, selection on validation, test reported once; `reports/model_comparison.csv`; dashboard "Models" tab |
 | 4 | Experiment & model tracking | MLflow (`mlflow.db`): every run logs params, metrics and data-version hash; registry with `champion`/`challenger` aliases and gate tags |
-| 5 | Automated testing | `tests/`: data contract, leakage, online/offline parity, model quality, behavioural, latency, gate, API (49 tests) |
-| 6 | Repeatable deployment | `Dockerfile`, `docker-compose.yml`, `.github/workflows/ci.yml` + `cd.yml` (GHCR image, Render deploy hook) |
-| 7 | Production application | FastAPI (`/predict`, `/predict/batch`, `/feedback`, `/model`, `/monitoring/summary`, `/metrics`) + Streamlit dashboard |
+| 5 | Automated testing | `tests/`: data contract, leakage, online/offline parity, model quality, behavioural, latency, gate, API (50 tests) |
+| 6 | Repeatable deployment | `Dockerfile`, `docker-compose.yml`, `.github/workflows/ci.yml` + `cd.yml` (GHCR image), `render.yaml` (public deploy on Render, redeploys only after CI passes) |
+| 7 | Production application | FastAPI (`/predict`, `/predict/batch`, `/feedback`, `/model`, `/monitoring/summary`, `/monitoring/recent`, `/monitoring/drift`, `/metrics`) + Streamlit dashboard |
 | 8 | Monitoring | Latency, errors, confidence, prediction distribution, live accuracy/F1 from feedback, PSI data and prediction drift, Prometheus/Grafana |
 | 9 | Feedback loop | `pipeline/feedback_loop.py` + `pipeline/promote.py`; `.github/workflows/retrain.yml`; 4 demo scenarios (below) |
 
@@ -59,7 +59,7 @@ make install
 
 # put final_research_dataset_MASTER.csv in data/external/ (download from Mendeley, link above)
 make pipeline        # ingest -> validate -> features -> train 4 models -> register -> promote
-make test            # 49 tests
+make test            # 50 tests
 make api             # http://localhost:8000/docs
 make dashboard       # http://localhost:8501   (in a second terminal)
 make mlflow-ui       # http://localhost:5000   (in a third terminal)
@@ -126,6 +126,20 @@ monitoring/    Prometheus + Grafana provisioning
 .github/       CI, CD, scheduled retraining
 ```
 
+## Public deployment (Render, free plan)
+
+`render.yaml` is a Render Blueprint that creates two free web services from the same Dockerfile:
+`cicd-failure-api` (FastAPI, `/docs`, `/health`) and `cicd-failure-dashboard` (Streamlit, talks to the API over HTTPS).
+Both redeploy automatically on every push to `main`, but only after the GitHub CI checks pass.
+
+1. Sign in at render.com with GitHub and allow access to this repository.
+2. New > Blueprint > pick this repo > Apply. When asked for `API_URL`, paste the API service's URL
+   (`https://cicd-failure-api-xxxx.onrender.com`; it can be set later under the dashboard service's Environment).
+3. Check `https://<api>.onrender.com/health` returns `{"status":"ok","model_loaded":true}`, then send traffic:
+   `python scripts/simulate_traffic.py data/incoming/batch_2026-03.csv --n 300 --api https://<api>.onrender.com`.
+
+The API image is about 360 MB in memory with the Random Forest loaded, within the free plan's 512 MB.
+
 ## DVC remote (data versioning)
 
 `dvc.lock` is committed, so the exact data and model hashes of every pipeline stage are recorded in git and
@@ -158,7 +172,8 @@ Until this is set up, the scheduled retraining workflow skips itself; the feedba
 
 - The Mendeley file has no per-file paths or failure causes, so file-type features and the cause model are only
   active with data from the GitHub collector.
-- No public URL yet (optional; see the Render steps in the handoff doc). `/admin/reload` has no authentication,
+- The free Render plan sleeps after about 15 idle minutes (first request then takes about a minute) and its disk is
+  not persistent, so the live prediction log resets on each redeploy. `/admin/reload` has no authentication,
   which is fine for a demo but would need a token in a real deployment.
 - The drift and broken-label scenarios are simulated from real batches. The March and April 2026 batches are real.
 - History features (recent failure rate, author record) are the strongest signals, so brand-new repos start with priors.

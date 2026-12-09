@@ -1,0 +1,28 @@
+# Render Blueprint: public deployment on Render's free plan.
+# Render dashboard -> New -> Blueprint -> pick this repo. It creates two web services from the same Dockerfile.
+# Free instances sleep after ~15 minutes idle; the first request after that takes ~1 minute to wake up.
+services:
+  # The prediction API (FastAPI). Public URL: https://<name>.onrender.com/docs
+  - type: web
+    name: cicd-failure-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass   # redeploy on push to main, only after CI passes
+    envVars:
+      - key: PREDICTION_DB
+        value: /app/data/monitoring/predictions.db
+
+  # The Streamlit dashboard, which talks to the API above over HTTPS.
+  - type: web
+    name: cicd-failure-dashboard
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerCommand: sh -c "streamlit run dashboard/app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true --browser.gatherUsageStats false"
+    healthCheckPath: /_stcore/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: API_URL
+        sync: false   # Render asks for this during setup: paste the API's https://....onrender.com URL

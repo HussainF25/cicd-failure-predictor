@@ -14,5 +14,7 @@ COPY scripts ./scripts
 # models/ and data/ are mounted as volumes (docker-compose) or baked in by the CD pipeline
 COPY models ./models
 EXPOSE 8000 8501
-HEALTHCHECK --interval=30s --timeout=5s CMD curl -fs http://localhost:8000/health || exit 1
-CMD ["uvicorn", "cicd_predictor.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# PORT is set by hosting platforms such as Render; it defaults to 8000 locally / in docker-compose.
+ENV PORT=8000
+HEALTHCHECK --interval=30s --timeout=5s CMD curl -fs http://localhost:${PORT}/health || exit 1
+CMD ["sh", "-c", "uvicorn cicd_predictor.api.main:app --host 0.0.0.0 --port ${PORT}"]
