@@ -62,6 +62,7 @@ jobs:
           dvc status ingest
           python scripts/mlops_store.py seed-registry
           python -m cicd_predictor.features data/raw/runs.csv data/processed/features.parquet
+          echo "RESTORED=1" >> $GITHUB_ENV
 
       - name: Get the new data batch
         run: |
@@ -91,7 +92,7 @@ jobs:
         run: pytest -q
 
       - name: Version the data and push data + registry to the store
-        if: always() && env.NO_DATA != '1' || env.BOOTSTRAPPED == '1'
+        if: always() && env.RESTORED == '1' && (env.NO_DATA != '1' || env.BOOTSTRAPPED == '1')
         run: |
           if [ "$DECISION" = rejected ]; then
             # rejected batch stays out of the training set: restore the data to the committed version
