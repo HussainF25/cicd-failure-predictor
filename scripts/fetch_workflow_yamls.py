@@ -6,6 +6,7 @@ Output (small text files, fine to commit):
 
     data/workflows/index.csv                         repo, workflow, name, path, sha, created_at, status
     data/workflows/<owner>__<repo>/<workflow>/<sha>.yml
+    data/workflows/workflow_names.json               repo -> workflow id -> name (every workflow GitHub lists)
 
 Usage (needs a GitHub token; `gh auth token` is used if GITHUB_TOKEN is not set):
     python scripts/fetch_workflow_yamls.py data/raw/runs.csv
@@ -18,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import json
 import os
 import subprocess
 import sys
@@ -86,6 +88,8 @@ def main():
     done = pd.read_csv(idx_path, dtype=str) if idx_path.exists() else pd.DataFrame()
     have = set(zip(done.get("workflow", []), done.get("sha", []), strict=False))
     rows = done.to_dict("records")
+    names_path = out / "workflow_names.json"
+    names = json.loads(names_path.read_text()) if names_path.exists() else {}
 
     for repo, g in targets.groupby("repo"):
         try:
@@ -100,6 +104,8 @@ def main():
         except requests.HTTPError as e:
             print(f"  {repo}: cannot list workflows ({e})")
             continue
+        names[repo] = {k: w.get("name", "") for k, w in sorted(wfs.items())}
+        names_path.write_text(json.dumps(names, indent=1, sort_keys=True))
         for t in g.itertuples():
             if (t.workflow, t.sha) in have:
                 continue
