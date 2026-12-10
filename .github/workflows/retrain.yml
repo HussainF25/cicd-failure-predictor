@@ -1,14 +1,24 @@
 name: Retrain (feedback loop)
-# Scheduled MLOps loop: collect fresh CI runs from GitHub -> validate -> drift/performance check
-# -> retrain -> promotion gate -> if promoted, open a PR with the new production model.
-# Needs a DVC remote holding data/raw (see README "DVC remote"); secrets: DVC remote credentials.
+# Scheduled MLOps loop, fully inside GitHub (no external account):
+#   restore versioned data + model registry (GitHub Release "mlops-store" = DVC remote + MLflow db)
+#   -> collect fresh CI runs from the GitHub API (or the next held-out batch) -> validate
+#   -> score with the production model: drift / performance / label-shift detection
+#   -> retrain 5 models -> register the candidate in the MLflow registry
+#   -> promotion gate (candidate vs production on the same latest data)
+#   -> promoted: new data version (dvc.lock) + model opened as a PR; merging it redeploys via CI/CD + Render
+#   -> rejected: production model kept, batch quarantined; the decision is still recorded in the registry
 on:
   schedule:
     - cron: "0 3 * * 1"   # Mondays 03:00 UTC
   workflow_dispatch:
     inputs:
+      source:
+        description: "New data: fresh runs from the GitHub API, or the next held-out Mendeley batch"
+        type: choice
+        options: [github, holdout]
+        default: github
       force:
-        description: "Force retraining even without drift"
+        description: "Force retraining even if no drift/performance trigger fires"
         type: boolean
         default: false
 
@@ -16,9 +26,21 @@ permissions:
   contents: write
   pull-requests: write
 
+concurrency:
+  group: retrain
+  cancel-in-progress: false
+
+env:
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  MLFLOW_DISABLE_AGENT_HINT: "1"
+  MLFLOW_DISABLE_TELEMETRY: "true"
+  DO_NOT_TRACK: "true"
+
 jobs:
   loop:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,34 +48,94 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements-dev.txt && pip install -e .
-      - name: Pull versioned data
-        env:
-          DAGSHUB_TOKEN: ${{ secrets.DAGSHUB_TOKEN }}
+
+      - name: Restore versioned data and model registry
         run: |
-          if [ -z "$DAGSHUB_TOKEN" ]; then echo "No DVC remote configured; skipping"; echo "SKIP=1" >> $GITHUB_ENV; exit 0; fi
-          dvc remote modify origin --local password "$DAGSHUB_TOKEN"
-          dvc pull
-      - name: Collect new CI runs from GitHub
-        if: env.SKIP != '1'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          python scripts/mlops_store.py pull
+          if ! dvc pull data/external/final_research_dataset_MASTER.csv.dvc ingest; then
+            echo "::notice::Data store is empty or incomplete: bootstrapping from the public Mendeley dataset"
+            [ -f data/external/final_research_dataset_MASTER.csv ] || python scripts/fetch_mendeley.py data/external/final_research_dataset_MASTER.csv
+            dvc repro ingest
+            git diff --exit-code dvc.lock || { echo "::error::rebuilt data does not match dvc.lock"; exit 1; }
+            echo "BOOTSTRAPPED=1" >> $GITHUB_ENV
+          fi
+          dvc status ingest
+          python scripts/mlops_store.py seed-registry
+          python -m cicd_predictor.features data/raw/runs.csv data/processed/features.parquet
+
+      - name: Get the new data batch
         run: |
-          python -m cicd_predictor.data.collect_github --repos $(cat config/repos.txt) --max-runs 150 \
-            --out data/incoming/github_$(date +%Y%m%d).csv
-      - name: Run feedback loop
-        if: env.SKIP != '1'
+          SOURCE="${{ inputs.source || 'github' }}"
+          F=""
+          if [ "$SOURCE" = github ]; then
+            F=data/incoming/github_$(date -u +%Y%m%d_%H%M).csv
+            python -m cicd_predictor.data.collect_github --repos $(cat config/repos.txt) --max-runs 50 --out "$F" \
+              || { echo "::warning::GitHub collection failed; falling back to the next held-out batch"; rm -f "$F"; F=""; }
+          fi
+          [ -n "$F" ] || F=$(python scripts/retrain_helpers.py next-holdout)
+          [ -n "$F" ] || { echo "::notice::No new data to process"; echo "NO_DATA=1" >> $GITHUB_ENV; }
+          echo "BATCH=$F" >> $GITHUB_ENV
+          [ -z "$F" ] || { echo "batch: $F"; wc -l "$F"; }
+
+      - name: Feedback loop (detect -> retrain -> register -> gate -> promote/reject)
+        if: env.NO_DATA != '1'
         run: |
-          python -m cicd_predictor.pipeline.feedback_loop data/incoming/github_$(date +%Y%m%d).csv \
-            ${{ inputs.force && '--force-retrain' || '' }}
-      - name: Open PR with promoted model
-        if: env.SKIP != '1'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          python -m cicd_predictor.pipeline.feedback_loop "$BATCH" ${{ inputs.force && '--force-retrain' || '' }}
+          python scripts/retrain_helpers.py summary summary.md
+          cat summary.md >> $GITHUB_STEP_SUMMARY
+          DECISION=$(python -c "import json,glob,os; r=json.load(open(max(glob.glob('reports/feedback_loop/*.json'), key=os.path.getmtime))); print(r.get('decision') or ('skipped' if 'skipped' in r['action'] else 'kept'))")
+          echo "DECISION=$DECISION" >> $GITHUB_ENV
+
+      - name: Revalidate the promoted model (test suite against the new production model)
+        if: env.DECISION == 'promoted'
+        run: pytest -q
+
+      - name: Version the data and push data + registry to the store
+        if: always() && env.NO_DATA != '1' || env.BOOTSTRAPPED == '1'
         run: |
-          if git diff --quiet models/production; then echo "Model unchanged"; exit 0; fi
-          dvc push || true
-          BR=retrain/$(date +%Y%m%d)
-          git config user.name "mlops-bot"; git config user.email "mlops-bot@users.noreply.github.com"
-          git checkout -b $BR && git add models/production reports && git commit -m "Promote retrained model ($BR)"
-          git push origin $BR
-          gh pr create --title "Promote retrained model ($BR)" --body-file reports/feedback_loop/$(ls -t reports/feedback_loop | grep json | head -1)
+          if [ "$DECISION" = rejected ]; then
+            # rejected batch stays out of the training set: restore the data to the committed version
+            rm -f data/incoming/github_*.csv
+            dvc checkout -f ingest
+          elif [ "$DECISION" = promoted ] || [ "$DECISION" = kept ]; then
+            dvc commit -f ingest   # new data version: hash of the grown training set goes into dvc.lock
+          fi
+          dvc push data/external/final_research_dataset_MASTER.csv.dvc ingest
+          python scripts/mlops_store.py push
+          git status --short
+
+      - name: Open a PR with the new data version / promoted model
+        if: env.DECISION == 'promoted' || env.DECISION == 'kept'
+        run: |
+          if [ "${{ github.ref }}" != refs/heads/main ]; then echo "Run on ${{ github.ref }}: not opening a PR (only runs on main do)"; exit 0; fi
+          if git diff --quiet -- dvc.lock models/production; then echo "nothing to commit"; exit 0; fi
+          BR=retrain/$(date -u +%Y%m%d)-${{ github.run_id }}
+          if [ "$DECISION" = promoted ]; then
+            V=$(python -c "import json; m=json.load(open('models/production/metadata.json')); print(m['model_name'], 'v' + str(m['registry_version']))")
+            TITLE="Retrain: promote $V (passed the promotion gate)"
+          else
+            TITLE="Data: add $(basename "$BATCH" .csv) to the training set (production model kept)"
+          fi
+          git config user.name "mlops-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BR"
+          git add -u dvc.lock models/production reports
+          git commit -m "$TITLE" -m "Automated by the retrain workflow: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          git push origin "$BR"
+          printf '\n---\nWorkflow run: %s\n\nMerging this PR runs CI and redeploys the API (Render) with the new model. Data is versioned by DVC (dvc.lock) in the `mlops-store` release.\n' \
+            "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >> summary.md
+          gh pr create --base main --head "$BR" --title "$TITLE" --body-file summary.md \
+            || echo "::warning::Could not open the PR automatically (allow Actions to create PRs in Settings > Actions). Branch $BR is pushed: ${{ github.server_url }}/${{ github.repository }}/compare/main...$BR"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: retrain-evidence
+          path: |
+            summary.md
+            reports/feedback_loop/
+            reports/decisions.jsonl
+            reports/model_comparison.csv
+            reports/train_metrics.json
+            data/quarantine/
+            mlflow.db
+          if-no-files-found: ignore
