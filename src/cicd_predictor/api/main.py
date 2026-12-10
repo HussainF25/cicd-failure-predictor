@@ -74,6 +74,7 @@ class State:
     history: HistoryStore = HistoryStore()
     store: PredictionStore | None = None
     model_dir: Path = PRODUCTION_DIR
+    baseline: dict | None = None      # "typical run" for the what-if reasons
 
 
 state = State()
@@ -92,6 +93,8 @@ def load_model(model_dir: Path | None = None):
     state.bundle = ModelBundle.load(model_dir)
     hist = model_dir / "history.joblib"
     state.history = joblib.load(hist) if hist.exists() else HistoryStore()
+    ref = model_dir / "reference.parquet"
+    state.baseline = insight.baseline_from_reference(pd.read_parquet(ref)) if ref.exists() else None
     MODEL_INFO.clear()
     MODEL_INFO.labels(version=str(state.bundle.metadata.get("registry_version")),
                       name=state.bundle.metadata.get("model_name", "?")).set(1)
@@ -147,7 +150,10 @@ def _predict(reqs: list[RunRequest]) -> list[dict]:
     latency = (time.perf_counter() - t0) * 1000 / len(reqs)
     version = state.bundle.metadata.get("registry_version")
     now = datetime.now(timezone.utc).isoformat()
-    for r, p, (_, x) in zip(reqs, preds, X.iterrows(), strict=False):
+    contribs = (insight.contributions(state.bundle.predict_proba, X, state.baseline,
+                                      state.bundle.metadata.get("features"))
+                if state.baseline else [{}] * len(reqs))
+    for r, p, (_, x), contrib in zip(reqs, preds, X.iterrows(), contribs, strict=False):
         PRED_COUNT.labels(risk_level=p["risk_level"]).inc()
         PRED_LATENCY.observe(latency / 1000)
         PRED_PROB.observe(p["failure_probability"])
@@ -162,7 +168,7 @@ def _predict(reqs: list[RunRequest]) -> list[dict]:
         p["threshold_used"] = thr
         p["sensitivity"] = r.sensitivity
         p.update(insight.explain(x.to_dict(), state.history.wf.get((r.repo, _wf(r.workflow))), prob,
-                                 p["alert"], p.get("risk_level", "")))
+                                 p["alert"], p.get("risk_level", ""), contrib, thr, r.sensitivity))
         p["cost_estimate"] = insight.estimate(prob)
     return preds
 
@@ -177,6 +183,22 @@ def model_info():
     if state.bundle is None:
         raise HTTPException(503, "no model loaded")
     return state.bundle.metadata
+
+
+@app.get("/catalog")
+def catalog():
+    """Repositories and workflows the model has run history for (what the dashboard dropdowns offer)."""
+    names_p = Path(__file__).with_name("workflow_names.json")   # names looked up on GitHub
+    names = json.loads(names_p.read_text()) if names_p.exists() else {}
+    repos: dict[str, list] = {}
+    for (repo, wf), hist in state.history.wf.items():
+        repos.setdefault(repo, []).append({
+            "id": str(wf), "name": names.get(repo, {}).get(str(wf)),
+            "recent_runs": len(hist), "recent_failures": int(sum(hist)),
+            "fail_streak": int(state.history.wf_streak.get((repo, wf), 0))})
+    for wfs in repos.values():
+        wfs.sort(key=lambda w: (w["name"] is None, -w["recent_runs"], w["id"]))
+    return {"repos": dict(sorted(repos.items()))}
 
 
 @app.post("/predict")

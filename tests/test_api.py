@@ -79,3 +79,16 @@ def test_monitoring_recent_and_drift(client, sample_run):
     assert len(rows) == 50 and {"probability", "latency_ms", "actual"} <= set(rows[0])
     drift = client.get("/monitoring/drift").json()
     assert drift["n_current"] >= 100 and "features" in drift and "dataset_drift" in drift
+
+
+def test_predict_gives_verdict_and_reasons(client, sample_run):
+    body = client.post("/predict", json=sample_run).json()
+    assert body["verdict"] in {"PASS", "FAIL"} and body["verdict"] == ("FAIL" if body["alert"] else "PASS")
+    assert body["description"] and isinstance(body["reasons"], list)
+    for r in body["reasons"]:
+        assert abs(r["impact"]) >= 0.01 and r["direction"] in {"up", "down"}
+
+
+def test_catalog_lists_known_workflows(client, sample_run):
+    repos = client.get("/catalog").json()["repos"]
+    assert repos and all({"id", "recent_runs", "recent_failures"} <= set(w) for wfs in repos.values() for w in wfs)

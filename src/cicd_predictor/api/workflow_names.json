@@ -1,0 +1,53 @@
+{
+ "actions/cache": {
+  "10763868": "Check dist content",
+  "1204863": "Code scanning",
+  "120661576": "Publish immutable action",
+  "16788324": "Close inactive issues",
+  "2505148": "License check",
+  "33011": "Tests",
+  "45788575": "Assign issue",
+  "45788576": "Assign pull request reviewer",
+  "87918438": "Release new action version"
+ },
+ "actions/checkout": {
+  "120633763": "Publish Immutable Action Version",
+  "12079550": "Check dist",
+  "14067245": "CodeQL",
+  "2170863": "Licensed",
+  "3160": "Build and Test",
+  "36520757": "Update Main Version"
+ },
+ "actions/runner": {
+  "1221321": "Code Scanning - Action",
+  "160056": "Runner CI",
+  "161938169": "Docker/Buildx Version Upgrade",
+  "188203837": "Auto Update Node Version",
+  "188491371": "NPM Audit Fix with TypeScript Auto-Fix",
+  "188491372": "NPM Audit Fix",
+  "190112419": "Dependency Status Check",
+  "209888974": "Publish DockerImage from Release Branch",
+  "3200": "Runner CI",
+  "65610411": "Stale Bot",
+  "66568339": "DotNet SDK Upgrade",
+  "74081087": "Close Bugs Bot",
+  "74081088": "Close Features Bot"
+ },
+ "actions/setup-node": {
+  "10666101": "e2e-cache",
+  "1184317": "proxy",
+  "1184319": "versions",
+  "12525748": "Check dist",
+  "151460": "Main workflow",
+  "2171374": "Licensed",
+  "2478750": "CodeQL analysis",
+  "43571586": "Basic validation",
+  "50784685": "Update configuration files"
+ },
+ "denoland/deno": {
+  "195725": "build",
+  "254549617": "ci",
+  "254705903": "pr",
+  "345458094": "CodeQL"
+ }
+}

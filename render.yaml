@@ -13,7 +13,7 @@ services:
     envVars:
       - key: PREDICTION_DB
         value: /app/data/monitoring/predictions.db
-      - key: SHAP_ENABLED   # SHAP needs more than the free plan's 512 MB; the API falls back to what-if explanations
+      - key: SHAP_ENABLED   # SHAP needs more than the free plan's 512 MB; reasons use the model's what-if impacts instead
         value: "0"
 
   # The Streamlit dashboard, which talks to the API above over HTTPS.
@@ -22,9 +22,12 @@ services:
     runtime: docker
     plan: free
     dockerfilePath: ./Dockerfile
-    dockerCommand: sh -c "python -m streamlit run dashboard/app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true --browser.gatherUsageStats false"
+    # No shell wrapper: Render runs this command directly, so the port comes from STREAMLIT_SERVER_PORT below.
+    dockerCommand: python -m streamlit run dashboard/app.py --server.address 0.0.0.0 --server.headless true --browser.gatherUsageStats false
     healthCheckPath: /_stcore/health
     autoDeployTrigger: checksPass
     envVars:
+      - key: STREAMLIT_SERVER_PORT   # Render's default port for web services
+        value: "10000"
       - key: API_URL
         sync: false   # Render asks for this during setup: paste the API's https://....onrender.com URL
