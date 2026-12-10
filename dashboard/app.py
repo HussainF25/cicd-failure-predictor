@@ -42,6 +42,7 @@ html, body, [class*="css"], .stMarkdown, .stText, button, input, textarea, selec
 .chip { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); border-radius: 999px;
         padding: 6px 14px; font-size: .88rem; color: #e0e7ff; }
 .chip b { color: #fff; }
+.datanote { color: #c7d2fe; font-size: .86rem; margin-top: 14px; line-height: 1.5; max-width: 980px; }
 .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 18px 20px;
         box-shadow: 0 2px 10px rgba(15,23,42,.05); }
 .scn-title { font-weight: 700; font-size: 1.05rem; color: #0f172a; margin-bottom: 4px; }
@@ -98,17 +99,24 @@ def load_catalog() -> dict:
     return (api("GET", "/catalog", quiet=True) or {}).get("repos", {})
 
 
+# Dataset split (from reports/validation.json, models/production/metadata.json and data/incoming/).
+DATA = {"total": 96_258, "repos_total": 30, "train": 43_070, "test": 10_768, "repos_train": 22, "holdout": 42_420}
+
 health = api("GET", "/health") or {}
 model = api("GET", "/model") if health.get("model_loaded") else None
 chips = [f"API <b>{html.escape(health.get('status', 'down'))}</b>"]
 if model:
     chips += [f"Model <b>{model['model_name'].replace('_', ' ').title()} v{model.get('registry_version')}</b>",
               f"Test ROC-AUC <b>{model['metrics']['roc_auc']:.2f}</b>",
-              f"Test PR-AUC <b>{model['metrics']['pr_auc']:.2f}</b>",
-              f"Trained on <b>{model.get('n_train', 0):,}</b> real runs"]
+              f"Test PR-AUC <b>{model['metrics']['pr_auc']:.2f}</b>"]
+chips.append(f"<b>{DATA['total']:,}</b> real GitHub Actions runs")
 st.markdown(f"""<div class="hero"><h1>🚦 AI CI/CD Failure Predictor</h1>
 <p>Scores a pipeline run <i>before</i> it starts: will it pass or fail? Built on real GitHub Actions history.</p>
-<div class="chips">{''.join(f'<span class="chip">{c}</span>' for c in chips)}</div></div>""",
+<div class="chips">{''.join(f'<span class="chip">{c}</span>' for c in chips)}</div>
+<div class="datanote">{DATA['total']:,} runs from {DATA['repos_total']} open-source repositories (public Mendeley dataset).
+The model learned from the first {DATA['train']:,} runs (Feb 2025 – Jan 2026, {DATA['repos_train']} repositories) and was
+tested on the next {DATA['test']:,}, which it had never seen. The newest {DATA['holdout']:,} runs (Mar – Apr 2026) are kept
+back as "new data" for the feedback-loop demo.</div></div>""",
             unsafe_allow_html=True)
 
 tab_pred, tab_model, tab_mon, tab_drift, tab_loop = st.tabs(
@@ -119,18 +127,18 @@ tab_pred, tab_model, tab_mon, tab_drift, tab_loop = st.tabs(
 # when the demo is run (see docs/DEMO_SCRIPT.md).
 SCENARIOS = [
     {"key": "fail", "title": "🔴 Broken pipeline, risky change",
-     "body": "strapi/strapi: a pipeline that failed its last 10 runs gets a 970-line "
-             "work-in-progress push from an author whose runs often fail.",
+     "body": "strapi/strapi, \"Deploy contributor doc\" pipeline: it failed its last 10 runs, and now gets a "
+             "970-line work-in-progress push from an author whose runs often fail.",
      "inputs": dict(repo="strapi/strapi", wf="39957485", actor="Adzouz", event="push", default_branch=True,
                     rerun=False, msg="wip: fix broken tests", add=850, dele=120, files=25, sens="balanced")},
     {"key": "pass", "title": "🟢 Healthy pipeline, small docs fix",
-     "body": "docker/cli: a pipeline that passed its last 10 runs gets a 7-line docs pull request "
-             "from a maintainer with thousands of clean runs.",
+     "body": "docker/cli, \"codeql\" pipeline: it passed its last 10 runs, and now gets a 7-line docs "
+             "pull request from a maintainer with thousands of clean runs.",
      "inputs": dict(repo="docker/cli", wf="1895642", actor="thaJeztah", event="pull_request", default_branch=False,
                     rerun=False, msg="Update docs", add=5, dele=2, files=1, sens="balanced")},
     {"key": "flaky", "title": "🟠 Flaky pipeline, work-in-progress PR",
-     "body": "docker/cli again, but a different pipeline that failed 6 of its last 10 runs, "
-             "and the pull request is marked \"wip\".",
+     "body": "docker/cli again, but the \"e2e\" pipeline, which failed 6 of its last 10 runs. "
+             "The pull request is marked \"wip\" and changes 970 lines.",
      "inputs": dict(repo="docker/cli", wf="13745641", actor="austinvazquez", event="pull_request",
                     default_branch=False, rerun=False, msg="wip: fix broken tests", add=850, dele=120, files=25,
                     sens="balanced")},
@@ -147,7 +155,7 @@ def apply_scenario(inputs: dict):
 
 
 def wf_label(w: dict) -> str:
-    name = w.get("name") or f"Workflow #{w['id']}"
+    name = w.get("name") or f"Workflow #{w['id']} (name not available)"
     n, k = w["recent_runs"], w["recent_failures"]
     rec = "no recent runs" if not n else ("passed all of last %d" % n if k == 0 else f"failed {k} of last {n}")
     return f"{name}  ·  {rec}"
@@ -245,8 +253,10 @@ with tab_pred:
             wfs = {w["id"]: w for w in catalog[repo_sel]}
             if st.session_state.get("in_wf") not in wfs:
                 st.session_state["in_wf"] = next(iter(wfs))
+            wf_help = ("Each GitHub Actions workflow keeps its own track record. Names are today's names on GitHub; "
+                       "a few workflows were removed or renamed since, so only their id is shown.")
             wf_sel = st.selectbox("Workflow (pipeline)", list(wfs), key="in_wf", format_func=lambda k: wf_label(wfs[k]),
-                                  disabled=manual, help="Each GitHub Actions workflow keeps its own track record.")
+                                  disabled=manual, help=wf_help)
         else:
             st.warning("Could not load the repository list from the API; enter the repository by hand below.")
         a1, a2 = st.columns(2)
