@@ -58,12 +58,16 @@ with tab_pred:
     with st.form("predict"):
         a, b, c = st.columns(3)
         repo = a.text_input("Repository", "scikit-learn/scikit-learn")
-        workflow = a.text_input("Workflow id/name", "ci")
+        workflow = a.text_input("Workflow id/name", "ci", help="Numeric workflow id from the training data, e.g. 2970. "
+                                "Unknown ids are scored without history.")
         actor = a.text_input("Author", "new-contributor")
         event = b.selectbox("Trigger event", ["push", "pull_request", "schedule", "workflow_dispatch"])
         default_branch = b.checkbox("Default branch", True)
         attempt = b.number_input("Run attempt", 1, 10, 1)
         msg = c.text_input("Commit message", "bump dependencies")
+        sensitivity = b.selectbox("Alert sensitivity", ["balanced", "strict", "sensitive"],
+                                  help="strict: fewer false alarms, misses more failures. "
+                                       "sensitive: catches more failures, more false alarms.")
         additions = c.number_input("Lines added", 0, 10**6, 250)
         deletions = c.number_input("Lines deleted", 0, 10**6, 40)
         files = st.text_area("Changed files (one per line, optional)", "src/module.py\nrequirements.txt\n.github/workflows/ci.yml")
@@ -72,13 +76,34 @@ with tab_pred:
         paths = [f.strip() for f in files.splitlines() if f.strip()]
         req = {"repo": repo, "workflow": workflow, "event": event, "is_default_branch": default_branch,
                "actor": actor, "run_attempt": int(attempt), "commit_message": msg, "additions": int(additions),
-               "deletions": int(deletions), "changed_files": paths or None, "files_changed": max(len(paths), 1)}
+               "deletions": int(deletions), "changed_files": paths or None, "files_changed": max(len(paths), 1),
+               "sensitivity": sensitivity}
         res = api("POST", "/predict", json=req)
         if res:
-            x, y, z = st.columns(3)
+            alert = res.get("alert", res["will_fail"])
+            headline = res.get("summary") or f"{res['risk_level'].title()} risk ({res['failure_probability']:.0%})."
+            (st.error if alert else st.success)(("ALERT: " if alert else "OK: ") + headline)
+            x, y, z, w = st.columns(4)
             x.metric("Failure probability", f"{res['failure_probability']:.1%}")
             y.metric("Risk level", res["risk_level"].upper())
-            z.metric("Prediction", "FAIL" if res["will_fail"] else "PASS")
+            thr = res.get("threshold_used")
+            z.metric("Alert", "ALERT" if alert else "OK",
+                     help=f"Alert threshold {thr:.2f} ({res.get('sensitivity', 'balanced')})" if thr else None)
+            ce = res.get("cost_estimate")
+            if ce:
+                w.metric("Runner time at risk", f"{ce['expected_wasted_minutes_if_run']} min",
+                         f"~${ce['expected_wasted_cost_usd']}", delta_color="off")
+            up, down = res.get("reasons_up", []), res.get("reasons_down", [])
+            if up or down:
+                r1, r2 = st.columns(2)
+                r1.markdown("**Raising the risk**\n" + ("\n".join(f"- {t}" for t in up) or "- nothing notable"))
+                r2.markdown("**Lowering the risk**\n" + ("\n".join(f"- {t}" for t in down) or "- nothing notable"))
+            for n in res.get("notes", []):
+                st.caption(n)
+            if ce:
+                a_ = ce["assumptions"]
+                st.caption(f"Estimate assumes {a_['run_minutes']:g} min per run at ${a_['cost_per_minute_usd']}/min. "
+                           "Reasons are rule-based heuristics, not exact model attributions.")
             if res.get("likely_causes"):
                 st.write("Likely causes:", pd.DataFrame(res["likely_causes"]))
             st.caption(f"prediction id {res['prediction_id']} · model v{res['model_version']}")
@@ -127,6 +152,18 @@ with tab_mon:
     m5.metric("Live F1 (labelled)", f"{live['f1']:.3f}" if live else "n/a")
     if live:
         st.write("Live metrics on predictions whose real outcome is known:", live)
+    sv = api("GET", "/monitoring/savings") or {}
+    with st.expander("Time and cost saved (estimate)"):
+        if sv.get("n_labeled"):
+            s1, s2, s3, s4 = st.columns(4)
+            s1.metric("Failures caught", sv["failures_caught"])
+            s2.metric("False alarms", sv["false_alarms"])
+            s3.metric("Minutes saved", sv["minutes_saved_potential"])
+            s4.metric("Cost saved (USD)", sv["cost_saved_potential_usd"])
+            st.caption(f"Net of review time on false alarms: {sv['net_minutes_potential']} min.")
+        else:
+            st.info("No outcomes reported yet. Send real outcomes to /feedback to see savings.")
+        st.caption(sv.get("note", "Estimate based on configurable assumptions."))
     if DB.exists():
         with sqlite3.connect(DB) as c:
             log = pd.read_sql_query("SELECT id, ts, repo, model_version, probability, predicted, latency_ms, actual "
