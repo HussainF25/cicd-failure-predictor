@@ -2,6 +2,7 @@
 
     API_URL=http://localhost:8000 streamlit run dashboard/app.py
 """
+import html
 import json
 import os
 import sqlite3
@@ -83,7 +84,19 @@ with tab_pred:
             alert = res.get("alert", res["will_fail"])
             headline = res.get("summary") or f"{res['risk_level'].title()} risk ({res['failure_probability']:.0%})."
             (st.error if alert else st.success)(("ALERT: " if alert else "OK: ") + headline)
-            x, y, z, w = st.columns(4)
+            up, down = res.get("reasons_up", []), res.get("reasons_down", [])
+
+            def bullets(items, empty):
+                li = "".join(f"<li>{html.escape(t)}</li>" for t in items) or f"<li style='opacity:.6'>{empty}</li>"
+                return f"<ul style='font-size:1.25rem; line-height:1.7; padding-left:1.3rem'>{li}</ul>"
+
+            with st.container(border=True):
+                r1, r2 = st.columns(2)
+                r1.markdown("### Raising the risk")
+                r1.markdown(bullets(up, "nothing notable"), unsafe_allow_html=True)
+                r2.markdown("### Lowering the risk")
+                r2.markdown(bullets(down, "nothing notable"), unsafe_allow_html=True)
+            x, y, z, w, v = st.columns(5)
             x.metric("Failure probability", f"{res['failure_probability']:.1%}")
             y.metric("Risk level", res["risk_level"].upper())
             thr = res.get("threshold_used")
@@ -91,15 +104,10 @@ with tab_pred:
                      help=f"Alert threshold {thr:.2f} ({res.get('sensitivity', 'balanced')})" if thr else None)
             ce = res.get("cost_estimate")
             if ce:
-                w.metric("Runner time at risk", f"{ce['expected_wasted_minutes_if_run']} min",
-                         f"~${ce['expected_wasted_cost_usd']}", delta_color="off")
-            up, down = res.get("reasons_up", []), res.get("reasons_down", [])
-            if up or down:
-                r1, r2 = st.columns(2)
-                r1.markdown("**Raising the risk**\n" + ("\n".join(f"- {t}" for t in up) or "- nothing notable"))
-                r2.markdown("**Lowering the risk**\n" + ("\n".join(f"- {t}" for t in down) or "- nothing notable"))
+                w.metric("Runner time at risk", f"{ce['expected_wasted_minutes_if_run']} min")
+                v.metric("Estimated cost at risk", f"${ce['expected_wasted_cost_usd']:.3f}")
             for n in res.get("notes", []):
-                st.caption(n)
+                st.info(n)
             if ce:
                 a_ = ce["assumptions"]
                 st.caption(f"Estimate assumes {a_['run_minutes']:g} min per run at ${a_['cost_per_minute_usd']}/min. "
