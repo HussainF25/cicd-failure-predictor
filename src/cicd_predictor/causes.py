@@ -27,7 +27,7 @@ LABELS = {
     "test": "Test failure",
     "build": "Build / compile error",
     "dependency": "Dependency / install problem",
-    "lint": "Lint / format / type check",
+    "lint": "Lint / static or PR-policy check",
     "timeout": "Timeout or cancelled",
     "infrastructure": "Infrastructure / runner problem",
     "other": "Other",
@@ -54,7 +54,13 @@ ANNOTATION_RULES: list[tuple[str, re.Pattern]] = [
                            r"error response from daemon", r"toomanyrequests", r"out of memory",
                            r"oom[- ]?kill", r"killed signal", r"exit code 137", r"exit code 143",
                            r"unable to access 'https://", r"startup_failure", r"is not allowed to be used",
-                           r"you have exceeded a secondary rate limit", r"disk quota")),
+                           r"you have exceeded a secondary rate limit", r"disk quota", r"\b429\b", r"too many requests",
+                           r"parameter 'containerid'", r"commit not found", r"failed to (?:start|initialize) container",
+                           r"runner .* (?:not found|unavailable)", r"no runner", r"waiting for a runner",
+                           r"unable to download artifact", r"failed to upload artifact", r"bad credentials",
+                           r"resource not accessible by integration", r"http 5\d\d", r"getaddrinfo", r"enotfound",
+                           r"unexpected http response: 5\d\d", r"401 \(unauthorized\)", r"\betimedout\b",
+                           r"exit code 125\b", r"the process '/usr/bin/ssh' failed")),
     ("dependency", _rx(r"could not find a version that satisfies", r"no matching distribution",
                        r"resolutionimpossible", r"dependency (?:resolution|conflict)", r"\beresolve\b",
                        r"npm err!", r"unable to resolve dependency", r"failed to download",
@@ -68,7 +74,9 @@ ANNOTATION_RULES: list[tuple[str, re.Pattern]] = [
                  r"pre-commit", r"\bprek\b", r"shellcheck", r"\bgofmt\b", r"golangci", r"\bstylelint\b",
                  r"\bclang-format\b", r"\brustfmt\b", r"\bpyright\b", r"type ?check", r"\blint", r"\bspell",
                  r"\bformatting\b", r"trailing whitespace", r"incorrect formatting", r"\bE\d{3}\b.*\bline too long",
-                 r"files were modified by this hook", r"\bunused[- ](?:import|variable)", r"\bmarkdownlint")),
+                 r"files were modified by this hook", r"\bunused[- ](?:import|variable)", r"\bmarkdownlint",
+                 r"changelog", r"milestone", r"\bthe pr must\b", r"pull request (?:title|description)", r"\blabel",
+                 r"\bcommit ?lint", r"signed-off-by", r"\bDCO\b", r"license header")),
     ("build", _rx(r"error\[E\d+\]", r"error: could not compile", r"compilation (?:failed|error|terminated)",
                   r"\bcannot find symbol\b", r"undefined reference to", r"\berror C\d{4}\b", r"\berror TS\d+",
                   r"\bfatal error:", r"make(?:\[\d+\])?: \*\*\*", r"ninja: build stopped", r"\blinker\b",
@@ -82,7 +90,8 @@ ANNOTATION_RULES: list[tuple[str, re.Pattern]] = [
                  r"\bexpected\b.*\b(?:received|got|but)\b", r"\bmismatch", r"snapshot", r"\bspec\b",
                  r"coverage (?:failure|below|threshold)", r"total coverage", r"\bdoctest", r"\bunittest\b",
                  r"--- FAIL:", r"\bpanicked at\b", r"Timeout \(>[\d.]+s\) from pytest-timeout",
-                 r"\bxfail\b|\bxpass\b", r"regression")),
+                 r"\bxfail\b|\bxpass\b", r"regression", r"query unexpectedly failed", r"\.test:\d+",
+                 r"\bfuzz", r"\bsanitizer\b|addresssanitizer|leaksanitizer", r"tests? (?:have )?failed")),
 ]
 
 # Job / step names: shorter text, so word-ish matches.
@@ -91,23 +100,35 @@ NAME_RULES: list[tuple[str, re.Pattern]] = [
                  r"typing", r"pre-commit", r"\bprek\b", r"clippy", r"rustfmt", r"eslint", r"prettier",
                  r"codespell", r"spell", r"typos", r"\bblack\b", r"isort", r"golangci", r"\bvet\b",
                  r"static analysis", r"code ?quality", r"\bhadolint\b", r"\bactionlint\b", r"check (?:copyright|license|headers)",
-                 r"markdown", r"pylint", r"sanity", r"\bcheck code\b", r"semgrep|codeql|sonar")),
+                 r"markdown", r"pylint", r"sanity", r"\bcheck code\b", r"semgrep|codeql|sonar", r"\bchecks?\b",
+                 r"changelog", r"commitlint", r"\bpr[- ]?(?:status|title|policy)", r"milestone", r"\breuse\b",
+                 r"\bdco\b", r"license", r"vulncheck", r"\baudit\b", r"linkcheck|link[- ]check", r"scorecard",
+                 r"up to date", r"\banalysis\b|\banalyze\b", r"prevent .* changes")),
     ("dependency", _rx(r"install", r"dependenc", r"\bdeps?\b", r"requirements", r"setup (?:python|node|go|java|env)",
                        r"\bpip\b", r"npm ci", r"\bpoetry\b", r"\buv sync\b", r"restore", r"\bcache\b",
                        r"lock ?file", r"\bvendor", r"bootstrap", r"environment", r"\bconda\b", r"prepare")),
     ("test", _rx(r"test", r"pytest", r"jest", r"\bspec\b", r"coverage", r"e2e", r"integration", r"unit",
-                 r"\bcheck\b(?! code)", r"\bqa\b", r"smoke", r"benchmark", r"doctest", r"\bverify\b",
+                 r"\bqa\b", r"fuzz", r"sanitiz", r"asan|ubsan|tsan|msan|valgrind", r"torture", r"sqllogic",
+                 r"smoke", r"benchmark", r"doctest", r"\bverify\b",
                  r"\bvalidat", r"cypress", r"playwright", r"selenium", r"regression", r"mariadb|postgres|mysql|sqlite",
-                 r"\bpy3\d+\b|python ?3\.\d+", r"\bnode ?\d+\b", r"\bci\b")),
+                 r"\bpy3\d+\b|python ?3\.\d+", r"\bnode ?\d+\b", r"\bci\b", r"development versions",
+                 r"^(?:pypy|3\.\d+t?)$")),
     ("build", _rx(r"build", r"compile", r"\bmake\b", r"cmake", r"package", r"bundle", r"\btsc\b", r"wheel",
                   r"sdist", r"docker", r"image", r"release", r"publish", r"artifact", r"docs?\b", r"sphinx",
-                  r"\bdist\b", r"cross", r"\barm64\b|\bx86|\baarch64\b|\bwindows\b|\bmacos\b|\bubuntu\b|\blinux\b")),
+                  r"\bdist\b", r"cross-?compil")),
     ("infrastructure", _rx(r"deploy", r"\bupload\b", r"\bdownload\b", r"\bnotify", r"\bslack\b",
                            r"\bcomment\b", r"label", r"\bbot\b", r"triage", r"stale", r"sync", r"mirror",
                            r"\bpush\b", r"\btag\b", r"\bpages\b", r"\bcodecov\b", r"\bset ?up job\b", r"\bpost\b")),
 ]
 
 GENERIC = re.compile(r"^process completed with exit code \d+\.?$|^$", re.I)
+# Not evidence of the cause: deprecation notices, cache/brew chatter, and cancellations caused by a sibling.
+NOISE = re.compile(r"node\.js \d+ actions are deprecated|is already installed and up-to-date|back off [\d.]+ seconds"
+                   r"|the strategy configuration was canceled because|set-output command is deprecated"
+                   r"|save-state command is deprecated|^\s*the operation was canceled\.?\s*$", re.I)
+# Roll-up jobs that only report that some other job failed.
+AGGREGATOR = re.compile(r"all required checks|\bci[- ]status\b|^summary$|^status$|aggregate|required[- ]checks?"
+                        r"|\bci[- ]?success\b|\ball[- ]?green\b|check[- ]?status|\bconclusion\b|results?$", re.I)
 
 
 def _match(text: str, rules) -> tuple[str, str] | None:
@@ -125,8 +146,9 @@ def classify_job(job: dict) -> tuple[str, str, str]:
         return "timeout", "conclusion", "timed_out"
     if concl == "startup_failure":
         return "infrastructure", "conclusion", "startup_failure"
-    msgs = [f"{a.get('title') or ''} {a.get('message') or ''}".strip() for a in job.get("annotations") or []]
-    msgs = [m for m in msgs if not GENERIC.match(m)]
+    msgs = [f"{a.get('title') or ''} {a.get('message') or ''}".strip() for a in job.get("annotations") or []
+            if a.get("level", "failure") == "failure"]
+    msgs = [m for m in msgs if not GENERIC.match(m) and not NOISE.search(m)]
     if msgs:
         hit = _match("\n".join(msgs), ANNOTATION_RULES)
         if hit:
@@ -157,7 +179,8 @@ def classify_run(rec: dict) -> dict:
     if not jobs:
         out.update(cause="other", source="no_failed_job")
         return out
-    results = [(j, *classify_job(j)) for j in jobs]
+    real = [j for j in jobs if not AGGREGATOR.search(j.get("name", ""))] or jobs
+    results = [(j, *classify_job(j)) for j in real]
     ordered = ([r for r in results if r[0].get("conclusion") == "failure" and r[1] != "other"]
                + [r for r in results if r[0].get("conclusion") != "failure" and r[1] != "other"]
                + [r for r in results if r[1] == "other"])
