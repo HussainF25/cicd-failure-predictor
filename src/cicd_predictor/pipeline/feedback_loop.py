@@ -38,8 +38,13 @@ def run(batch_path: str, force_retrain: bool = False) -> dict:
     batch_name = Path(batch_path).stem
     report = {"batch": batch_name, "started_at": datetime.now(timezone.utc).isoformat()}
 
-    # 1. ingest + validate the new data
-    batch, vrep = validate(pd.read_csv(batch_path), min_rows=50)
+    # 1. ingest + validate the new data; a batch that breaks the data contract stops here
+    try:
+        batch, vrep = validate(pd.read_csv(batch_path), min_rows=50)
+    except ValueError as e:
+        report |= {"validation_failed": True, "validation_error": str(e), "retrain_triggered": False,
+                   "action": "rejected at data validation; nothing ingested, production model kept"}
+        return _save(report)
     history = pd.read_csv(raw_path)
     batch = batch[~batch["run_id"].isin(history["run_id"])]
     report["validation"] = vrep | {"new_rows": len(batch)}
@@ -132,7 +137,8 @@ def _save(report: dict) -> dict:
     report["finished_at"] = datetime.now(timezone.utc).isoformat()
     (out / f"{report['batch']}.json").write_text(json.dumps(report, indent=2, default=str))
     with open(out / "history.jsonl", "a") as f:
-        f.write(json.dumps({k: report.get(k) for k in ("batch", "finished_at", "retrain_triggered", "trigger_reasons",
+        f.write(json.dumps({k: report.get(k) for k in ("batch", "finished_at", "validation_failed", "retrain_triggered",
+                                                         "trigger_reasons",
                                                          "action", "decision", "candidate_version")}, default=str) + "\n")
     print(json.dumps({k: report.get(k) for k in ("batch", "live_metrics", "retrain_triggered", "trigger_reasons",
                                                   "action", "decision_reason")}, indent=2, default=str))
@@ -144,7 +150,10 @@ def main():
     ap.add_argument("batch")
     ap.add_argument("--force-retrain", action="store_true")
     a = ap.parse_args()
-    run(a.batch, a.force_retrain)
+    rep = run(a.batch, a.force_retrain)
+    if rep.get("validation_failed"):
+        print(rep["validation_error"])
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

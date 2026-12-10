@@ -1,0 +1,11 @@
+{
+  "batch": "corrupt_batch",
+  "started_at": "2026-12-10T21:38:44.159138+00:00",
+  "validation_failed": true,
+  "validation_error": "data validation failed:\n schema_context      column                            check  n_rows_failing\n         Column   additions      greater_than_or_equal_to(0)            1014\n         Column  conclusion     isin(['success', 'failure'])            1014\nDataFrameSchema (row-level) cause_consistent_with_conclusion             942",
+  "retrain_triggered": false,
+  "action": "rejected at data validation; nothing ingested, production model kept",
+  "finished_at": "2026-12-10T21:38:44.276264+00:00",
+  "description": "April 2026 runs with 5% of rows broken (negative line counts, outcome \"maybe\")",
+  "exit_code": 1
+}
