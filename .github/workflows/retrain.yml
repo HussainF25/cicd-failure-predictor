@@ -55,6 +55,7 @@ jobs:
           if ! dvc pull data/external/final_research_dataset_MASTER.csv.dvc ingest; then
             echo "::notice::Data store is empty or incomplete: bootstrapping from the public Mendeley dataset"
             [ -f data/external/final_research_dataset_MASTER.csv ] || python scripts/fetch_mendeley.py data/external/final_research_dataset_MASTER.csv
+            dvc commit -f data/external/final_research_dataset_MASTER.csv.dvc   # into the DVC cache, so it is pushed
             dvc repro ingest
             git diff --exit-code dvc.lock || { echo "::error::rebuilt data does not match dvc.lock"; exit 1; }
             echo "BOOTSTRAPPED=1" >> $GITHUB_ENV
