@@ -11,6 +11,7 @@ import time
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Literal
 
 import joblib
 import numpy as np
@@ -20,6 +21,7 @@ from fastapi.responses import JSONResponse, PlainTextResponse
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Gauge, Histogram, generate_latest
 from pydantic import BaseModel, Field
 
+from cicd_predictor.api import insight
 from cicd_predictor.config import PREDICTION_LOG, PRODUCTION_DIR
 from cicd_predictor.data.file_types import count_categories
 from cicd_predictor.features import FEATURES, HistoryStore, commit_features
@@ -56,6 +58,8 @@ class RunRequest(BaseModel):
     n_docs_files: int = Field(0, ge=0)
     n_ci_files: int = Field(0, ge=0)
     n_dep_files: int = Field(0, ge=0)
+    sensitivity: Literal["strict", "balanced", "sensitive"] = Field(
+        "balanced", description="strict = fewer false alarms, sensitive = catch more failures")
 
 
 class Feedback(BaseModel):
@@ -73,6 +77,13 @@ class State:
 
 
 state = State()
+
+
+def _wf(w):
+    """Workflow ids are integers in the training data but arrive as text over HTTP ("2970" -> 2970),
+    otherwise the history lookup misses and the model silently gets default history."""
+    s = str(w).strip()
+    return int(s) if s.isdigit() else s
 
 
 def load_model(model_dir: Path | None = None):
@@ -122,7 +133,7 @@ def to_frame(reqs: list[RunRequest]) -> pd.DataFrame:
         rows.append(d)
     raw = pd.DataFrame(rows)
     feats = commit_features(raw)
-    hist = pd.DataFrame([state.history.features(r.repo, r.workflow, r.actor, row["created_at"])
+    hist = pd.DataFrame([state.history.features(r.repo, _wf(r.workflow), r.actor, row["created_at"])
                          for r, row in zip(reqs, rows, strict=False)], index=feats.index)
     return pd.concat([feats, hist], axis=1)[FEATURES]
 
@@ -140,11 +151,19 @@ def _predict(reqs: list[RunRequest]) -> list[dict]:
         PRED_COUNT.labels(risk_level=p["risk_level"]).inc()
         PRED_LATENCY.observe(latency / 1000)
         PRED_PROB.observe(p["failure_probability"])
-        ctx = {"repo": r.repo, "workflow": r.workflow, "actor": r.actor,
+        ctx = {"repo": r.repo, "workflow": _wf(r.workflow), "actor": r.actor,
                "created_at": (r.created_at or datetime.now(timezone.utc)).isoformat()}
         p["prediction_id"] = state.store.log(now, r.run_id, r.repo, version, p["failure_probability"],
                                              p["will_fail"], latency, x.to_dict(), ctx)
         p["model_version"] = version
+        prob = p["failure_probability"]
+        thr = insight.threshold_for(state.bundle.threshold, r.sensitivity)
+        p["alert"] = bool(prob >= thr)
+        p["threshold_used"] = thr
+        p["sensitivity"] = r.sensitivity
+        p.update(insight.explain(x.to_dict(), state.history.wf.get((r.repo, _wf(r.workflow))), prob,
+                                 p["alert"], p.get("risk_level", "")))
+        p["cost_estimate"] = insight.estimate(prob)
     return preds
 
 
@@ -229,6 +248,12 @@ def monitoring_drift(limit: int = 3000):
     rep = drift_report(pd.read_parquet(ref_p), cur, features=state.bundle.metadata.get("features"))
     rep["n_current"] = len(df)
     return JSONResponse(content=json.loads(json.dumps(rep, default=float)))
+
+
+@app.get("/monitoring/savings")
+def monitoring_savings():
+    """Potential runner time and cost saved by caught failures (assumption-based estimate)."""
+    return insight.savings_summary(state.store.frame())
 
 
 @app.post("/admin/reload")
