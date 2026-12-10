@@ -17,6 +17,8 @@ jobs:
         run: pip install -r requirements-dev.txt && pip install -e .
       - name: Lint
         run: ruff check src tests dashboard scripts
+      - name: Health-check our own pipelines (dogfooding the workflow checker)
+        run: python -m cicd_predictor.pipeline_check .github/workflows/*.yml
       - name: Data, model and API tests
         run: pytest -q --junitxml=reports/junit.xml
       - name: Pipeline smoke test (simulated data end to end)

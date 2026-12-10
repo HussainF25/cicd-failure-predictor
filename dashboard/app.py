@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 import pandas as pd
+import pipeline_tab  # dashboard/pipeline_tab.py (same folder)
 import plotly.express as px
 import plotly.graph_objects as go
 import requests
@@ -119,8 +120,8 @@ tested on the next {DATA['test']:,}, which it had never seen. The newest {DATA['
 back as "new data" for the feedback-loop demo.</div></div>""",
             unsafe_allow_html=True)
 
-tab_pred, tab_model, tab_mon, tab_drift, tab_loop = st.tabs(
-    ["🔮 Predict", "📊 Models & experiments", "📈 Monitoring", "🌊 Drift", "🔁 Feedback loop"])
+tab_pipe, tab_pred, tab_model, tab_mon, tab_drift, tab_loop = st.tabs(
+    ["🧪 Check a new pipeline", "🔮 Predict", "📊 Models & experiments", "📈 Monitoring", "🌊 Drift", "🔁 Feedback loop"])
 
 # One-click demo scenarios. Each uses a real repository/workflow from the training data; the scores were
 # checked against the production model for every hour of the week, so the verdict does not depend on
@@ -301,6 +302,9 @@ with tab_pred:
                         "color:#0f172a'>Pick a scenario above or fill in a run</div>"
                         "<div>The verdict, the reasons and a plain-language explanation appear here.</div></div>",
                         unsafe_allow_html=True)
+
+with tab_pipe:
+    pipeline_tab.render(api)
 
 with tab_model:
     st.subheader("Model comparison (latest training run)")

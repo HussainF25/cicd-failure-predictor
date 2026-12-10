@@ -3,6 +3,11 @@ FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
     MLFLOW_DISABLE_AGENT_HINT=1 CICD_ROOT=/app
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 curl && rm -rf /var/lib/apt/lists/*
+# actionlint adds extra checks to the workflow health check (/pipeline/check); pinned version
+ARG ACTIONLINT_VERSION=1.7.12
+RUN ARCH=$(dpkg --print-architecture) && curl -fsSL \
+    "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_${ARCH}.tar.gz" \
+    | tar -xz -C /usr/local/bin actionlint && actionlint -version
 WORKDIR /app
 COPY requirements.txt requirements-dev.txt ./
 RUN pip install -r requirements.txt streamlit plotly
