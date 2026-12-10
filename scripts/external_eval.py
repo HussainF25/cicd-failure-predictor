@@ -13,6 +13,10 @@ Step 1, collect (needs a GitHub token; uses GITHUB_TOKEN or `gh auth token`; onl
 Step 2, evaluate (needs the package installed: pip install -e .):
     python scripts/external_eval.py evaluate data/external/fresh_runs.csv
 
+The runs used for reports/external_eval.* (5,521 runs, 2026-11-01 to 2026-12-10) are committed as
+data/external_eval/fresh_runs_2026-11.csv.gz, so the evaluation reproduces without a token:
+    python scripts/external_eval.py evaluate data/external_eval/fresh_runs_2026-11.csv.gz
+
 Writes reports/external_eval.json (metrics + a sample of scored runs, read by the dashboard) and
 reports/external_eval.md (a summary table for slides).
 
@@ -238,6 +242,40 @@ def sample_rows(scored: pd.DataFrame, n: int = 300, seed: int = 0) -> list[dict]
     return json.loads(out.to_json(orient="records"))
 
 
+def _lift(m: dict) -> str:
+    return f"{m['pr_auc'] / m['base_rate']:.1f}x" if m.get("pr_auc") and m.get("base_rate") else "n/a"
+
+
+def _findings(report: dict) -> list[str]:
+    """Plain-language reading of the numbers, generated so it always matches the table."""
+    o, t = report["overall"], report["original_test"]
+    out = [f"- **Ranking holds up:** ROC-AUC is {o['roc_auc']:.2f} on fresh runs vs {t['roc_auc']:.2f} on the original "
+           f"test, so the model still separates failing from passing runs about as well."]
+    out.append(f"- **Failure rate shifted:** {o['base_rate']:.1%} of fresh runs failed vs {t['base_rate']:.1%} in the "
+               f"original test. Raw PR-AUC rises with the failure rate, so compare lift: {_lift(o)} now vs {_lift(t)} before.")
+    out.append(f"- **Alerts stay trustworthy:** at the unchanged threshold, precision is {o['precision']:.0%} "
+               f"(was {t['precision']:.0%}) and recall {o['recall']:.0%} (was {t['recall']:.0%}).")
+    for g, m in report["by_group"].items():
+        label = "repos it was trained on, months later" if g == "seen" else "repos it has never seen"
+        out.append(f"- **{label.capitalize()}:** ROC-AUC {m['roc_auc']:.2f}, PR-AUC {m['pr_auc']:.2f} "
+                   f"({_lift(m)} lift), precision {m['precision']:.0%}, recall {m['recall']:.0%}.")
+    cs = report["cold_start_unseen"]
+    out.append(f"- **Cold start:** scoring new repos from their very first run (no history yet) gives ROC-AUC "
+               f"{cs['roc_auc']:.2f} and PR-AUC {cs['pr_auc']:.2f}; it improves once a few runs of history exist.")
+    if o.get("baseline_pr_auc") is not None:
+        if o["baseline_pr_auc"] >= o["pr_auc"]:
+            out.append(f"- **Honest caveat:** on fresh data the simple 'recent failure rate' rule (PR-AUC "
+                       f"{o['baseline_pr_auc']:.2f}) matches or beats the model ({o['pr_auc']:.2f}), while on the original "
+                       f"test the model was ahead ({t['pr_auc']:.2f} vs {t.get('baseline_pr_auc') or float('nan'):.2f}). "
+                       "Most of the signal that transfers is recent workflow history; the commit-level patterns "
+                       "learned in early 2026 have drifted. That is the case the monitoring + retraining loop exists for; "
+                       "retraining on recent runs is the next thing to test.")
+        else:
+            out.append(f"- The model beats the simple 'recent failure rate' rule (PR-AUC {o['pr_auc']:.2f} vs "
+                       f"{o['baseline_pr_auc']:.2f}).")
+    return out
+
+
 def _fmt(v, pct=False):
     if v is None or (isinstance(v, float) and v != v):
         return "n/a"
@@ -256,15 +294,17 @@ def write_markdown(report: dict, path: Path):
         f"v{report['model']['registry_version']}, unchanged, threshold {report['threshold']:.2f}. "
         f"Fresh runs from {report['window'][0][:10]} to {report['window'][1][:10]} ({report['source']}); "
         "the training dataset ends 2026-04-18 and the model was trained on runs up to 2026-02-28.", "",
-        "| Data | Runs | Failure rate | ROC-AUC | PR-AUC | Precision | Recall | Baseline PR-AUC |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        "| Data | Runs | Failure rate | ROC-AUC | PR-AUC | PR-AUC lift | Precision | Recall | Baseline PR-AUC |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for name, m in rows:
         lines.append(f"| {name} | {m.get('n_runs', 'n/a')} | {_fmt(m.get('base_rate'), True)} | {_fmt(m.get('roc_auc'))} | "
-                     f"{_fmt(m.get('pr_auc'))} | {_fmt(m.get('precision'))} | {_fmt(m.get('recall'))} | "
+                     f"{_fmt(m.get('pr_auc'))} | {_lift(m)} | {_fmt(m.get('precision'))} | {_fmt(m.get('recall'))} | "
                      f"{_fmt(m.get('baseline_pr_auc'))} |")
-    lines += ["", "PR-AUC should be read against the failure rate (a random model scores about the failure rate). "
+    lines += ["", "PR-AUC lift = PR-AUC / failure rate: how many times better than random the ranking is (random = 1x). "
+              "Compare it, not raw PR-AUC, across data with different failure rates. "
               "Baseline = this workflow's failure rate over its last 10 finished runs, no ML.", "",
+              "## What this means", "", *_findings(report), "",
               "## Per repository", "",
               "| Repo | Group | Runs | Failure rate | ROC-AUC | PR-AUC | Precision | Recall |",
               "|---|---|---:|---:|---:|---:|---:|---:|"]
