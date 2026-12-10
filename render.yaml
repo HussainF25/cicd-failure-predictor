@@ -29,5 +29,11 @@ services:
     envVars:
       - key: STREAMLIT_SERVER_PORT   # Render's default port for web services
         value: "10000"
-      - key: API_URL
-        sync: false   # Render asks for this during setup: paste the API's https://....onrender.com URL
+      # Points the dashboard at the API above. Render fills in the API's service name (e.g. cicd-failure-api-x1y2,
+      # if the plain name was taken); the dashboard calls https://<that>.onrender.com. To override, add an
+      # API_URL variable with the API's full https://....onrender.com address.
+      - key: API_HOST
+        fromService:
+          type: web
+          name: cicd-failure-api
+          property: host

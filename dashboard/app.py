@@ -18,7 +18,11 @@ import streamlit as st
 
 ROOT = Path(os.environ.get("CICD_ROOT", Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(ROOT / "src"))
-API = os.environ.get("API_URL", "http://localhost:8000")
+# API_URL wins. On Render, API_HOST is filled in by the Blueprint with the API service's name (which is also its
+# public subdomain), so a fresh deploy finds the API without copying URLs by hand.
+_host = os.environ.get("API_HOST", "").strip()
+API = (os.environ.get("API_URL", "").strip().rstrip("/")
+       or (f"https://{_host}.onrender.com" if _host else "http://localhost:8000"))
 DB = Path(os.environ.get("PREDICTION_DB", ROOT / "data/monitoring/predictions.db"))
 REPORTS = ROOT / "reports"
 PROD = ROOT / "models/production"
