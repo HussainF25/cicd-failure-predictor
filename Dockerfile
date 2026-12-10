@@ -10,6 +10,7 @@ COPY pyproject.toml params.yaml ./
 COPY src ./src
 RUN pip install --no-deps -e .
 COPY dashboard ./dashboard
+COPY .streamlit ./.streamlit
 COPY scripts ./scripts
 # models/ and data/ are mounted as volumes (docker-compose) or baked in by the CD pipeline
 COPY models ./models

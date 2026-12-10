@@ -1,0 +1,12 @@
+# One fixed light theme, so the dashboard looks the same on every laptop and projector,
+# whatever the viewer's system dark/light setting is.
+[theme]
+base = "light"
+primaryColor = "#4f46e5"
+backgroundColor = "#f6f7fb"
+secondaryBackgroundColor = "#eceff6"
+textColor = "#0f172a"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"

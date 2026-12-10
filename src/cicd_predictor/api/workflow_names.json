@@ -2,16 +2,11 @@
  "actions/cache": {
   "10763868": "Check dist content",
   "1204863": "Code scanning",
-  "120661576": "Publish immutable action",
-  "16788324": "Close inactive issues",
   "2505148": "License check",
   "33011": "Tests",
-  "45788575": "Assign issue",
-  "45788576": "Assign pull request reviewer",
-  "87918438": "Release new action version"
+  "45788576": "Assign pull request reviewer"
  },
  "actions/checkout": {
-  "120633763": "Publish Immutable Action Version",
   "12079550": "Check dist",
   "14067245": "CodeQL",
   "2170863": "Licensed",
@@ -20,7 +15,6 @@
  },
  "actions/runner": {
   "1221321": "Code Scanning - Action",
-  "160056": "Runner CI",
   "161938169": "Docker/Buildx Version Upgrade",
   "188203837": "Auto Update Node Version",
   "188491371": "NPM Audit Fix with TypeScript Auto-Fix",
@@ -38,16 +32,174 @@
   "1184317": "proxy",
   "1184319": "versions",
   "12525748": "Check dist",
-  "151460": "Main workflow",
   "2171374": "Licensed",
   "2478750": "CodeQL analysis",
   "43571586": "Basic validation",
   "50784685": "Update configuration files"
  },
- "denoland/deno": {
-  "195725": "build",
-  "254549617": "ci",
-  "254705903": "pr",
-  "345458094": "CodeQL"
+ "actions/setup-python": {
+  "1228518": "CodeQL analysis",
+  "12525754": "Check dist/",
+  "150707912": "e2e-cache freethread",
+  "150707913": "Validate Python e2e freethread",
+  "15128615": "e2e-cache",
+  "2171444": "Licensed",
+  "4274180": "Validate Python e2e",
+  "4274181": "Validate PyPy e2e",
+  "43572388": "e2e tests",
+  "43572389": "Basic validation",
+  "50784740": "Update configuration files",
+  "61600339": "Validate GraalPy e2e"
+ },
+ "actions/upload-artifact": {
+  "10706194": "Check dist/",
+  "1253921": "Code scanning - action",
+  "2171506": "Licensed",
+  "228712335": "Test Proxy",
+  "561888": "Test"
+ },
+ "bitcoin/bitcoin": {
+  "66331447": "CI"
+ },
+ "django/django": {
+  "212890232": "Coverage Tests",
+  "21767459": "Schedule tests",
+  "21767460": "Schedule",
+  "218720371": "Check migrations",
+  "4693886": "Tests",
+  "5147559": "Linters",
+  "6146682": "Docs"
+ },
+ "docker/cli": {
+  "11633413": "validate",
+  "11960887": "build",
+  "13745641": "e2e",
+  "15373816": "test",
+  "1895642": "codeql",
+  "92398885": "validate-pr"
+ },
+ "duckdb/duckdb": {
+  "14913380": "LinuxRelease",
+  "14913382": "Windows",
+  "14913383": "Main",
+  "155859120": "Extensions (all platforms)",
+  "16764607": "Regression",
+  "22052453": "Julia",
+  "22088527": "CodeQuality",
+  "48681891": "Swift",
+  "60811437": "Draft on Synchronize",
+  "61151043": "NightlyTests",
+  "64361423": "ExtendedTests",
+  "73667406": "Create Documentation issue for the Needs Documentation label",
+  "75423663": "Pull Request Requires Maintainer Approval",
+  "89573949": "InvokeCI"
+ },
+ "facebook/react": {
+  "103880090": "(Compiler) TypeScript",
+  "103880092": "(Shared) Lint",
+  "103880096": "(Compiler) Playground",
+  "103956431": "(Runtime) Commit Artifacts for Meta WWW and fbsource V2",
+  "103956432": "(Runtime) Fuzz tests",
+  "103956433": "(Shared) Manage stale issues and PRs",
+  "106946368": "(Runtime) Build and Test",
+  "111191403": "(Compiler) Publish Prereleases Manual",
+  "111191405": "(Compiler) Publish Prereleases Nightly",
+  "144504025": "(Runtime) ESLint Plugin E2E",
+  "151046788": "(Shared) Cleanup Stale Branch Caches",
+  "94341022": "(DevTools) Regression Tests"
+ },
+ "hashicorp/terraform": {
+  "126957301": "equivalence-test-diff",
+  "128562575": "equivalence-test-update",
+  "16773206": "build",
+  "179246365": "Backport Assistant Runner",
+  "23102955": "Quick Checks",
+  "3246187": "Backport Assistant Runner (legacy)",
+  "9061687": "Lock Threads"
+ },
+ "helm/helm": {
+  "116594022": "govulncheck",
+  "117181793": "Scorecard supply-chain security",
+  "182119435": "Close stale issues",
+  "4013033": "CodeQL",
+  "50018658": "release",
+  "50024049": "build-test",
+  "81644392": "golangci-lint"
+ },
+ "home-assistant/core": {
+  "1777664": "CI",
+  "3472749": "Lock",
+  "3472817": "Stale",
+  "47565721": "Translations"
+ },
+ "numpy/numpy": {
+  "135418831": "Run mypy_primer",
+  "14074893": "Wheel builder",
+  "142112472": "Test with compiler sanitizers",
+  "168847527": "Linux IBM tests",
+  "199712749": "stubtest",
+  "215492768": "Pixi packages tests",
+  "227241331": "Type-checking",
+  "2724398": "Pull Request Labeler",
+  "29381267": "Test Emscripten/Pyodide build",
+  "39655806": "Scorecards supply-chain security",
+  "46901657": "CodeQL",
+  "50156133": "Dependency Review",
+  "66275801": "Run MyPy",
+  "66870421": "Linux Qemu tests",
+  "66948013": "BLAS tests (Linux)",
+  "66948014": "Linux tests",
+  "66948015": "Linux SIMD tests",
+  "66948016": "Windows tests",
+  "67311712": "macOS tests"
+ },
+ "opencv/opencv": {
+  "26504002": "PR:4.x"
+ },
+ "pallets/flask": {
+  "115253103": "pre-commit",
+  "1367898": "Tests",
+  "3605901": "Lock inactive closed issues",
+  "46059547": "Publish"
+ },
+ "prometheus/prometheus": {
+  "115253430": "Stale Check",
+  "141980711": "Dependabot auto-merge",
+  "15235027": "Lock Threads",
+  "17367646": "buf.build",
+  "176196490": "Check release notes",
+  "20073842": "buf.build",
+  "34112164": "Sync repo files",
+  "34174364": "CI",
+  "3988507": "CodeQL",
+  "71028636": "Scorecards supply-chain security",
+  "89357761": "Push README to Docker Hub"
+ },
+ "rust-lang/rust": {
+  "138578738": "GHCR image mirroring",
+  "148453141": "Post merge workflow",
+  "817415": "CI"
+ },
+ "strapi/strapi": {
+  "118142211": "Update Browserslist database",
+  "138214899": "Publish release",
+  "149592713": "Export Pull Requests Diff Table",
+  "179485958": "Close Pre-2024 Issues",
+  "179485959": "Label Q1 Q2 2024 Issues",
+  "19537185": "Checks",
+  "207661509": "Find duplicate from issue id",
+  "207765932": "Watch Stale Issues",
+  "212246002": "PR Review with Progress Tracking",
+  "216399105": "Publish to npm",
+  "236079872": "Community PR — Create Linear Ticket",
+  "2959688": "Tests",
+  "30537028": "Admin bundle-size",
+  "32767176": "Nightly Releases",
+  "39957485": "Deploy contributor doc",
+  "43001796": "Daily Cron - 00:00",
+  "53947194": "Publish Prerelease",
+  "56338897": "Cleanup caches for closed branches",
+  "72292849": "Commitlint",
+  "74652128": "Check Change Freeze"
  }
 }
