@@ -17,6 +17,10 @@ on:
         type: choice
         options: [github, holdout]
         default: github
+      batch_path:
+        description: "Optional: path of a CSV (or .csv.gz) of new runs in the repo to use as the batch instead"
+        type: string
+        default: ""
       force:
         description: "Force retraining even if no drift/performance trigger fires"
         type: boolean
@@ -68,8 +72,8 @@ jobs:
       - name: Get the new data batch
         run: |
           SOURCE="${{ inputs.source || 'github' }}"
-          F=""
-          if [ "$SOURCE" = github ]; then
+          F="${{ inputs.batch_path }}"
+          if [ -z "$F" ] && [ "$SOURCE" = github ]; then
             F=data/incoming/github_$(date -u +%Y%m%d_%H%M).csv
             python -m cicd_predictor.data.collect_github --repos $(cat config/repos.txt) --max-runs 50 --out "$F" \
               || { echo "::warning::GitHub collection failed; falling back to the next held-out batch"; rm -f "$F"; F=""; }
