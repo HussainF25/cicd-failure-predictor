@@ -1,5 +1,5 @@
 {
- "total": 85,
+ "total": 103,
  "per_file": {
   "tests/test_api.py": 16,
   "tests/test_causes.py": 21,
@@ -9,6 +9,7 @@
   "tests/test_features.py": 6,
   "tests/test_insight.py": 7,
   "tests/test_mlops_store.py": 2,
-  "tests/test_model.py": 5
+  "tests/test_model.py": 5,
+  "tests/test_pipeline_check.py": 18
  }
 }
