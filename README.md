@@ -13,7 +13,7 @@ fresh by an automated retrain, revalidate, promote-or-reject loop.
 | **Problem** | Failed CI runs waste developer time and compute and delay releases. Flagging risky runs early lets teams review, split or fix a change before burning a pipeline. |
 | **Data** | 96,258 real GitHub Actions runs from 30 large open-source repos (Feb 2025 to Apr 2026), from the public [Mendeley CI/CD failure-forecasting dataset](https://data.mendeley.com/datasets/mggwn7rj9f). 8% failures. |
 | **Model** | A no-ML baseline rule plus Logistic Regression, Random Forest, XGBoost and LightGBM, compared on a time-based split and **selected on a validation slice**. Production model: Random Forest, **test ROC-AUC 0.87, PR-AUC 0.56** (random = 0.10, simple rule = 0.52), p95 latency about 20 ms. |
-| **MLOps** | DVC, pandera validation, MLflow tracking and registry, pytest (59 tests), Docker, GitHub Actions CI/CD, FastAPI, Streamlit, Prometheus and Grafana, PSI drift detection, champion/challenger gate. |
+| **MLOps** | DVC, pandera validation, MLflow tracking and registry, pytest (60 tests), Docker, GitHub Actions CI/CD, FastAPI, Streamlit, Prometheus and Grafana, PSI drift detection, champion/challenger gate. |
 
 ## Architecture
 
@@ -47,7 +47,7 @@ flowchart LR
 | 2 | Data pipeline (source, ingestion, validation, versioning) | `data/adapt_mendeley.py` → `data/validate.py` (pandera contract) → `features.py`; `dvc.yaml` stages |
 | 3 | Model development (train, compare, justify) | `train.py`, `model.py`: naive baseline + 4 models, selection on validation, test reported once; `reports/model_comparison.csv`; dashboard "Models" tab |
 | 4 | Experiment & model tracking | MLflow (`mlflow.db`): every run logs params, metrics and data-version hash; registry with `champion`/`challenger` aliases and gate tags |
-| 5 | Automated testing | `tests/`: data contract, leakage, online/offline parity, model quality, behavioural, latency, gate, API (59 tests) |
+| 5 | Automated testing | `tests/`: data contract, leakage, online/offline parity, model quality, behavioural, latency, gate, API (60 tests) |
 | 6 | Repeatable deployment | `Dockerfile`, `docker-compose.yml`, `.github/workflows/ci.yml` + `cd.yml` (GHCR image), `render.yaml` (public deploy on Render, redeploys only after CI passes) |
 | 7 | Production application | FastAPI (`/predict`, `/predict/batch`, `/feedback`, `/model`, `/monitoring/summary`, `/monitoring/recent`, `/monitoring/drift`, `/metrics`) + Streamlit dashboard |
 | 8 | Monitoring | Latency, errors, confidence, prediction distribution, live accuracy/F1 from feedback, PSI data and prediction drift, Prometheus/Grafana |
@@ -61,7 +61,7 @@ make install
 
 # put final_research_dataset_MASTER.csv in data/external/ (download from Mendeley, link above)
 make pipeline        # ingest -> validate -> features -> train 4 models -> register -> promote
-make test            # 59 tests
+make test            # 60 tests
 make api             # http://localhost:8000/docs
 make dashboard       # http://localhost:8501   (in a second terminal)
 make mlflow-ui       # http://localhost:5000   (in a third terminal)
@@ -142,17 +142,33 @@ Both redeploy automatically on every push to `main`, but only after the GitHub C
 
 The API image is about 360 MB in memory with the Random Forest loaded, within the free plan's 512 MB.
 
-## DVC remote (data versioning)
+## Automated retraining in GitHub Actions (DVC remote + model registry)
 
-`dvc.lock` is committed, so the exact data and model hashes of every pipeline stage are recorded in git and
-`dvc repro` reproduces them. To also store the data itself remotely (needed for the scheduled `retrain.yml`):
+`.github/workflows/retrain.yml` runs every Monday (and on demand from the Actions tab, "Run workflow").
+It needs no external account and no secrets: storage is a GitHub Release of this repo, tag `mlops-store`.
 
-1. Create a free [DagsHub](https://dagshub.com) account and connect this GitHub repo.
-2. `dvc remote add -d origin https://dagshub.com/<user>/cicd-failure-predictor.dvc`
-3. `dvc remote modify origin --local auth basic && dvc remote modify origin --local user <user> && dvc remote modify origin --local password <dagshub token>`
-4. `dvc push`, then add the token as the `DAGSHUB_TOKEN` secret in GitHub (Settings → Secrets → Actions).
+- **DVC remote.** `.dvc/config` points DVC at the folder `.dvc-store/`. `scripts/mlops_store.py` mirrors it to the
+  release (one asset per content-addressed DVC object), so `dvc pull` / `dvc push` work in CI. The raw Mendeley file
+  is tracked too (`data/external/*.dvc`); on the very first run the workflow downloads it from Mendeley, checks its
+  md5, and rebuilds `data/raw/runs.csv` with `dvc repro ingest`, failing if the hashes differ from `dvc.lock`.
+- **Model registry.** MLflow's tracking + registry database (`mlflow.db`) and the decision logs are saved to the same
+  release after every run, so registry versions continue across runs. The current production Random Forest is
+  registered as v1 with alias `champion`; each retrain registers its candidate as the next version, tagged with the
+  gate decision (`gate_decision`, `gate_reason`). `mlflow ui --backend-store-uri sqlite:///mlflow.db` on the
+  downloaded `retrain-evidence` artifact shows the runs and versions.
 
-Until this is set up, the scheduled retraining workflow skips itself; the feedback loop is demonstrated locally.
+One run:
+
+1. Restore data and registry, then collect fresh CI runs from the GitHub API (`config/repos.txt`), or take the next
+   held-out Mendeley batch (`source: holdout`).
+2. Validate the batch, score it with the production model, and check for drift (PSI), a performance drop and label shift.
+3. If a trigger fires (or `force` is set): retrain all models, register the candidate, and run the promotion gate
+   against production on the same latest data.
+4. **Promoted:** the test suite runs against the new model, the grown dataset becomes a new DVC version, and a PR
+   with `dvc.lock` + `models/production` is opened. Merging it runs CI, and Render redeploys the API.
+   **Rejected:** production is untouched, the batch is quarantined, and the decision is still logged and registered.
+   **No trigger:** the batch joins the training data (new DVC version via PR); the model is kept.
+5. The job summary shows the decision and the metric table; the `retrain-evidence` artifact has the reports and `mlflow.db`.
 
 ## Methodology notes (for the viva)
 

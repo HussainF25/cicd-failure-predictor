@@ -1,0 +1,4 @@
+[core]
+    remote = ghstore
+['remote "ghstore"']
+    url = ../.dvc-store

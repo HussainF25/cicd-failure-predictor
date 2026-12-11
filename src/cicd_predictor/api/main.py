@@ -234,7 +234,9 @@ def feedback(fb: Feedback):
 def monitoring_summary():
     df = state.store.frame()
     errs = state.store.errors()
-    out = {"n_predictions": len(df), "n_errors": len(errs)}
+    with state.store._conn() as c:
+        total = c.execute("SELECT COUNT(*) FROM predictions").fetchone()[0]
+    out = {"n_predictions": int(total), "n_errors": len(errs), "window": len(df)}
     if len(df):
         out |= {"latency_p50_ms": float(df.latency_ms.quantile(0.5)), "latency_p95_ms": float(df.latency_ms.quantile(0.95)),
                 "mean_failure_probability": float(df.probability.mean()),
@@ -290,3 +292,37 @@ def reload_model():
 @app.get("/metrics")
 def metrics():
     return PlainTextResponse(generate_latest(), media_type=CONTENT_TYPE_LATEST)
+
+
+@app.post("/feedback/batch")
+def feedback_batch(items: list[Feedback]):
+    """Several finished-run outcomes at once (same as calling /feedback for each)."""
+    if not items or len(items) > 1000:
+        raise HTTPException(422, "batch size must be 1..1000")
+    n = 0
+    for fb in items:
+        try:
+            n += feedback(fb)["updated"]
+        except HTTPException:
+            pass
+    return {"updated": n}
+
+
+_STARTED = time.time()
+
+
+@app.get("/monitoring/infra")
+def monitoring_infra():
+    """Infrastructure view of this API process: memory, CPU time, uptime."""
+    import resource
+    rss_mb = None
+    try:
+        for line in Path("/proc/self/status").read_text().splitlines():
+            if line.startswith("VmRSS:"):
+                rss_mb = int(line.split()[1]) / 1024
+    except OSError:
+        rss_mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+    ru = resource.getrusage(resource.RUSAGE_SELF)
+    return {"memory_rss_mb": round(rss_mb or 0, 1), "cpu_seconds": round(ru.ru_utime + ru.ru_stime, 1),
+            "uptime_minutes": round((time.time() - _STARTED) / 60, 1), "cpu_count": os.cpu_count(),
+            "model_version": state.bundle.metadata.get("registry_version") if state.bundle else None}
