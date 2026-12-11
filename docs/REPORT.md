@@ -70,7 +70,7 @@ See the diagram in README.md. Components: data adapter and GitHub collector, val
 tracking and registry, promotion gate, FastAPI service in Docker, Streamlit dashboard, Prometheus and Grafana, and the feedback loop.
 
 ## 6. Testing
-80 automated tests run in GitHub Actions on every push:
+82 automated tests run in GitHub Actions on every push:
 data contract and validation, labeling rules, dataset adapter, feature leakage (including runs still in progress), online/offline feature parity, model
 quality against the baseline, behavioural tests (risky change scores above a docs-only change), latency budget,
 drift detection, promotion gate rejection, API contract, errors and metrics, and the failure-cause classifier, profile lookup, validation gate and `likely_cause` API field.
@@ -95,7 +95,7 @@ Screenshots: **[TODO: add screenshots of the dashboard tabs, MLflow runs and reg
 
 ## 10. Limitations and future work
 - The public dataset lacks per-file paths and failure causes. Causes were recovered from the GitHub API for runs still kept (Feb to Apr 2026), from job names and annotations only, because logs had expired.
-- Two of the loop scenarios are simulated from real data. The scheduled `retrain.yml` is written but inactive until a DVC remote (DagsHub) is configured; the loop is demonstrated locally.
-- `dvc.lock` records the data and model hashes; the data itself is not yet pushed to a DVC remote.
+- Two of the loop scenarios are simulated from real data. The scheduled `retrain.yml` runs the same loop automatically in GitHub Actions, with a GitHub Release as the DVC remote and MLflow registry store (README, "Automated retraining").
+- `dvc.lock` records the data and model hashes; the data itself is pushed to the DVC remote (release `mlops-store`) by the retrain workflow.
 - `/admin/reload` has no authentication (acceptable for a demo).
 - Next steps: a PR bot that comments the risk score, per-repo calibration, and SHAP explanations per prediction.

@@ -84,6 +84,8 @@ def build_features(raw: pd.DataFrame) -> pd.DataFrame:
     feats["failure_cause"] = df["failure_cause"]
     for c in ["run_id", "repo", "workflow", "actor", "created_at"]:
         feats[c] = df[c]
+    # Mendeley rows carry numeric workflow ids, GitHub-API rows carry workflow names: keep one type (contract: str)
+    feats["workflow"] = feats["workflow"].astype(str)
     return feats
 
 

@@ -5,7 +5,9 @@ __pycache__/
 .ruff_cache/
 mlruns/
 mlflow.db
-data/external/
+data/external/*
+!data/external/*.dvc
+!data/external/.gitignore
 data/raw/
 data/processed/
 data/incoming/
@@ -16,3 +18,6 @@ reports/feedback_loop/
 reports/decisions.jsonl
 *.egg-info/
 .env
+.dvc-store/
+mlops-state.tar.gz
+data/quarantine/

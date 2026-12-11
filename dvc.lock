@@ -16,9 +16,9 @@ stages:
     outs:
     - path: data/incoming
       hash: md5
-      md5: 5219137d79efda21fa30f501d2271677.dir
-      size: 31956767
-      nfiles: 5
+      md5: 30e00ecf6bfe39bd2dbdd45b1148d5eb.dir
+      size: 12782342
+      nfiles: 2
     - path: data/raw/runs.csv
       hash: md5
       md5: a26d6eae7f8c1d372df373bf20565003
