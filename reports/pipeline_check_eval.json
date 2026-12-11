@@ -1,0 +1,132 @@
+{
+  "runs_total": 96258,
+  "runs_with_yaml": 68712,
+  "coverage": 0.714,
+  "repos": 21,
+  "workflows": 166,
+  "failure_rate": 0.0681,
+  "models": {
+    "random": {
+      "pr_auc": 0.068,
+      "roc_auc": 0.5,
+      "median_within_repo_roc_auc": 0.5
+    },
+    "rule score (no training)": {
+      "pr_auc": 0.129,
+      "roc_auc": 0.666,
+      "median_within_repo_roc_auc": 0.61
+    },
+    "change only": {
+      "pr_auc": 0.084,
+      "roc_auc": 0.588,
+      "median_within_repo_roc_auc": 0.527
+    },
+    "pipeline file": {
+      "pr_auc": 0.084,
+      "roc_auc": 0.564,
+      "median_within_repo_roc_auc": 0.578
+    },
+    "pipeline file + change": {
+      "pr_auc": 0.103,
+      "roc_auc": 0.586,
+      "median_within_repo_roc_auc": 0.549
+    },
+    "history (reference)": {
+      "pr_auc": 0.529,
+      "roc_auc": 0.877,
+      "median_within_repo_roc_auc": 0.795
+    }
+  },
+  "by_verdict": {
+    "LOOKS HEALTHY": {
+      "runs": 45299,
+      "failure_rate": 0.0461
+    },
+    "RISKY": {
+      "runs": 23413,
+      "failure_rate": 0.1106
+    }
+  },
+  "workflow_level_spearman": {
+    "rho": 0.34,
+    "p_value": 0.0,
+    "workflows": 166
+  },
+  "failure_rate_by_rule": {
+    "apt-no-update": {
+      "runs_with": 75,
+      "fail_with": 0.3867,
+      "fail_without": 0.0677
+    },
+    "big-matrix": {
+      "runs_with": 7686,
+      "fail_with": 0.1452,
+      "fail_without": 0.0584
+    },
+    "continue-on-error": {
+      "runs_with": 830,
+      "fail_with": 0.059,
+      "fail_without": 0.0682
+    },
+    "fork-secrets": {
+      "runs_with": 18094,
+      "fail_with": 0.1323,
+      "fail_without": 0.0451
+    },
+    "no-cache": {
+      "runs_with": 12520,
+      "fail_with": 0.0658,
+      "fail_without": 0.0686
+    },
+    "no-checkout": {
+      "runs_with": 483,
+      "fail_with": 0.0083,
+      "fail_without": 0.0685
+    },
+    "no-concurrency": {
+      "runs_with": 27946,
+      "fail_with": 0.0554,
+      "fail_without": 0.0768
+    },
+    "no-permissions": {
+      "runs_with": 15380,
+      "fail_with": 0.1069,
+      "fail_without": 0.0569
+    },
+    "no-setup": {
+      "runs_with": 11146,
+      "fail_with": 0.1166,
+      "fail_without": 0.0587
+    },
+    "no-tests": {
+      "runs_with": 21423,
+      "fail_with": 0.0746,
+      "fail_without": 0.0651
+    },
+    "no-timeout": {
+      "runs_with": 61724,
+      "fail_with": 0.0679,
+      "fail_without": 0.0695
+    },
+    "npm-install": {
+      "runs_with": 348,
+      "fail_with": 0.1494,
+      "fail_without": 0.0677
+    },
+    "old-action": {
+      "runs_with": 212,
+      "fail_with": 0.8302,
+      "fail_without": 0.0657
+    },
+    "pipe-to-shell": {
+      "runs_with": 5188,
+      "fail_with": 0.0268,
+      "fail_without": 0.0715
+    },
+    "unpinned-action": {
+      "runs_with": 851,
+      "fail_with": 0.2139,
+      "fail_without": 0.0663
+    }
+  }
+}

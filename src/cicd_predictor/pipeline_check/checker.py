@@ -64,7 +64,7 @@ _Loader.add_implicit_resolver("tag:yaml.org,2002:bool", re.compile(r"^(?:true|Tr
 
 
 def _major(ref: str) -> int | None:
-    m = re.match(r"v?(\d+)", ref or "")
+    m = re.fullmatch(r"v?(\d+)(\.\d+)*", ref or "")   # a commit SHA like 1bd1e32... is not a version
     return int(m.group(1)) if m else None
 
 
@@ -187,7 +187,7 @@ def analyse(text: str, use_actionlint: bool = True, as_of: str | None = None) ->
 
     # expressions must be balanced
     for s in _strings(wf):
-        if s.count("${{") != s.count("}}"):
+        if any("}}" not in s[m.end():] for m in re.finditer(r"\$\{\{", s)):   # other {{ }} templates are fine
             add("bad-expression", "error", "Broken `${{ }}` expression",
                 f"An expression is not closed: `{s.strip()[:80]}`", "Every `${{` needs a matching `}}`.")
             break

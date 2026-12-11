@@ -99,3 +99,12 @@ def test_as_of_replays_old_dates():
     text = wf(["- uses: actions/upload-artifact@v3"], runner="ubuntu-20.04")
     assert {"retired-runner", "broken-action"}.isdisjoint(
         {f["rule"] for f in check_workflow(text, as_of="2024-06-01")["findings"]})
+
+
+def test_no_false_alarms_seen_on_real_workflows():
+    # both patterns appear in real, passing workflows (docker/cli, hashicorp/terraform)
+    sha = "- uses: actions/cache@1bd1e32a3bdc45362d1e726936510720a7c30a57"
+    meta = "- run: echo 'type=semver,pattern={{version}}' ${{ github.sha }}"
+    r = rules(wf([sha, meta]))
+    assert "broken-action" not in r and "bad-expression" not in r
+    assert "bad-expression" in rules(wf(["- run: echo ${{ github.sha"]))

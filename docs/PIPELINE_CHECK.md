@@ -52,6 +52,25 @@ the closest earlier version. The evaluation compares random, the rule score as i
 on the pipeline file's findings and structure, both combined, and the history model, all on repositories the
 model never saw.
 
+### Results (68,712 runs, 166 workflows, 21 repositories; full table in `reports/pipeline_check_eval.md`)
+
+| Approach (unseen repositories) | PR-AUC | ROC-AUC |
+|---|---|---|
+| Random guessing | 0.068 | 0.50 |
+| **Rule score, no training** | **0.129** | **0.67** |
+| Change only (learned) | 0.084 | 0.59 |
+| Pipeline file findings (learned) | 0.084 | 0.56 |
+| Pipeline file + change (learned) | 0.103 | 0.59 |
+| History features (reference, needs past runs) | 0.529 | 0.88 |
+
+* The rule score is about **2x better than random** (90% interval 1.25x to 3.1x across repositories).
+* Runs of pipelines rated **RISKY fail 11.1%** of the time, against **4.6% for LOOKS HEALTHY** (2.4x).
+* Findings with the strongest link to failure: outdated action versions (58% vs 6%), `apt-get install` without
+  update (39% vs 7%), actions on `@main` (21% vs 7%), big matrix (15% vs 6%), secrets on fork PRs (13% vs 5%).
+* Learning weights from the files did **not** beat the hand-made score: 21 repositories is too few to learn from.
+* It is far weaker than the history model. Once a pipeline has run a few times, history wins; the check covers
+  the first runs, when there is nothing else.
+
 ## Limits
 
 * Most failures in the data are failing tests, not broken configuration (only ~3% are `startup_failure`).
