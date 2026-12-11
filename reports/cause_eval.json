@@ -1,0 +1,395 @@
+{
+ "protocol": "1. Classifier accuracy against hand labels (data/causes/hand_labels.csv).\n   The rules were written on the first 406 collected runs and then corrected using a first\n   hand-labelled sample (\"dev\", 120 runs). The reported number is on a second, fresh sample (\"test\",\n   100 runs) that was labelled from the evidence before the rules were scored on it, and not used\n   to change any rule afterwards.\n2. A small ML text classifier (TF-IDF + logistic regression on job names and annotation text),\n   trained on the rule labels of all runs outside both hand-labelled samples, scored on the same test\n   sample. Shows whether ML beats the rules.\n3. Does the per-pipeline profile actually predict the cause of a future failure? Profiles are built\n   from failures before a cut-off date and checked against each pipeline's later failures:\n   top-1 and top-2 hit rate, against always guessing the overall most common cause.",
+ "rules_dev": {
+  "n": 120,
+  "accuracy": 0.9083,
+  "accuracy_95ci": [
+   0.8433,
+   0.948
+  ],
+  "macro_f1": 0.924,
+  "per_class": {
+   "test": {
+    "precision": 0.879,
+    "recall": 0.967,
+    "support": 30
+   },
+   "build": {
+    "precision": 1.0,
+    "recall": 0.667,
+    "support": 15
+   },
+   "dependency": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "support": 1
+   },
+   "lint": {
+    "precision": 0.963,
+    "recall": 1.0,
+    "support": 26
+   },
+   "timeout": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "support": 4
+   },
+   "infrastructure": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "support": 21
+   },
+   "other": {
+    "precision": 0.75,
+    "recall": 0.783,
+    "support": 23
+   }
+  },
+  "confusion": {
+   "labels": [
+    "test",
+    "build",
+    "dependency",
+    "lint",
+    "timeout",
+    "infrastructure",
+    "other"
+   ],
+   "matrix": [
+    [
+     29,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     10,
+     0,
+     0,
+     0,
+     0,
+     5
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     26,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     21,
+     0
+    ],
+    [
+     4,
+     0,
+     0,
+     1,
+     0,
+     0,
+     18
+    ]
+   ]
+  }
+ },
+ "rules_test": {
+  "n": 100,
+  "accuracy": 0.79,
+  "accuracy_95ci": [
+   0.7002,
+   0.8583
+  ],
+  "macro_f1": 0.7114,
+  "per_class": {
+   "test": {
+    "precision": 0.8,
+    "recall": 0.75,
+    "support": 32
+   },
+   "build": {
+    "precision": 0.667,
+    "recall": 0.833,
+    "support": 12
+   },
+   "dependency": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "support": 2
+   },
+   "lint": {
+    "precision": 0.818,
+    "recall": 1.0,
+    "support": 18
+   },
+   "timeout": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "support": 1
+   },
+   "infrastructure": {
+    "precision": 1.0,
+    "recall": 0.895,
+    "support": 19
+   },
+   "other": {
+    "precision": 0.692,
+    "recall": 0.562,
+    "support": 16
+   }
+  },
+  "confusion": {
+   "labels": [
+    "test",
+    "build",
+    "dependency",
+    "lint",
+    "timeout",
+    "infrastructure",
+    "other"
+   ],
+   "matrix": [
+    [
+     24,
+     4,
+     0,
+     1,
+     0,
+     0,
+     3
+    ],
+    [
+     0,
+     10,
+     0,
+     1,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     18,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     2,
+     0,
+     0,
+     17,
+     0
+    ],
+    [
+     6,
+     1,
+     0,
+     0,
+     0,
+     0,
+     9
+    ]
+   ]
+  }
+ },
+ "ml_text_test": {
+  "n": 100,
+  "accuracy": 0.76,
+  "accuracy_95ci": [
+   0.6677,
+   0.8331
+  ],
+  "macro_f1": 0.687,
+  "per_class": {
+   "test": {
+    "precision": 0.8,
+    "recall": 0.75,
+    "support": 32
+   },
+   "build": {
+    "precision": 0.667,
+    "recall": 0.833,
+    "support": 12
+   },
+   "dependency": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "support": 2
+   },
+   "lint": {
+    "precision": 0.8,
+    "recall": 0.889,
+    "support": 18
+   },
+   "timeout": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "support": 1
+   },
+   "infrastructure": {
+    "precision": 0.944,
+    "recall": 0.895,
+    "support": 19
+   },
+   "other": {
+    "precision": 0.571,
+    "recall": 0.5,
+    "support": 16
+   }
+  },
+  "confusion": {
+   "labels": [
+    "test",
+    "build",
+    "dependency",
+    "lint",
+    "timeout",
+    "infrastructure",
+    "other"
+   ],
+   "matrix": [
+    [
+     24,
+     4,
+     0,
+     1,
+     0,
+     0,
+     3
+    ],
+    [
+     0,
+     10,
+     0,
+     1,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     16,
+     0,
+     0,
+     2
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     2,
+     0,
+     0,
+     17,
+     0
+    ],
+    [
+     6,
+     1,
+     0,
+     0,
+     0,
+     1,
+     8
+    ]
+   ]
+  },
+  "n_train": 1188,
+  "trained_on": "rule labels (weak supervision)"
+ },
+ "selected": "rules",
+ "profile_forecast": {
+  "cutoff": "2026-04-01",
+  "n_past": 616,
+  "n_future": 792,
+  "top1_hit_rate": 0.5,
+  "top1_95ci": [
+   0.4653,
+   0.5347
+  ],
+  "top2_hit_rate": 0.5808,
+  "baseline_majority_cause": "test",
+  "baseline_hit_rate": 0.3182,
+  "top1_by_basis": {
+   "all_pipelines": {
+    "n": 532,
+    "hit_rate": 0.3477
+   },
+   "pipeline": {
+    "n": 260,
+    "hit_rate": 0.8115
+   }
+  }
+ }
+}

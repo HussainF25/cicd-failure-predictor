@@ -13,7 +13,8 @@ fresh by an automated retrain, revalidate, promote-or-reject loop.
 | **Problem** | Failed CI runs waste developer time and compute and delay releases. Flagging risky runs early lets teams review, split or fix a change before burning a pipeline. |
 | **Data** | 96,258 real GitHub Actions runs from 30 large open-source repos (Feb 2025 to Apr 2026), from the public [Mendeley CI/CD failure-forecasting dataset](https://data.mendeley.com/datasets/mggwn7rj9f). 8% failures. |
 | **Model** | A no-ML baseline rule plus Logistic Regression, Random Forest, XGBoost and LightGBM, compared on a time-based split and **selected on a validation slice**. Production model: Random Forest, **test ROC-AUC 0.87, PR-AUC 0.56** (random = 0.10, simple rule = 0.52), p95 latency about 20 ms. |
-| **MLOps** | DVC, pandera validation, MLflow tracking and registry, pytest (59 tests), Docker, GitHub Actions CI/CD, FastAPI, Streamlit, Prometheus and Grafana, PSI drift detection, champion/challenger gate. |
+| **Likely cause** | For 1,408 real failed runs, the failed jobs and GitHub error annotations were fetched and classified (test, build, dependency, lint/policy, timeout, infrastructure, other): **79% accuracy on a held-out hand-checked sample**. Each prediction returns the pipeline's cause profile ("Likely cause: test failure, 73% of this pipeline's 30 past failures"); in a backtest the pipeline's top cause matched the next failure **81%** of the time. Details: [docs/CAUSES.md](docs/CAUSES.md). |
+| **MLOps** | DVC, pandera validation, MLflow tracking and registry, pytest (80 tests), Docker, GitHub Actions CI/CD, FastAPI, Streamlit, Prometheus and Grafana, PSI drift detection, champion/challenger gate. |
 
 ## Architecture
 
@@ -47,7 +48,7 @@ flowchart LR
 | 2 | Data pipeline (source, ingestion, validation, versioning) | `data/adapt_mendeley.py` → `data/validate.py` (pandera contract) → `features.py`; `dvc.yaml` stages |
 | 3 | Model development (train, compare, justify) | `train.py`, `model.py`: naive baseline + 4 models, selection on validation, test reported once; `reports/model_comparison.csv`; dashboard "Models" tab |
 | 4 | Experiment & model tracking | MLflow (`mlflow.db`): every run logs params, metrics and data-version hash; registry with `champion`/`challenger` aliases and gate tags |
-| 5 | Automated testing | `tests/`: data contract, leakage, online/offline parity, model quality, behavioural, latency, gate, API (59 tests) |
+| 5 | Automated testing | `tests/`: data contract, leakage, online/offline parity, model quality, behavioural, latency, gate, API, failure causes (80 tests) |
 | 6 | Repeatable deployment | `Dockerfile`, `docker-compose.yml`, `.github/workflows/ci.yml` + `cd.yml` (GHCR image), `render.yaml` (public deploy on Render, redeploys only after CI passes) |
 | 7 | Production application | FastAPI (`/predict`, `/predict/batch`, `/feedback`, `/model`, `/monitoring/summary`, `/monitoring/recent`, `/monitoring/drift`, `/metrics`) + Streamlit dashboard |
 | 8 | Monitoring | Latency, errors, confidence, prediction distribution, live accuracy/F1 from feedback, PSI data and prediction drift, Prometheus/Grafana |
@@ -61,7 +62,7 @@ make install
 
 # put final_research_dataset_MASTER.csv in data/external/ (download from Mendeley, link above)
 make pipeline        # ingest -> validate -> features -> train 4 models -> register -> promote
-make test            # 59 tests
+make test            # 80 tests
 make api             # http://localhost:8000/docs
 make dashboard       # http://localhost:8501   (in a second terminal)
 make mlflow-ui       # http://localhost:5000   (in a third terminal)
@@ -108,7 +109,10 @@ python -m cicd_predictor.pipeline.feedback_loop data/incoming/github_batch.csv
 ```
 
 The collector also labels the failure cause (tests, lint, build, dependency, infra) from the failed step name.
-When those labels exist, a second model predicts the likely cause.
+
+**Likely causes for past failures** (what the API's `likely_cause` is built from) come from a separate collector and DVC stages:
+`scripts/collect_failure_causes.py` → `cicd_predictor.causes` → `data/validate_causes.py` → `cicd_predictor.cause_eval`.
+See [docs/CAUSES.md](docs/CAUSES.md) for the data, the hand-checked accuracy and the backtest.
 
 ## Project layout
 
@@ -172,8 +176,9 @@ Until this is set up, the scheduled retraining workflow skips itself; the feedba
 
 ## Known limitations
 
-- The Mendeley file has no per-file paths or failure causes, so file-type features and the cause model are only
-  active with data from the GitHub collector.
+- The Mendeley file has no per-file paths or failure causes. Causes were added from the GitHub API for runs GitHub
+  still keeps (21 Feb to 18 Apr 2026). Raw logs had expired, so they are classified from job names and error annotations
+  (79% accurate on a hand-checked sample); 63 of the 129 pipelines with failures have too few for their own profile and get the overall shares.
 - The free Render plan sleeps after about 15 idle minutes (first request then takes about a minute) and its disk is
   not persistent, so the live prediction log resets on each redeploy. `/admin/reload` has no authentication,
   which is fine for a demo but would need a token in a real deployment.

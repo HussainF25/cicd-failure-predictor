@@ -190,14 +190,16 @@ def cause_html(lc: dict, fail: bool) -> str:
         f"height:14px;border-radius:6px'></div></div>"
         f"<div style='flex:0 0 44px;text-align:right;font-weight:600;color:#0f172a'>{b['share']:.0%}</div></div>"
         for i, b in enumerate(lc["breakdown"][:5]))
-    basis = {"pipeline": "this pipeline's", "repository": "this repository's (the pipeline has too few)",
-             "all_pipelines": "all pipelines' (no history for this one)"}[lc["basis"]]
+    basis = {"pipeline": "this pipeline's",
+             "all_pipelines": "all pipelines' (this one has too little failure history)"}.get(lc["basis"], "past")
+    hit = lc.get("backtest_hit_rate")
+    check = (f" In a backtest on later failures, this answer was right {hit:.0%} of the time." if hit else "")
     lead = "Likely cause" if fail else "If it does fail, the likely cause"
     return (f"<div class='card' style='padding:16px 18px'><div style='font-size:1.15rem;font-weight:700;"
             f"color:#0f172a'>{lead}: {html.escape(lc['label'].lower())}, {lc['share']:.0%} of {basis} "
             f"{lc['n_failures']} past failures</div><div style='margin-top:10px'>{rows}</div>"
             f"<div style='color:#64748b;font-size:.82rem;margin-top:8px'>Classified from the failed jobs' names "
-            f"and GitHub error annotations of past failed runs.</div></div>")
+            f"and GitHub error annotations of past failed runs.{check}</div></div>")
 
 
 def show_result(res: dict, req: dict):

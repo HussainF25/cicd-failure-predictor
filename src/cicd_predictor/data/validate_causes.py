@@ -19,7 +19,8 @@ from pandera.pandas import Check, Column
 
 from cicd_predictor.causes import CATEGORIES, read_evidence
 
-SOURCES = ["annotation", "step_name", "job_name", "conclusion", "none", "no_failed_job", "unavailable"]
+SOURCES = ["annotation", "step_name", "job_name", "conclusion", "none", "no_failed_job", "no_jobs_started",
+           "aggregator_only", "unavailable"]
 
 EVIDENCE_SCHEMA = pa.DataFrameSchema(
     {
@@ -51,7 +52,9 @@ LABEL_SCHEMA = pa.DataFrameSchema(
 
 
 def validate(evidence: list[dict], labels: pd.DataFrame, profiles: dict,
-             min_coverage: float = 0.5, max_other: float = 0.25) -> dict:
+             min_coverage: float = 0.9, max_other: float = 0.25, recent_days: int = 45) -> dict:
+    """GitHub deletes old runs, so coverage is checked on the most recent `recent_days` of the batch:
+    a drop there means the collection itself broke (token, rate limit, network), not retention."""
     ev = pd.DataFrame([{"run_id": r["run_id"], "repo": r["repo"], "workflow_id": str(r["workflow_id"]),
                         "created_at": r["created_at"], "jobs_status": r.get("jobs_status") or -1,
                         "n_failed_jobs": len(r.get("jobs") or [])} for r in evidence])
@@ -63,7 +66,10 @@ def validate(evidence: list[dict], labels: pd.DataFrame, profiles: dict,
             report["errors"].append(f"{name}: {len(e.failure_cases)} contract violations: "
                                     + "; ".join(e.failure_cases["check"].astype(str).unique()[:5]))
     known = labels[labels.cause.notna()]
-    recent = ev[pd.to_datetime(ev.created_at, utc=True) >= "2025-11-15"]
+    ts = pd.to_datetime(ev.created_at, utc=True)
+    recent = ev[ts >= ts.max() - pd.Timedelta(days=recent_days)]
+    report["coverage_by_month"] = (ev.assign(m=ts.dt.strftime("%Y-%m"), ok=ev.jobs_status == 200)
+                                   .groupby("m").ok.mean().round(3).to_dict())
     cov = float((recent.jobs_status == 200).mean()) if len(recent) else 0.0
     other = float((known.cause == "other").mean()) if len(known) else 1.0
     report |= {"coverage_recent": round(cov, 4), "share_other": round(other, 4)}

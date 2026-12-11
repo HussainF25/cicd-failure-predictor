@@ -67,9 +67,9 @@ def test_profiles_shares_and_lookup():
     assert [b["share"] for b in lc["breakdown"]] == sorted((b["share"] for b in lc["breakdown"]), reverse=True)
 
 
-def test_profile_falls_back_to_repo_then_global():
+def test_profile_falls_back_to_global():
     prof = build_profiles(_labels() + _labels(1, 1, wf="8"))
-    assert likely_cause(prof, "a/b", 8)["basis"] == "repository"          # only 2 failures of its own
+    assert likely_cause(prof, "a/b", 8)["basis"] == "all_pipelines"       # only 2 failures of its own
     assert likely_cause(prof, "c/d", 1)["basis"] == "all_pipelines"
     assert likely_cause(None, "a/b", 7) is None
 

@@ -8,7 +8,7 @@ runner ... has exceeded the maximum execution time of 360 minutes.").
 
 1. classify_job()   rule-based: annotation text first (most specific), then step names, then job name.
 2. classify_run()   a run's cause = cause of its first classified failed job.
-3. build_profiles() share of each cause among a pipeline's past failures, with repo and global fallbacks.
+3. build_profiles() share of each cause among a pipeline's past failures (global shares as fallback).
 
     python -m cicd_predictor.causes data/causes/failure_evidence.jsonl.gz \
         --profiles src/cicd_predictor/api/cause_profiles.json --labels data/causes/run_causes.csv
@@ -29,7 +29,7 @@ LABELS = {
     "dependency": "Dependency / install problem",
     "lint": "Lint / static or PR-policy check",
     "timeout": "Timeout or cancelled",
-    "infrastructure": "Infrastructure / runner problem",
+    "infrastructure": "Infrastructure / runner / workflow setup",
     "other": "Other",
 }
 MIN_RUNS_PIPELINE = 5        # below this, the pipeline's own profile is too thin: fall back to the repo
@@ -60,7 +60,11 @@ ANNOTATION_RULES: list[tuple[str, re.Pattern]] = [
                            r"unable to download artifact", r"failed to upload artifact", r"bad credentials",
                            r"resource not accessible by integration", r"http 5\d\d", r"getaddrinfo", r"enotfound",
                            r"unexpected http response: 5\d\d", r"401 \(unauthorized\)", r"\betimedout\b",
-                           r"exit code 125\b", r"the process '/usr/bin/ssh' failed")),
+                           r"exit code 125\b", r"the process '/usr/bin/ssh' failed", r"\(parameter '\w+'\)",
+                           r"custom container implementation failed", r"self[- ]hosted runner administrator",
+                           r"error occurred trying to start process", r"argument list too long",
+                           r"is not defined in object type", r"unrecognized named-value", r"invalid workflow",
+                           r"workflow is not valid", r"artifact not found")),
     ("dependency", _rx(r"could not find a version that satisfies", r"no matching distribution",
                        r"resolutionimpossible", r"dependency (?:resolution|conflict)", r"\beresolve\b",
                        r"npm err!", r"unable to resolve dependency", r"failed to download",
@@ -68,15 +72,8 @@ ANNOTATION_RULES: list[tuple[str, re.Pattern]] = [
                        r"poetry\.lock", r"uv\.lock", r"cargo\.lock", r"failed to select a version",
                        r"requirement already|pip install", r"failed building wheel", r"no such package",
                        r"go: .*(?:missing go\.sum|verifying module)", r"could not resolve dependencies",
-                       r"error: failed to load source", r"failed to fetch .*(?:crate|package|registry)")),
-    ("lint", _rx(r"\bruff\b", r"\bflake8\b", r"\bmypy\b", r"\bpylint\b", r"\beslint\b", r"\bprettier\b",
-                 r"would reformat", r"\bblack\b", r"\bisort\b", r"\bclippy\b", r"\bcodespell\b", r"\btypos\b",
-                 r"pre-commit", r"\bprek\b", r"shellcheck", r"\bgofmt\b", r"golangci", r"\bstylelint\b",
-                 r"\bclang-format\b", r"\brustfmt\b", r"\bpyright\b", r"type ?check", r"\blint", r"\bspell",
-                 r"\bformatting\b", r"trailing whitespace", r"incorrect formatting", r"\bE\d{3}\b.*\bline too long",
-                 r"files were modified by this hook", r"\bunused[- ](?:import|variable)", r"\bmarkdownlint",
-                 r"changelog", r"milestone", r"\bthe pr must\b", r"pull request (?:title|description)", r"\blabel",
-                 r"\bcommit ?lint", r"signed-off-by", r"\bDCO\b", r"license header")),
+                       r"error: failed to load source", r"failed to fetch .*(?:crate|package|registry)",
+                       r"vcpkg install failed", r"download failed", r"conda.*(?:solve|conflict)")),
     ("build", _rx(r"error\[E\d+\]", r"error: could not compile", r"compilation (?:failed|error|terminated)",
                   r"\bcannot find symbol\b", r"undefined reference to", r"\berror C\d{4}\b", r"\berror TS\d+",
                   r"\bfatal error:", r"make(?:\[\d+\])?: \*\*\*", r"ninja: build stopped", r"\blinker\b",
@@ -84,12 +81,25 @@ ANNOTATION_RULES: list[tuple[str, re.Pattern]] = [
                   r"\bno such file or directory\b.*\.(?:h|hpp|c|cc|cpp)\b", r"was not declared in this scope",
                   r"webpack .*error", r"\bvite\b.*error", r"failed to compile", r"failed to build",
                   r"docker build", r"buildx", r"error: .* is not a member of", r"\bjavac\b",
-                  r"cannot find (?:module|package|type)", r"\bgo build\b", r"error: unresolved import")),
+                  r"cannot find (?:module|package|type)", r"\bgo build\b", r"error: unresolved import",
+                  r"redeclared in this block", r"assignment mismatch", r"\bundefined: \w", r"declared and not used",
+                  r"too many arguments in call", r"not enough arguments in call", r"has no field or method")),
+    ("lint", _rx(r"\bruff\b", r"\bflake8\b", r"\bmypy\b", r"\bpylint\b", r"\beslint\b", r"\bprettier\b",
+                 r"would reformat", r"\bblack\b", r"\bisort\b", r"\bclippy\b", r"\bcodespell\b", r"\btypos\b",
+                 r"pre-commit", r"\bprek\b", r"shellcheck", r"\bgofmt\b", r"golangci", r"\bstylelint\b",
+                 r"\bclang-format\b", r"\brustfmt\b", r"\bpyright\b", r"type ?check", r"\blint", r"\bspell",
+                 r"\bformatting\b", r"trailing whitespace", r"incorrect formatting", r"\bE\d{3}\b.*\bline too long",
+                 r"files were modified by this hook", r"\bunused[- ](?:import|variable)", r"\bmarkdownlint",
+                 r"is possibly '(?:undefined|null)'", r"is not assignable to (?:type|parameter)",
+                 r"does not exist on type", r"changelog", r"milestone", r"\bthe pr must\b",
+                 r"pull request (?:title|description)", r"\blabel",
+                 r"\bcommit ?lint", r"signed-off-by", r"\bDCO\b", r"license header")),
     ("test", _rx(r"\bFAILED\b .*::", r"\bassert(?:ion)?(?:error)?\b", r"\btests? failed\b", r"\bfailing tests?\b",
                  r"test_\w+", r"\btest(?:s|ing)?\b.*\bfail", r"\bfail.*\btest", r"\bpytest\b", r"\bjest\b",
                  r"\bexpected\b.*\b(?:received|got|but)\b", r"\bmismatch", r"snapshot", r"\bspec\b",
                  r"coverage (?:failure|below|threshold)", r"total coverage", r"\bdoctest", r"\bunittest\b",
-                 r"--- FAIL:", r"\bpanicked at\b", r"Timeout \(>[\d.]+s\) from pytest-timeout",
+                 r"--- FAIL:", r"\bpanicked at\b", r"wrong result in query", r"query unexpectedly",
+                 r"Timeout \(>[\d.]+s\) from pytest-timeout",
                  r"\bxfail\b|\bxpass\b", r"regression", r"query unexpectedly failed", r"\.test:\d+",
                  r"\bfuzz", r"\bsanitizer\b|addresssanitizer|leaksanitizer", r"tests? (?:have )?failed")),
 ]
@@ -102,7 +112,8 @@ NAME_RULES: list[tuple[str, re.Pattern]] = [
                  r"static analysis", r"code ?quality", r"\bhadolint\b", r"\bactionlint\b", r"check (?:copyright|license|headers)",
                  r"markdown", r"pylint", r"sanity", r"\bcheck code\b", r"semgrep|codeql|sonar", r"\bchecks?\b",
                  r"changelog", r"commitlint", r"\bpr[- ]?(?:status|title|policy)", r"milestone", r"\breuse\b",
-                 r"\bdco\b", r"license", r"vulncheck", r"\baudit\b", r"linkcheck|link[- ]check", r"scorecard",
+                 r"\bdco\b", r"license", r"\btidy\b", r"typescript", r"\btsc\b", r"vulncheck", r"\baudit\b",
+                 r"linkcheck|link[- ]check", r"scorecard",
                  r"up to date", r"\banalysis\b|\banalyze\b", r"prevent .* changes")),
     ("dependency", _rx(r"install", r"dependenc", r"\bdeps?\b", r"requirements", r"setup (?:python|node|go|java|env)",
                        r"\bpip\b", r"npm ci", r"\bpoetry\b", r"\buv sync\b", r"restore", r"\bcache\b",
@@ -111,7 +122,7 @@ NAME_RULES: list[tuple[str, re.Pattern]] = [
                  r"\bqa\b", r"fuzz", r"sanitiz", r"asan|ubsan|tsan|msan|valgrind", r"torture", r"sqllogic",
                  r"smoke", r"benchmark", r"doctest", r"\bverify\b",
                  r"\bvalidat", r"cypress", r"playwright", r"selenium", r"regression", r"mariadb|postgres|mysql|sqlite",
-                 r"\bpy3\d+\b|python ?3\.\d+", r"\bnode ?\d+\b", r"\bci\b", r"development versions",
+                 r"\bpy3\d+\b|python ?3\.\d+", r"\bnode ?\d+\b", r"development versions",
                  r"^(?:pypy|3\.\d+t?)$")),
     ("build", _rx(r"build", r"compile", r"\bmake\b", r"cmake", r"package", r"bundle", r"\btsc\b", r"wheel",
                   r"sdist", r"docker", r"image", r"release", r"publish", r"artifact", r"docs?\b", r"sphinx",
@@ -125,10 +136,11 @@ GENERIC = re.compile(r"^process completed with exit code \d+\.?$|^$", re.I)
 # Not evidence of the cause: deprecation notices, cache/brew chatter, and cancellations caused by a sibling.
 NOISE = re.compile(r"node\.js \d+ actions are deprecated|is already installed and up-to-date|back off [\d.]+ seconds"
                    r"|the strategy configuration was canceled because|set-output command is deprecated"
-                   r"|save-state command is deprecated|^\s*the operation was canceled\.?\s*$", re.I)
+                   r"|save-state command is deprecated|canceling since a higher priority waiting request"
+                   r"|^\s*the operation was canceled\.?\s*$", re.I)
 # Roll-up jobs that only report that some other job failed.
 AGGREGATOR = re.compile(r"all required checks|\bci[- ]status\b|^summary$|^status$|aggregate|required[- ]checks?"
-                        r"|\bci[- ]?success\b|\ball[- ]?green\b|check[- ]?status|\bconclusion\b|results?$", re.I)
+                        r"|\bci[- ]?success\b|\ball[- ]?green\b|check[- ]?status|\bconclusion\b|results?$|job statuses", re.I)
 
 
 def _match(text: str, rules) -> tuple[str, str] | None:
@@ -177,13 +189,31 @@ def classify_run(rec: dict) -> dict:
         out["source"] = "unavailable"
         return out
     if not jobs:
-        out.update(cause="other", source="no_failed_job")
+        # A failed run in which no job ever started is a workflow-setup failure (invalid workflow file,
+        # disallowed action, missing runner); one whose jobs all passed has no visible cause.
+        if rec.get("n_jobs") == 0:
+            out.update(cause="infrastructure", source="no_jobs_started")
+        else:
+            out.update(cause="other", source="no_failed_job")
         return out
-    real = [j for j in jobs if not AGGREGATOR.search(j.get("name", ""))] or jobs
+    real = [j for j in jobs if not AGGREGATOR.search(j.get("name", ""))]
+    if not real:
+        out.update(cause="other", source="aggregator_only")
+        return out
     results = [(j, *classify_job(j)) for j in real]
-    ordered = ([r for r in results if r[0].get("conclusion") == "failure" and r[1] != "other"]
-               + [r for r in results if r[0].get("conclusion") != "failure" and r[1] != "other"]
-               + [r for r in results if r[1] == "other"])
+
+    def rank(r):
+        j, cat, src, _ = r
+        failed = j.get("conclusion") != "cancelled"
+        # Error text beats names; a job that failed beats jobs cancelled because of it.
+        if src == "annotation" and cat != "timeout":
+            return 0 if failed else 1
+        if failed and cat != "other":
+            return 1 if src in ("conclusion", "annotation") else 2
+        if failed:
+            return 4
+        return 3 if src == "annotation" else 5
+    ordered = sorted(results, key=rank)
     j, cat, src, ev = ordered[0]
     out.update(cause=cat, source=src, evidence=ev[:120], first_failed_job=j.get("name", ""))
     return out
@@ -223,27 +253,28 @@ def build_profiles(labels: list[dict]) -> dict:
 
 def likely_cause(profiles: dict | None, repo: str, workflow: str | int) -> dict | None:
     """Look up the cause profile for a pipeline: its own history if it has at least MIN_RUNS_PIPELINE
-    classified failures, else the repo's, else all pipelines'."""
+    classified failures, else the shares across all pipelines. (A repo-level fallback was tried and
+    dropped: in backtests at three cut-off dates it was right less often than the overall shares.)"""
     if not profiles:
         return None
-    k = f"{repo}|{workflow}"
-    p, basis = profiles["pipelines"].get(k), "pipeline"
+    p, basis = profiles["pipelines"].get(f"{repo}|{workflow}"), "pipeline"
     if not p or p["n"] < profiles.get("min_runs_pipeline", MIN_RUNS_PIPELINE):
-        p, basis = profiles["repos"].get(repo), "repository"
-        if not p or p["n"] < profiles.get("min_runs_pipeline", MIN_RUNS_PIPELINE):
-            p, basis = profiles["global"], "all_pipelines"
+        p, basis = profiles["global"], "all_pipelines"
     if not p or not p.get("n"):
         return None
     ranked = sorted(((c, s) for c, s in p["share"].items() if s > 0), key=lambda t: -t[1])
     top, share = ranked[0]
     labels = profiles.get("labels", LABELS)
-    where = {"pipeline": "this pipeline's", "repository": "this repository's",
-             "all_pipelines": "all pipelines'"}[basis]
-    return {
+    where = "this pipeline's" if basis == "pipeline" else "all pipelines'"
+    out = {
         "cause": top, "label": labels[top], "share": share, "basis": basis, "n_failures": p["n"],
         "breakdown": [{"cause": c, "label": labels[c], "share": s} for c, s in ranked],
         "summary": f"Likely cause: {labels[top].lower()}, {share:.0%} of {where} {p['n']} past failures",
     }
+    rel = (profiles.get("reliability") or {}).get(basis)
+    if rel:
+        out["backtest_hit_rate"] = rel["hit_rate"]
+    return out
 
 
 def main():
@@ -261,6 +292,11 @@ def main():
     Path(a.labels).parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(a.labels, index=False)
     prof = build_profiles(labels)
+    # how often the served answer was right on later failures (profiles from runs before the cut-off)
+    from cicd_predictor.cause_eval import profile_forecast
+    fc = profile_forecast(df, "2026-04-01")
+    prof["reliability"] = fc["top1_by_basis"] | {"cutoff": fc["cutoff"], "n_future": fc["n_future"],
+                                                  "overall": fc["top1_hit_rate"]}
     Path(a.profiles).write_text(json.dumps(prof, indent=1))
     ok = df[df.cause.notna()]
     metrics = {
