@@ -1,0 +1,120 @@
+{
+  "batch": "noisy_labels_2026-06",
+  "started_at": "2026-12-10T21:39:20.643138+00:00",
+  "validation": {
+    "rows": 22140,
+    "failure_rate": 0.306,
+    "repos": 29,
+    "start": "2026-04-01T00:00:32Z",
+    "end": "2026-05-01T23:49:54Z",
+    "duplicate_sha_runs": 3772,
+    "new_rows": 22140
+  },
+  "production_model": 2,
+  "live_metrics": {
+    "pr_auc": 0.3024823113150156,
+    "roc_auc": 0.49551455781398035,
+    "f1": 0.2923007382853699,
+    "precision": 0.29850746268656714,
+    "recall": 0.2863468634686347,
+    "base_rate": 0.30600722673893405
+  },
+  "drift": {
+    "n_reference": 77006,
+    "n_current": 22140,
+    "n_drifted": 6,
+    "drift_share": 0.3,
+    "dataset_drift": true,
+    "prediction_psi": 2.1481,
+    "mean_pred_reference": 0.23228570172392138,
+    "mean_pred_current": 0.5927472372144895,
+    "label_rate_reference": 0.08222735890709815,
+    "label_rate_current": 0.30600722673893405
+  },
+  "top_drifted_features": [
+    {
+      "feature": "wf_recent_fail_rate",
+      "psi": 2.9645,
+      "ks_pvalue": 0.0,
+      "status": "alert"
+    },
+    {
+      "feature": "author_fail_rate",
+      "psi": 1.0867,
+      "ks_pvalue": 0.0,
+      "status": "alert"
+    },
+    {
+      "feature": "wf_fail_streak",
+      "psi": 0.4716,
+      "ks_pvalue": 0.0,
+      "status": "alert"
+    },
+    {
+      "feature": "author_prior_runs",
+      "psi": 0.4098,
+      "ks_pvalue": 0.0,
+      "status": "alert"
+    },
+    {
+      "feature": "wf_prev_failed",
+      "psi": 0.3508,
+      "ks_pvalue": 0.0,
+      "status": "alert"
+    },
+    {
+      "feature": "weekday",
+      "psi": 0.2758,
+      "ks_pvalue": 0.0,
+      "status": "alert"
+    },
+    {
+      "feature": "hours_since_last_run",
+      "psi": 0.0878,
+      "ks_pvalue": 0.0,
+      "status": "ok"
+    },
+    {
+      "feature": "is_off_hours",
+      "psi": 0.0758,
+      "ks_pvalue": 0.0,
+      "status": "ok"
+    }
+  ],
+  "label_rate": {
+    "recent_history": 0.1879,
+    "batch": 0.306
+  },
+  "retrain_triggered": true,
+  "trigger_reasons": [
+    "data drift (6 features over PSI 0.25)",
+    "performance drop (live F1 0.292, PR-AUC 0.302)",
+    "label shift (failure rate 18.8% -> 30.6%)"
+  ],
+  "candidate_version": 3,
+  "candidate_model": "lightgbm",
+  "decision": "rejected",
+  "decision_reason": "failed: f1>=0.45, beats_production",
+  "candidate_metrics": {
+    "pr_auc": 0.5027236045279949,
+    "roc_auc": 0.7217955200236594,
+    "f1": 0.36492490728160687,
+    "precision": 0.22423285198555956,
+    "recall": 0.9794993100729351,
+    "base_rate": 0.21423141891891892,
+    "latency_p95_ms": 4.3802435998827605
+  },
+  "production_metrics": {
+    "pr_auc": 0.5215728906569259,
+    "roc_auc": 0.7347633191932423,
+    "f1": 0.4682850430696946,
+    "precision": 0.46509819171689676,
+    "recall": 0.47151586832249165,
+    "base_rate": 0.21423141891891892
+  },
+  "action": "retrained; candidate rejected; batch quarantined (removed from training data)",
+  "quarantined_to": "/tmp/showcase-7axupt1t/data/quarantine/noisy_labels_2026-06.csv",
+  "finished_at": "2026-12-10T21:40:02.674689+00:00",
+  "description": "March 2026 runs with a broken label source: every outcome replaced by a random coin flip (30% failure)",
+  "exit_code": 0
+}

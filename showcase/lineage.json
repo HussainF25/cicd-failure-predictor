@@ -1,0 +1,198 @@
+{
+ "generated_at": "2026-12-10T21:40:05.217969+00:00",
+ "stages": {
+  "validation": {
+   "rows": 53838,
+   "failure_rate": 0.0843,
+   "repos": 22,
+   "start": "2025-02-24T12:58:46Z",
+   "end": "2026-02-28T23:22:21Z",
+   "duplicate_sha_runs": 13877
+  },
+  "features_rows": 53838,
+  "features_md5": "6bddc150c233",
+  "raw_md5": "a26d6eae7f8c",
+  "model_comparison": [
+   {
+    "model": "baseline_recent_fail_rate",
+    "threshold": 0.26,
+    "val_pr_auc": 0.4907,
+    "pr_auc": 0.5151,
+    "roc_auc": 0.8381,
+    "f1": 0.5028,
+    "precision": 0.4455,
+    "recall": 0.5769,
+    "base_rate": 0.1021,
+    "latency_p95_ms": 0.3965
+   },
+   {
+    "model": "logistic_regression",
+    "threshold": 0.76,
+    "val_pr_auc": 0.5531,
+    "pr_auc": 0.5565,
+    "roc_auc": 0.8628,
+    "f1": 0.5251,
+    "precision": 0.5225,
+    "recall": 0.5278,
+    "base_rate": 0.1021,
+    "latency_p95_ms": 7.0126
+   },
+   {
+    "model": "random_forest",
+    "threshold": 0.71,
+    "val_pr_auc": 0.5853,
+    "pr_auc": 0.5621,
+    "roc_auc": 0.8661,
+    "f1": 0.5224,
+    "precision": 0.6219,
+    "recall": 0.4504,
+    "base_rate": 0.1021,
+    "latency_p95_ms": 14.4456
+   },
+   {
+    "model": "xgboost",
+    "threshold": 0.72,
+    "val_pr_auc": 0.5772,
+    "pr_auc": 0.5622,
+    "roc_auc": 0.8678,
+    "f1": 0.5262,
+    "precision": 0.5419,
+    "recall": 0.5114,
+    "base_rate": 0.1021,
+    "latency_p95_ms": 4.0375
+   },
+   {
+    "model": "lightgbm",
+    "threshold": 0.71,
+    "val_pr_auc": 0.5771,
+    "pr_auc": 0.5609,
+    "roc_auc": 0.8665,
+    "f1": 0.5267,
+    "precision": 0.5537,
+    "recall": 0.5023,
+    "base_rate": 0.1021,
+    "latency_p95_ms": 4.5913
+   }
+  ],
+  "production_metadata": {
+   "model_name": "random_forest",
+   "mlflow_run_id": "fb838d11a345430980a09370b003fdef",
+   "parent_run_id": "8b883c20a38e4367af7b7cde626b9e79",
+   "trained_at": "2026-12-10T21:38:25.262879+00:00",
+   "data_version": "6bddc150c233",
+   "threshold": 0.71,
+   "metrics": {
+    "threshold": 0.71,
+    "val_pr_auc": 0.5853457638372354,
+    "pr_auc": 0.5621250753637763,
+    "roc_auc": 0.866064082363728,
+    "f1": 0.5224274406332454,
+    "precision": 0.621859296482412,
+    "recall": 0.45040946314831665,
+    "base_rate": 0.10206166419019316,
+    "latency_p95_ms": 14.445564150094015
+   },
+   "cause_metrics": {},
+   "features": [
+    "files_changed",
+    "additions",
+    "deletions",
+    "log_churn",
+    "hour",
+    "weekday",
+    "is_off_hours",
+    "is_default_branch",
+    "is_rerun",
+    "msg_fix",
+    "msg_wip",
+    "msg_revert",
+    "msg_len",
+    "wf_recent_fail_rate",
+    "wf_prev_failed",
+    "wf_fail_streak",
+    "hours_since_last_run",
+    "author_prior_runs",
+    "author_fail_rate",
+    "event"
+   ],
+   "dropped_features": [
+    "n_src_files",
+    "n_test_files",
+    "n_docs_files",
+    "n_ci_files",
+    "n_dep_files",
+    "docs_only",
+    "touches_ci",
+    "touches_deps",
+    "test_ratio"
+   ],
+   "selected_on": "validation pr_auc",
+   "n_train": 43070,
+   "trigger": "initial",
+   "test_window": [
+    "2026-01-30T12:23:36Z",
+    "2026-02-28T23:22:21Z"
+   ],
+   "registry_version": 1
+  }
+ },
+ "loop": [
+  {
+   "batch": "batch_2026-03",
+   "description": "Real runs from March 2026 (never seen in training)",
+   "action": "no retrain needed; production model kept",
+   "decision": null
+  },
+  {
+   "batch": "corrupt_batch",
+   "description": "April 2026 runs with 5% of rows broken (negative line counts, outcome \"maybe\")",
+   "action": "rejected at data validation; nothing ingested, production model kept",
+   "decision": null
+  },
+  {
+   "batch": "drifted_2026-05",
+   "description": "April 2026 runs with simulated drift: 60% new authors, half the changes 6x bigger, scheduled runs failing far more often",
+   "action": "retrained; candidate promoted",
+   "decision": "promoted"
+  },
+  {
+   "batch": "noisy_labels_2026-06",
+   "description": "March 2026 runs with a broken label source: every outcome replaced by a random coin flip (30% failure)",
+   "action": "retrained; candidate rejected; batch quarantined (removed from training data)",
+   "decision": "rejected"
+  }
+ ],
+ "dvc_lock": "schema: '2.0'\nstages:\n  ingest:\n    cmd: python -m cicd_predictor.data.adapt_mendeley \n      data/external/final_research_dataset_MASTER.csv --out data/raw/runs.csv \n      --holdout-after 2026-03-01\n    deps:\n    - path: data/external/final_research_dataset_MASTER.csv\n      hash: md5\n      md5: 02f483f08172d462cc6ec0df62307f42\n      size: 194638363\n    - path: src/cicd_predictor/data/adapt_mendeley.py\n      hash: md5\n      md5: 56074a8ef7f4fc671e17b2aadaa0c4e5\n      size: 4715\n    outs:\n    - path: data/incoming\n      hash: md5\n      md5: 5219137d79efda21fa30f501d2271677.dir\n      size: 31956767\n      nfiles: 5\n    - path: data/raw/runs.csv\n      hash: md5\n      md5: a26d6eae7f8c1d372df373bf20565003\n      size: 16160278\n  validate:\n    cmd: python -m cicd_predictor.data.validate data/raw/runs.csv \n      reports/validation.json\n    deps:\n    - path: data/raw/runs.csv\n      hash: md5\n      md5: a26d6eae7f8c1d372df373bf20565003\n      size: 16160278\n    - path: src/cicd_predictor/data/validate.py\n      hash: md5\n      md5: aff9a12da306e64e04c59781119a88bd\n      size: 4023\n    outs:\n    - path: reports/validation.json\n      hash: md5\n      md5: 189513147974367609cea2e32630a128\n      size: 159\n  featurize:\n    cmd: python -m cicd_predictor.features data/raw/runs.csv \n      data/processed/features.parquet\n    deps:\n    - path: data/raw/runs.csv\n      hash: md5\n      md5: a26d6eae7f8c1d372df373bf20565003\n      size: 16160278\n    - path: reports/validation.json\n      hash: md5\n      md5: 189513147974367609cea2e32630a128\n      size: 159\n    - path: src/cicd_predictor/features.py\n      hash: md5\n      md5: 44bf5019a2542b4d1c86541afbc4a34c\n      size: 7679\n    outs:\n    - path: data/processed/features.parquet\n      hash: md5\n      md5: 6bddc150c23338561a3b422159e4b87f\n      size: 1765108\n  train:\n    cmd: python -m cicd_predictor.train --no-promote --tag dvc\n    deps:\n    - path: data/processed/features.parquet\n      hash: md5\n      md5: 6bddc150c23338561a3b422159e4b87f\n      size: 1765108\n    - path: src/cicd_predictor/model.py\n      hash: md5\n      md5: a1d77ae6f4715b5855d25ef78c555329\n      size: 6259\n    - path: src/cicd_predictor/train.py\n      hash: md5\n      md5: 922e9990d823ff6f2cad11546d3f4ac2\n      size: 9829\n    params:\n      params.yaml:\n        split:\n          test_fraction: 0.2\n        train:\n          models:\n          - baseline_recent_fail_rate\n          - logistic_regression\n          - random_forest\n          - xgboost\n          - lightgbm\n          primary_metric: pr_auc\n          threshold: 0.5\n    outs:\n    - path: models/candidate\n      hash: md5\n      md5: 11cd44a8c71f727e86d876914d6a8202.dir\n      size: 16450642\n      nfiles: 4\n    - path: reports/model_comparison.csv\n      hash: md5\n      md5: d0785d5e502ff5c72637e4339f99dc64\n      size: 1123\n    - path: reports/train_metrics.json\n      hash: md5\n      md5: 1bd603f8828fb302a324a450a7a0120c\n      size: 320\n  promote:\n    cmd: python -m cicd_predictor.pipeline.promote\n    deps:\n    - path: models/candidate\n      hash: md5\n      md5: 11cd44a8c71f727e86d876914d6a8202.dir\n      size: 16450642\n      nfiles: 4\n    params:\n      params.yaml:\n        gate:\n          min_pr_auc: 0.45\n          min_f1: 0.45\n          min_improvement: 0.0\n          max_p95_latency_ms: 50\n",
+ "batches": {
+  "batch_2026-03": {
+   "rows": 22140,
+   "md5": "161d85840cce"
+  },
+  "corrupt_batch": {
+   "rows": 20280,
+   "md5": "7e367d2bc89b"
+  },
+  "drifted_2026-05": {
+   "rows": 20280,
+   "md5": "e8e57b1a163f"
+  },
+  "noisy_labels_2026-06": {
+   "rows": 22140,
+   "md5": "8998ed327b65"
+  }
+ },
+ "ingest": {
+  "input_rows": 303079,
+  "github_actions_rows": 189463,
+  "ci_event_rows": 109880,
+  "definitive_outcome_rows": 96258,
+  "output_rows": 96258,
+  "failure_rate": 0.0799,
+  "repos": 30,
+  "start": "2025-02-24T12:58:46Z",
+  "end": "2026-04-18T15:17:07Z",
+  "source_file": "final_research_dataset_MASTER.csv",
+  "source_md5": "02f483f08172",
+  "source_rows": 303079
+ }
+}

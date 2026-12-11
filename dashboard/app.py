@@ -5,16 +5,16 @@
 import html
 import json
 import os
-import sqlite3
-import subprocess
 import sys
 from pathlib import Path
 
 import pandas as pd
-import plotly.express as px
 import plotly.graph_objects as go
 import requests
 import streamlit as st
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import showcase_tabs  # noqa: E402
 
 ROOT = Path(os.environ.get("CICD_ROOT", Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(ROOT / "src"))
@@ -119,8 +119,8 @@ tested on the next {DATA['test']:,}, which it had never seen. The newest {DATA['
 back as "new data" for the feedback-loop demo.</div></div>""",
             unsafe_allow_html=True)
 
-tab_pred, tab_model, tab_mon, tab_drift, tab_loop = st.tabs(
-    ["🔮 Predict", "📊 Models & experiments", "📈 Monitoring", "🌊 Drift", "🔁 Feedback loop"])
+tab_how, tab_pred, tab_data, tab_model, tab_mon, tab_loop = st.tabs(
+    ["🧭 How it works", "🔮 Predict", "🗂️ Data pipeline", "📊 Models & experiments", "📈 Monitoring", "🔁 Feedback loop"])
 
 # One-click demo scenarios. Each uses a real repository/workflow from the training data; the scores were
 # checked against the production model for every hour of the week, so the verdict does not depend on
@@ -136,12 +136,12 @@ SCENARIOS = [
              "pull request from a maintainer with thousands of clean runs.",
      "inputs": dict(repo="docker/cli", wf="1895642", actor="thaJeztah", event="pull_request", default_branch=False,
                     rerun=False, msg="Update docs", add=5, dele=2, files=1, sens="balanced")},
-    {"key": "flaky", "title": "🟠 Flaky pipeline, work-in-progress PR",
-     "body": "docker/cli again, but the \"e2e\" pipeline, which failed 6 of its last 10 runs. "
-             "The pull request is marked \"wip\" and changes 970 lines.",
-     "inputs": dict(repo="docker/cli", wf="13745641", actor="austinvazquez", event="pull_request",
-                    default_branch=False, rerun=False, msg="wip: fix broken tests", add=850, dele=120, files=25,
-                    sens="balanced")},
+    {"key": "flaky", "title": "🟠 Flaky nightly tests, manual run",
+     "body": "duckdb/duckdb, \"NightlyTests\" pipeline: it failed 7 of its last 10 runs. A maintainer with a solid "
+             "record starts it by hand after a 380-line change.",
+     "inputs": dict(repo="duckdb/duckdb", wf="61151043", actor="Mytherin", event="workflow_dispatch",
+                    default_branch=True, rerun=False, msg="Nightly run: storage format changes", add=300, dele=80,
+                    files=12, sens="balanced")},
 ]
 EVENTS = ["push", "pull_request", "schedule", "workflow_dispatch"]
 EVENT_LABELS = {"push": "Push", "pull_request": "Pull request", "schedule": "Scheduled", "workflow_dispatch": "Manual"}
@@ -246,6 +246,17 @@ def show_result(res: dict, req: dict):
                 unsafe_allow_html=True)
     for n in res.get("notes", []):
         st.info(n)
+    real = (showcase_tabs.load_json("reality.json") or {}).get(req["repo"], {}).get(str(req["workflow"]))
+    if real:
+        rate = real["failed"] / real["runs"]
+        st.markdown("<div class='sec'>Reality check</div>", unsafe_allow_html=True)
+        st.markdown(f"<div class='desc' style='border-left-color:#0ea5e9'>In the {real['runs']} runs this pipeline made "
+                    f"next ({real['first'][:10]} to {real['last'][:10]}, data the model never saw), "
+                    f"<b>{real['failed']} failed ({rate:.0%})</b>; {real['next10_failed']} of its first 10 failed. "
+                    "This is the pipeline's real record afterwards, not the outcome of this exact made-up change."
+                    "</div>", unsafe_allow_html=True)
+    with st.expander("API request and response (JSON)"):
+        st.code(json.dumps({"request": req, "response": res}, indent=2, default=str), language="json")
     st.markdown("<div class='limits'>How the reasons are found: each factor is swapped for the value of a typical "
                 "run and the model is scored again; the change in score is shown in points (pts). "
                 f"Prediction id {res['prediction_id']} · model v{res['model_version']}.</div>",
@@ -330,123 +341,13 @@ with tab_pred:
                         "<div>The verdict, the reasons and a plain-language explanation appear here.</div></div>",
                         unsafe_allow_html=True)
 
+with tab_how:
+    showcase_tabs.render_how(api, health, model, API)
+with tab_data:
+    showcase_tabs.render_data()
 with tab_model:
-    st.subheader("Model comparison (latest training run)")
-    comp = REPORTS / "model_comparison.csv"
-    if comp.exists():
-        df = pd.read_csv(comp)
-        st.dataframe(df.drop(columns=["run_id"], errors="ignore").round(4), width="stretch")
-        st.plotly_chart(px.bar(df.melt(id_vars="model", value_vars=["pr_auc", "roc_auc", "f1", "recall", "precision"]),
-                               x="variable", y="value", color="model", barmode="group"), width="stretch")
-    if model:
-        st.subheader("Production model card")
-        st.json(model, expanded=False)
-    st.subheader("Model registry (MLflow)")
-    try:
-        import mlflow
-        mlflow.set_tracking_uri(f"sqlite:///{ROOT / 'mlflow.db'}")
-        client = mlflow.MlflowClient()
-        rows = []
-        for v in client.search_model_versions("name='cicd-failure-predictor'"):
-            rows.append({"version": int(v.version), "created": pd.to_datetime(v.creation_timestamp, unit="ms"),
-                         "aliases": ", ".join(v.aliases), "gate": v.tags.get("gate_decision", ""),
-                         "reason": v.tags.get("gate_reason", ""), "run_id": v.run_id})
-        st.dataframe(pd.DataFrame(rows).sort_values("version", ascending=False), width="stretch")
-    except Exception as e:
-        st.info(f"MLflow registry not available: {e}")
-    st.subheader("Promotion decisions")
-    dec = read_jsonl(REPORTS / "decisions.jsonl")
-    if len(dec):
-        dec["candidate_pr_auc"] = dec["candidate_metrics"].map(lambda m: round(m["pr_auc"], 4))
-        dec["production_pr_auc"] = dec["production_metrics"].map(lambda m: round(m["pr_auc"], 4) if isinstance(m, dict) else None)
-        st.dataframe(dec[["timestamp", "decision", "reason", "candidate", "candidate_version", "candidate_pr_auc",
-                          "production_pr_auc"]].iloc[::-1], width="stretch")
-
+    showcase_tabs.render_models(model)
 with tab_mon:
-    st.subheader("Live service monitoring")
-    summ = api("GET", "/monitoring/summary") or {}
-    m1, m2, m3, m4, m5 = st.columns(5)
-    m1.metric("Predictions", summ.get("n_predictions", 0))
-    m2.metric("p95 latency (ms)", f"{summ.get('latency_p95_ms', 0):.1f}")
-    m3.metric("Error rate", f"{summ.get('error_rate', 0):.2%}")
-    m4.metric("Predicted fail rate", f"{summ.get('predicted_failure_rate', 0):.1%}")
-    live = summ.get("live_metrics")
-    m5.metric("Live F1 (labelled)", f"{live['f1']:.3f}" if live else "n/a")
-    if live:
-        st.write("Live metrics on predictions whose real outcome is known:", live)
-    sv = api("GET", "/monitoring/savings") or {}
-    with st.expander("Time and cost saved (estimate)"):
-        if sv.get("n_labeled"):
-            s1, s2, s3, s4 = st.columns(4)
-            s1.metric("Failures caught", sv["failures_caught"])
-            s2.metric("False alarms", sv["false_alarms"])
-            s3.metric("Minutes saved", sv["minutes_saved_potential"])
-            s4.metric("Cost saved (USD)", sv["cost_saved_potential_usd"])
-            st.caption(f"Net of review time on false alarms: {sv['net_minutes_potential']} min.")
-        else:
-            st.info("No outcomes reported yet. Send real outcomes to /feedback to see savings.")
-        st.caption(sv.get("note", "Estimate based on configurable assumptions."))
-    if DB.exists():
-        with sqlite3.connect(DB) as c:
-            log = pd.read_sql_query("SELECT id, ts, repo, model_version, probability, predicted, latency_ms, actual "
-                                    "FROM predictions ORDER BY id DESC LIMIT 5000", c)
-        if len(log):
-            log = log.sort_values("id")
-            log["rolling_latency_ms"] = log["latency_ms"].rolling(50, min_periods=1).mean()
-            st.plotly_chart(px.line(log, x="id", y="rolling_latency_ms", title="Latency (rolling mean, ms)"),
-                            width="stretch")
-            st.plotly_chart(px.histogram(log, x="probability", nbins=40, color="model_version",
-                                         title="Predicted failure probability distribution"), width="stretch")
-            lab = log.dropna(subset=["actual"])
-            if len(lab) > 50:
-                lab["correct"] = (lab["predicted"] == lab["actual"]).astype(float)
-                lab["rolling_accuracy"] = lab["correct"].rolling(200, min_periods=20).mean()
-                st.plotly_chart(px.line(lab, x="id", y="rolling_accuracy", color="model_version",
-                                        title="Rolling accuracy on labelled predictions"), width="stretch")
-    st.caption(f"Prometheus metrics: {API}/metrics")
-
-with tab_drift:
-    st.subheader("Data drift: production traffic vs training data (PSI)")
-    ref_p = PROD / "reference.parquet"
-    if ref_p.exists() and DB.exists():
-        from cicd_predictor.monitoring.drift import drift_report
-        with sqlite3.connect(DB) as c:
-            feats = pd.read_sql_query("SELECT features FROM predictions ORDER BY id DESC LIMIT 3000", c)
-        if len(feats) >= 100:
-            cur = pd.DataFrame([json.loads(f) for f in feats["features"]])
-            rep = drift_report(pd.read_parquet(ref_p), cur, features=(model or {}).get("features"))
-            d1, d2 = st.columns(2)
-            d1.metric("Drifted features", f"{rep['n_drifted']} / {len(rep['features'])}")
-            d2.metric("Dataset drift", "YES" if rep["dataset_drift"] else "no")
-            fd = pd.DataFrame(rep["features"])
-            st.plotly_chart(px.bar(fd, x="feature", y="psi", color="status",
-                                   color_discrete_map={"ok": "#4c9a2a", "warn": "#e0a100", "alert": "#c62828"}),
-                            width="stretch")
-        else:
-            st.info("Need at least 100 logged predictions. Run scripts/simulate_traffic.py to replay data.")
-    else:
-        st.info("No reference data or prediction log yet.")
-
+    showcase_tabs.render_monitoring(api)
 with tab_loop:
-    st.subheader("MLOps feedback loop")
-    st.markdown("**New data → validation → drift / performance check → retrain → promotion gate → promote or reject**")
-    hist = read_jsonl(REPORTS / "feedback_loop/history.jsonl")
-    if len(hist):
-        st.dataframe(hist.iloc[::-1], width="stretch")
-    batches = sorted(str(p.relative_to(ROOT)) for p in (ROOT / "data/incoming").glob("*.csv"))
-    batch = st.selectbox("Incoming batch", batches)
-    force = st.checkbox("Force retrain")
-    if st.button("Run feedback loop") and batch:
-        with st.spinner("Running... (validation, drift check, retraining, gate)"):
-            cmd = [sys.executable, "-m", "cicd_predictor.pipeline.feedback_loop", batch] + (["--force-retrain"] if force else [])
-            env = dict(os.environ, PYTHONPATH=str(ROOT / "src"), API_URL=API)
-            p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, env=env)
-        st.code((p.stdout or "")[-4000:] + (p.stderr or "")[-3000:] if p.returncode else p.stdout[-4000:])
-        if p.returncode == 0:
-            st.success("Done. Refresh to see updated model and history.")
-        else:
-            st.error("Loop stopped (e.g. the batch failed validation). See output above.")
-    reports = sorted((REPORTS / "feedback_loop").glob("*.json")) if (REPORTS / "feedback_loop").exists() else []
-    if reports:
-        pick = st.selectbox("Loop report", [r.name for r in reports][::-1])
-        st.json(json.loads((REPORTS / "feedback_loop" / pick).read_text()), expanded=False)
+    showcase_tabs.render_loop()

@@ -51,7 +51,7 @@ def commit_features(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
-def history_features(df: pd.DataFrame) -> pd.DataFrame:
+def history_features(df: pd.DataFrame, store: HistoryStore | None = None) -> pd.DataFrame:
     """Leak-free history features. df must be sorted by created_at.
 
     A run's outcome only becomes history once that run has FINISHED (start + duration), exactly as
@@ -66,7 +66,7 @@ def history_features(df: pd.DataFrame) -> pd.DataFrame:
     # events: (time, kind, row). kind 0 = start, 1 = finish -> at equal times a start does not see the finish
     events = sorted([(t, 0, i) for i, t in enumerate(starts)] + [(t, 1, i) for i, t in enumerate(ends)],
                     key=lambda e: (e[0], e[1], e[2]))
-    store = HistoryStore()
+    store = store if store is not None else HistoryStore()
     rows: list = [None] * len(df)
     for t, kind, i in events:
         if kind == 0:
@@ -76,10 +76,10 @@ def history_features(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows, index=df.index)
 
 
-def build_features(raw: pd.DataFrame) -> pd.DataFrame:
+def build_features(raw: pd.DataFrame, store: HistoryStore | None = None) -> pd.DataFrame:
     """Raw runs -> model-ready table (features + target + metadata), time ordered."""
     df = raw.sort_values("created_at", kind="stable").reset_index(drop=True)
-    feats = pd.concat([commit_features(df), history_features(df)], axis=1)
+    feats = pd.concat([commit_features(df), history_features(df, store)], axis=1)
     feats[TARGET] = (df["conclusion"] == "failure").astype(int)
     feats["failure_cause"] = df["failure_cause"]
     for c in ["run_id", "repo", "workflow", "actor", "created_at"]:
