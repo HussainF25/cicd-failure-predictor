@@ -119,8 +119,9 @@ tested on the next {DATA['test']:,}, which it had never seen. The newest {DATA['
 back as "new data" for the feedback-loop demo.</div></div>""",
             unsafe_allow_html=True)
 
-tab_how, tab_pred, tab_data, tab_model, tab_mon, tab_loop = st.tabs(
-    ["🧭 How it works", "🔮 Predict", "🗂️ Data pipeline", "📊 Models & experiments", "📈 Monitoring", "🔁 Feedback loop"])
+tab_how, tab_pred, tab_data, tab_model, tab_unseen, tab_mon, tab_loop = st.tabs(
+    ["🧭 How it works", "🔮 Predict", "🗂️ Data pipeline", "📊 Models & experiments", "🆕 Unseen data", "📈 Monitoring",
+     "🔁 Feedback loop"])
 
 # One-click demo scenarios. Each uses a real repository/workflow from the training data; the scores were
 # checked against the production model for every hour of the week, so the verdict does not depend on
@@ -347,6 +348,8 @@ with tab_data:
     showcase_tabs.render_data()
 with tab_model:
     showcase_tabs.render_models(model)
+with tab_unseen:
+    showcase_tabs.render_unseen()
 with tab_mon:
     showcase_tabs.render_monitoring(api)
 with tab_loop:

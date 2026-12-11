@@ -15,7 +15,8 @@ Step 2, evaluate (needs the package installed: pip install -e .):
 
 The runs used for reports/external_eval.* (5,521 runs, 2026-11-01 to 2026-12-10) are committed as
 data/external_eval/fresh_runs_2026-11.csv.gz, so the evaluation reproduces without a token:
-    python scripts/external_eval.py evaluate data/external_eval/fresh_runs_2026-11.csv.gz
+    python scripts/external_eval.py evaluate data/external_eval/fresh_runs_2026-11.csv.gz \
+        --history data/external_eval/history_seed_2026-02.joblib
 
 Writes reports/external_eval.json (metrics + a sample of scored runs, read by the dashboard) and
 reports/external_eval.md (a summary table for slides).
@@ -284,7 +285,7 @@ def _fmt(v, pct=False):
 
 def write_markdown(report: dict, path: Path):
     orig = report["original_test"]
-    rows = [("Original held-out test (Mendeley, Jan-Feb 2026)", orig)]
+    rows = [("Original held-out test (newest 20% of the training data)", orig)]
     rows += [("Fresh runs, all repos", report["overall"])]
     rows += [(f"Fresh runs, {g} repos", m) for g, m in report["by_group"].items()]
     rows += [("Fresh runs, unseen repos, cold start (no warm-up)", report["cold_start_unseen"])]
@@ -339,14 +340,29 @@ def _baseline_test_pr_auc(reports_dir: Path) -> float | None:
     return round(float(t.loc["baseline_recent_fail_rate", "pr_auc"]), 4) if "baseline_recent_fail_rate" in t.index else None
 
 
+def check_seed(store, raw: pd.DataFrame, path) -> None:
+    """The seed history must end before the fresh runs start, or it already holds their outcomes (leakage).
+    The production history can be newer than the training data (the retrain loop adds recent GitHub runs),
+    so in that case pass --history with an older snapshot, e.g. data/external_eval/history_seed_2026-02.joblib."""
+    if store is None or not store.wf_last_ts:
+        return
+    newest = max(store.wf_last_ts.values())
+    first = pd.to_datetime(raw["created_at"], utc=True).min()
+    if newest >= first:
+        raise SystemExit(f"history seed {path} has runs up to {newest}, after the fresh runs start ({first}): "
+                         "its history would leak their outcomes. Use --history with an older snapshot.")
+
+
 def evaluate_cmd(a):
     import joblib
 
     from cicd_predictor.config import PRODUCTION_DIR, REPORTS_DIR
     from cicd_predictor.model import ModelBundle
     bundle = ModelBundle.load(PRODUCTION_DIR)
-    store = joblib.load(PRODUCTION_DIR / "history.joblib") if (PRODUCTION_DIR / "history.joblib").exists() else None
+    hist = Path(a.history) if a.history else PRODUCTION_DIR / "history.joblib"
+    store = joblib.load(hist) if hist.exists() else None
     raw = pd.read_csv(a.csv)
+    check_seed(store, raw, hist)
     res = evaluate_runs(raw, bundle, store, warmup=a.warmup)
     scored = res.pop("_scored")
     meta = bundle.metadata
@@ -362,6 +378,7 @@ def evaluate_cmd(a):
                              if k in om}, "baseline_pr_auc": _baseline_test_pr_auc(REPORTS_DIR)},
         **res, "sample_runs": sample_rows(scored),
     }
+    report["findings"] = _findings(report)   # plain-language reading, shown by the dashboard
     out = Path(a.out_dir or REPORTS_DIR)
     out.mkdir(parents=True, exist_ok=True)
     (out / "external_eval.json").write_text(json.dumps(report, indent=2, default=str))
@@ -387,6 +404,10 @@ def main():
     e = sub.add_parser("evaluate", help="score collected runs with the production model")
     e.add_argument("csv")
     e.add_argument("--warmup", type=float, default=0.2)
+    e.add_argument("--history", default=None,
+                   help="history seed (HistoryStore joblib); default models/production/history.joblib. Must end before "
+                        "the fresh runs; data/external_eval/history_seed_2026-02.joblib is the leak-free snapshot "
+                        "of the Mendeley training history (up to 2026-02-28)")
     e.add_argument("--out-dir", default=None, help="default: reports/")
     e.add_argument("--source", default="collected from the GitHub Actions REST API", help="label for the report")
     a = ap.parse_args()
