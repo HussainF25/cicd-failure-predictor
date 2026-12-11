@@ -179,6 +179,29 @@ def gauge(prob: float, thr: float, fail: bool) -> go.Figure:
     return fig
 
 
+def cause_html(lc: dict, fail: bool) -> str:
+    """Likely cause: share of each cause among this pipeline's past failures (from GitHub job names and
+    error annotations, classified by cicd_predictor.causes)."""
+    rows = "".join(
+        f"<div style='display:flex;align-items:center;gap:10px;margin:4px 0'>"
+        f"<div style='flex:0 0 230px;color:#334155;font-size:.92rem'>{html.escape(b['label'])}</div>"
+        f"<div style='flex:1;background:#f1f5f9;border-radius:6px;height:14px'>"
+        f"<div style='width:{b['share'] * 100:.0f}%;background:{'#f97316' if i == 0 else '#94a3b8'};"
+        f"height:14px;border-radius:6px'></div></div>"
+        f"<div style='flex:0 0 44px;text-align:right;font-weight:600;color:#0f172a'>{b['share']:.0%}</div></div>"
+        for i, b in enumerate(lc["breakdown"][:5]))
+    basis = {"pipeline": "this pipeline's",
+             "all_pipelines": "all pipelines' (this one has too little failure history)"}.get(lc["basis"], "past")
+    hit = lc.get("backtest_hit_rate")
+    check = (f" In a backtest on later failures, this answer was right {hit:.0%} of the time." if hit else "")
+    lead = "Likely cause" if fail else "If it does fail, the likely cause"
+    return (f"<div class='card' style='padding:16px 18px'><div style='font-size:1.15rem;font-weight:700;"
+            f"color:#0f172a'>{lead}: {html.escape(lc['label'].lower())}, {lc['share']:.0%} of {basis} "
+            f"{lc['n_failures']} past failures</div><div style='margin-top:10px'>{rows}</div>"
+            f"<div style='color:#64748b;font-size:.82rem;margin-top:8px'>Classified from the failed jobs' names "
+            f"and GitHub error annotations of past failed runs.{check}</div></div>")
+
+
 def show_result(res: dict, req: dict):
     prob, thr = res["failure_probability"], res.get("threshold_used", 0.5)
     fail = bool(res.get("alert", res["will_fail"]))
@@ -200,6 +223,11 @@ def show_result(res: dict, req: dict):
                       help=f"Failure probability × a typical run of {ce['assumptions']['run_minutes']:g} min "
                            f"(${ce['assumptions']['cost_per_minute_usd']}/min). An estimate, not a measurement.")
         st.caption(f"{req['repo']} · workflow {req['workflow']} · {req['actor']}")
+
+    lc = res.get("likely_cause")
+    if lc:
+        st.markdown("<div class='sec'>🔎 What usually breaks in this pipeline</div>", unsafe_allow_html=True)
+        st.markdown(cause_html(lc, fail), unsafe_allow_html=True)
 
     reasons = res.get("reasons", [])
     up = [r for r in reasons if r["direction"] == "up"]

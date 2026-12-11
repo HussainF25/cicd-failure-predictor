@@ -50,3 +50,60 @@ stages:
     params:
       - gate
     # models/production is small and tracked in git so the Docker image always ships the champion
+
+  # ---- Likely-cause pipeline: GitHub API evidence -> classify -> validate -> evaluate ----
+  collect_causes:
+    # Needs a GitHub token and ~4,300 API calls, so it is frozen: `dvc repro` reuses the committed
+    # evidence; run `dvc repro --force collect_causes` (with GITHUB_TOKEN set) to collect again.
+    frozen: true
+    cmd: >-
+      python scripts/collect_failure_causes.py data/causes/failed_runs_to_fetch.csv
+      --out data/causes/failure_evidence.jsonl
+      && gzip -9 -c data/causes/failure_evidence.jsonl > data/causes/failure_evidence.jsonl.gz
+    deps:
+      - data/causes/failed_runs_to_fetch.csv
+      - scripts/collect_failure_causes.py
+    outs:
+      - data/causes/failure_evidence.jsonl.gz:
+          cache: false
+  classify_causes:
+    cmd: >-
+      python -m cicd_predictor.causes data/causes/failure_evidence.jsonl.gz
+      --profiles src/cicd_predictor/api/cause_profiles.json --labels data/causes/run_causes.csv
+      --metrics reports/cause_metrics.json
+    deps:
+      - data/causes/failure_evidence.jsonl.gz
+      - src/cicd_predictor/causes.py
+      - src/cicd_predictor/cause_eval.py
+    outs:
+      - data/causes/run_causes.csv:
+          cache: false
+      # served by the API (baked into the Docker image, no GitHub calls at runtime)
+      - src/cicd_predictor/api/cause_profiles.json:
+          cache: false
+    metrics:
+      - reports/cause_metrics.json:
+          cache: false
+  validate_causes:
+    cmd: >-
+      python -m cicd_predictor.data.validate_causes data/causes/failure_evidence.jsonl.gz
+      data/causes/run_causes.csv src/cicd_predictor/api/cause_profiles.json reports/cause_validation.json
+    deps:
+      - data/causes/failure_evidence.jsonl.gz
+      - data/causes/run_causes.csv
+      - src/cicd_predictor/api/cause_profiles.json
+      - src/cicd_predictor/data/validate_causes.py
+    metrics:
+      - reports/cause_validation.json:
+          cache: false
+  evaluate_causes:
+    cmd: python -m cicd_predictor.cause_eval data/causes/failure_evidence.jsonl.gz data/causes/hand_labels.csv
+    deps:
+      - data/causes/failure_evidence.jsonl.gz
+      - data/causes/hand_labels.csv
+      - reports/cause_validation.json
+      - src/cicd_predictor/causes.py
+      - src/cicd_predictor/cause_eval.py
+    metrics:
+      - reports/cause_eval.json:
+          cache: false
