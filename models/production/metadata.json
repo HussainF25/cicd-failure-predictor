@@ -1,20 +1,20 @@
 {
-  "model_name": "random_forest",
-  "mlflow_run_id": "7be6df1a80cd427296088fda10786553",
-  "parent_run_id": "2afac10998a74f718771e8a4af83f75c",
-  "trained_at": "2026-12-11T03:53:31.675040+00:00",
-  "data_version": "2982b151af7b",
-  "threshold": 0.6,
+  "model_name": "logistic_regression",
+  "mlflow_run_id": "b2f289efdac14c7f87f2a91d2fb2636d",
+  "parent_run_id": "4284d8635f4a47b183775425e2c994af",
+  "trained_at": "2026-12-11T05:30:01.588721+00:00",
+  "data_version": "119d7536f23a",
+  "threshold": 0.69,
   "metrics": {
-    "threshold": 0.6,
-    "val_pr_auc": 0.5791775132474544,
-    "pr_auc": 0.5614431997267704,
-    "roc_auc": 0.8672775318301933,
-    "f1": 0.5313620071684588,
-    "precision": 0.5215479331574319,
-    "recall": 0.5415525114155251,
-    "base_rate": 0.1013138415988157,
-    "latency_p95_ms": 20.60783624999516
+    "threshold": 0.69,
+    "val_pr_auc": 0.5315138645693127,
+    "pr_auc": 0.6495122014407639,
+    "roc_auc": 0.8594357183951251,
+    "f1": 0.5692708333333333,
+    "precision": 0.527255185721177,
+    "recall": 0.6185625353706847,
+    "base_rate": 0.14853732347007398,
+    "latency_p95_ms": 4.0823258499969475
   },
   "cause_metrics": {},
   "features": [
@@ -51,11 +51,11 @@
     "test_ratio"
   ],
   "selected_on": "validation pr_auc",
-  "n_train": 43230,
-  "trigger": "retrain-github_20261211_0351",
+  "n_train": 47581,
+  "trigger": "retrain-fresh_runs_2026-11",
   "test_window": [
-    "2026-01-30T21:59:28Z",
+    "2026-02-11T08:22:31Z",
     "2026-12-11T03:15:37Z"
   ],
-  "registry_version": 3
+  "registry_version": 4
 }
