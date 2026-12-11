@@ -16,13 +16,13 @@ stages:
     outs:
     - path: data/incoming
       hash: md5
-      md5: 30e00ecf6bfe39bd2dbdd45b1148d5eb.dir
-      size: 12782342
-      nfiles: 2
+      md5: 601c6db1606bc3778b409c2299b0959f.dir
+      size: 12839208
+      nfiles: 3
     - path: data/raw/runs.csv
       hash: md5
-      md5: a26d6eae7f8c1d372df373bf20565003
-      size: 16160278
+      md5: a8bc50b6f165a16535e6f363edb6041c
+      size: 16216906
   validate:
     cmd: python -m cicd_predictor.data.validate data/raw/runs.csv 
       reports/validation.json
