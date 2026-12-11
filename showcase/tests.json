@@ -1,7 +1,8 @@
 {
- "total": 64,
+ "total": 85,
  "per_file": {
   "tests/test_api.py": 16,
+  "tests/test_causes.py": 21,
   "tests/test_data.py": 22,
   "tests/test_drift_and_gate.py": 4,
   "tests/test_external_eval.py": 2,

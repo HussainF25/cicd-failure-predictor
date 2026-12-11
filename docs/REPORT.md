@@ -57,15 +57,23 @@ regression perform similarly here.
 The models add about 0.04 to 0.05 PR-AUC (and +0.03 ROC-AUC) by combining pipeline history with change size, timing,
 reruns and author history. Most of the predictive signal is pipeline history.
 
+## 4b. Identifying likely causes
+For 1,892 failed runs from the dataset, the GitHub API was queried for the failed jobs and their error annotations
+(raw logs had expired; runs before 21 Feb 2026 were deleted, leaving 1,408 runs). A rule-based classifier assigns one of
+test, build, dependency, lint/policy, timeout, infrastructure or other. On a held-out, hand-checked sample of 100 runs it is
+**79% accurate (95% CI 70 to 86%)**, ahead of a TF-IDF + logistic-regression text classifier (76%). Each pipeline gets a cause
+profile, and `/predict` returns it as `likely_cause`. In a backtest (profiles from failures before 1 Apr 2026, scored on the 792 later failures),
+a pipeline's own top cause was right **81%** of the time, against 32% for always guessing the most common cause. Full write-up: `docs/CAUSES.md`.
+
 ## 5. System architecture
 See the diagram in README.md. Components: data adapter and GitHub collector, validation, DVC, training with MLflow
 tracking and registry, promotion gate, FastAPI service in Docker, Streamlit dashboard, Prometheus and Grafana, and the feedback loop.
 
 ## 6. Testing
-64 automated tests run in GitHub Actions on every push:
+85 automated tests run in GitHub Actions on every push:
 data contract and validation, labeling rules, dataset adapter, feature leakage (including runs still in progress), online/offline feature parity, model
 quality against the baseline, behavioural tests (risky change scores above a docs-only change), latency budget,
-drift detection, promotion gate rejection, and API contract, errors and metrics.
+drift detection, promotion gate rejection, API contract, errors and metrics, and the failure-cause classifier, profile lookup, validation gate and `likely_cause` API field.
 
 ## 7. Deployment
 Docker image (API, dashboard and jobs) and docker-compose for the full stack. GitHub Actions CI (lint, tests, smoke pipeline,
@@ -86,7 +94,7 @@ distribution, PSI and KS input drift per feature, prediction drift, Prometheus m
 Screenshots: **[TODO: add screenshots of the dashboard tabs, MLflow runs and registry, and the GitHub Actions runs.]**
 
 ## 10. Limitations and future work
-- The public dataset lacks per-file paths and failure causes. The GitHub collector provides both, enabling the cause classifier.
+- The public dataset lacks per-file paths and failure causes. Causes were recovered from the GitHub API for runs still kept (Feb to Apr 2026), from job names and annotations only, because logs had expired.
 - Two of the loop scenarios are simulated from real data. The scheduled `retrain.yml` runs the same loop automatically in GitHub Actions, with a GitHub Release as the DVC remote and MLflow registry store (README, "Automated retraining").
 - `dvc.lock` records the data and model hashes; the data itself is pushed to the DVC remote (release `mlops-store`) by the retrain workflow.
 - `/admin/reload` has no authentication (acceptable for a demo).

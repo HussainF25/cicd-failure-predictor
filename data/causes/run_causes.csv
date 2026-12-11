@@ -1,0 +1,1893 @@
+run_id,repo,workflow_id,created_at,jobs_status,n_failed_jobs,first_failed_job,cause,source,evidence
+13503145021,opencv/opencv,26504002,2025-02-24T16:42:12Z,404,0,,,unavailable,
+14150999572,denoland/deno,10388885,2025-03-30T00:49:45Z,404,0,,,unavailable,
+13926289854,docker/cli,13745641,2025-03-18T14:52:40Z,404,0,,,unavailable,
+14062796588,tailwindlabs/tailwindcss,12914688,2025-03-25T14:53:14Z,404,0,,,unavailable,
+14171883962,docker/cli,13745641,2025-03-31T12:46:21Z,404,0,,,unavailable,
+13674351217,tailwindlabs/tailwindcss,12914688,2025-03-05T10:55:27Z,404,0,,,unavailable,
+13924544687,denoland/deno,2970,2025-03-18T13:33:49Z,404,0,,,unavailable,
+14617420090,docker/cli,11960887,2025-04-23T11:51:14Z,404,0,,,unavailable,
+14186705949,actions/setup-python,4274181,2025-04-01T03:45:44Z,404,0,,,unavailable,
+14476159274,denoland/deno,2970,2025-04-15T17:56:58Z,404,0,,,unavailable,
+14435095764,denoland/deno,10388885,2025-04-14T00:49:44Z,404,0,,,unavailable,
+14524892606,denoland/deno,2970,2025-04-17T21:10:55Z,404,0,,,unavailable,
+14189407050,hashicorp/terraform,23102955,2025-04-01T07:08:05Z,404,0,,,unavailable,
+14915020635,denoland/deno,2970,2025-05-08T19:59:39Z,404,0,,,unavailable,
+14941614718,denoland/deno,2970,2025-05-10T03:51:51Z,404,0,,,unavailable,
+15074524202,docker/cli,13745641,2025-05-16T17:59:11Z,404,0,,,unavailable,
+15069062106,docker/cli,13745641,2025-05-16T13:01:42Z,404,0,,,unavailable,
+15020335901,hashicorp/terraform,23102955,2025-05-14T12:12:05Z,404,0,,,unavailable,
+14805369911,pallets/flask,3605901,2025-05-03T00:08:06Z,404,0,,,unavailable,
+15936893527,denoland/deno,2970,2025-06-27T22:09:58Z,404,0,,,unavailable,
+15752848383,denoland/deno,2970,2025-06-19T08:07:03Z,404,0,,,unavailable,
+15905888145,denoland/deno,2970,2025-06-26T15:21:19Z,404,0,,,unavailable,
+15965393698,denoland/deno,2970,2025-06-30T06:17:46Z,404,0,,,unavailable,
+15543718975,denoland/deno,2970,2025-06-09T20:15:16Z,404,0,,,unavailable,
+15746758382,denoland/deno,10388885,2025-06-19T00:49:49Z,404,0,,,unavailable,
+16238294537,bitcoin/bitcoin,66331447,2025-07-12T13:05:56Z,404,0,,,unavailable,
+16035076203,bitcoin/bitcoin,66331447,2025-07-02T20:25:48Z,404,0,,,unavailable,
+16150077696,denoland/deno,2970,2025-07-08T17:23:41Z,404,0,,,unavailable,
+16484701494,tailwindlabs/tailwindcss,45824905,2025-07-24T00:22:44Z,404,0,,,unavailable,
+16128464553,helm/helm,81644392,2025-07-07T21:39:03Z,404,0,,,unavailable,
+16217485406,hashicorp/terraform,23102955,2025-07-11T10:08:59Z,404,0,,,unavailable,
+16761686460,docker/cli,92398885,2025-08-05T21:25:18Z,404,0,,,unavailable,
+17207603789,docker/cli,11960887,2025-08-25T11:33:16Z,404,0,,,unavailable,
+16786744005,actions/cache,2505148,2025-08-06T19:36:07Z,404,0,,,unavailable,
+16961093541,strapi/strapi,39957485,2025-08-14T09:17:25Z,404,0,,,unavailable,
+17049303226,helm/helm,81644392,2025-08-18T18:36:09Z,404,0,,,unavailable,
+17299395726,tailwindlabs/tailwindcss,12914688,2025-08-28T14:45:21Z,404,0,,,unavailable,
+17949035482,denoland/deno,2970,2025-09-23T14:14:29Z,404,0,,,unavailable,
+17480452017,denoland/deno,10388885,2025-09-05T00:49:35Z,404,0,,,unavailable,
+17834940385,strapi/strapi,2959688,2025-09-18T16:19:58Z,404,0,,,unavailable,
+17474606060,docker/cli,13745641,2025-09-04T19:27:55Z,404,0,,,unavailable,
+18127635321,docker/cli,92398885,2025-09-30T11:00:15Z,404,0,,,unavailable,
+17486924277,strapi/strapi,2959688,2025-09-05T07:38:02Z,404,0,,,unavailable,
+18238848362,denoland/deno,2970,2025-10-04T03:16:29Z,404,0,,,unavailable,
+18623178380,denoland/deno,10388885,2025-10-19T00:49:57Z,404,0,,,unavailable,
+18524367011,strapi/strapi,2959688,2025-10-15T09:30:49Z,404,0,,,unavailable,
+18198558233,bitcoin/bitcoin,66331447,2025-10-02T16:01:00Z,404,0,,,unavailable,
+18362083978,denoland/deno,10388885,2025-10-09T00:49:34Z,404,0,,,unavailable,
+18355940168,denoland/deno,2970,2025-10-08T19:33:53Z,404,0,,,unavailable,
+19065565146,docker/cli,92398885,2025-11-04T10:26:26Z,404,0,,,unavailable,
+19263053373,prometheus/prometheus,34174364,2025-11-11T10:43:02Z,404,0,,,unavailable,
+19367551345,strapi/strapi,39957485,2025-11-14T14:26:09Z,404,0,,,unavailable,
+19372612193,prometheus/prometheus,34174364,2025-11-14T17:32:30Z,404,0,,,unavailable,
+19305972949,strapi/strapi,39957485,2025-11-12T17:21:03Z,404,0,,,unavailable,
+19217294460,prometheus/prometheus,34174364,2025-11-10T00:57:02Z,404,0,,,unavailable,
+24605007019,home-assistant/core,1777664,2026-04-18T12:47:14Z,200,1,Run mariadb:10.11.2 tests Python 3.14.2,test,annotation,test_compile_hourly_statistics_unavailable
+24603712023,denoland/deno,254549617,2026-04-18T11:29:58Z,200,3,test node_compat release windows-x86_64,test,job_name,test
+24602689807,tensorflow/tensorflow,248743471,2026-04-18T10:26:30Z,200,1,build-linux-x86-cpu / build-and-test,infrastructure,annotation,custom container implementation failed
+24602330168,systemd/systemd,3936677,2026-04-18T10:03:56Z,200,4,"ci (debian, testing, ubuntu-24.04, 0, -Og, 0, 0, 0, 1)",test,job_name,test
+24598123358,curl/curl,214388298,2026-04-18T05:43:27Z,200,1,linkcheck,lint,job_name,linkcheck
+24597359811,flutter/flutter,36669197,2026-04-18T04:57:00Z,200,1,coverage,test,job_name,coverage
+24596352734,opencv/opencv,212509883,2026-04-18T03:56:04Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+24596086784,django/django,21767459,2026-04-18T03:39:38Z,200,1,"PostgreSQL Versions (18, 0)",test,job_name,PostgreS
+24596003764,scikit-learn/scikit-learn,176496170,2026-04-18T03:34:16Z,200,2,Linux x86-64 pylatest_conda_forge_mkl,test,job_name,test
+24595639428,home-assistant/core,8538855,2026-04-18T03:12:33Z,200,1,Build and test hassfest image,build,annotation,buildx
+24593410680,microsoft/vscode,254760557,2026-04-18T01:10:51Z,200,1,Component Fixture Tests,test,job_name,Test
+24593136630,duckdb/duckdb,89573949,2026-04-18T00:57:56Z,200,2,extensions / Main Extensions / osx_amd64,other,none,
+24593135863,duckdb/duckdb,61151043,2026-04-18T00:57:54Z,200,4,Sqllogic tests,test,annotation,Query unexpectedly
+24592304666,systemd/systemd,130447919,2026-04-18T00:18:14Z,200,1,coverage,test,job_name,coverage
+24592171189,facebook/react,94341022,2026-04-18T00:12:06Z,200,3,Run DevTools tests for versions (18.2),test,job_name,test
+24590450878,microsoft/vscode,172517798,2026-04-17T23:03:30Z,200,1,Windows,infrastructure,annotation,self-hosted runner
+24588520109,microsoft/vscode,260899206,2026-04-17T21:59:37Z,200,5,Chat Perf (3),test,annotation,regression
+24584820696,curl/curl,97710324,2026-04-17T20:16:27Z,200,2,"mingw, CM ucrt-x86_64 schannel U torture 1",timeout,annotation,exceeded the maximum execution time
+24584820666,curl/curl,100562364,2026-04-17T20:16:27Z,200,1,CM wolfssl,other,none,
+24579236691,facebook/react,146781699,2026-04-17T17:55:43Z,200,1,Publish releases,build,job_name,Publish
+24575854151,microsoft/vscode,4196599,2026-04-17T16:32:45Z,200,4,Compile & Hygiene,build,job_name,Compile
+24575023799,duckdb/duckdb,14913383,2026-04-17T16:13:21Z,200,2,prepare,dependency,job_name,prepare
+24571613246,strapi/strapi,39957485,2026-04-17T14:55:57Z,200,0,,infrastructure,no_jobs_started,
+24563008506,curl/curl,97588317,2026-04-17T11:34:59Z,200,1,"FreeBSD, AM clang openssl x86_64",infrastructure,annotation,The process '/usr/bin/ssh' failed
+24559273701,tensorflow/tensorflow,14324835,2026-04-17T09:57:41Z,200,1,create-issue-on-pr-rollback,other,none,
+24554615730,curl/curl,605135,2026-04-17T08:02:02Z,200,1,Fuzzing / Build fuzzers,test,job_name,Fuzz
+24551876688,strapi/strapi,2959688,2026-04-17T06:46:37Z,200,2,[EE] e2e (browser: chromium) (shard: 1/4),test,job_name,e2e
+24541086781,microsoft/vscode,211787236,2026-04-17T00:23:12Z,200,1,Prevent engineering system changes in PRs,lint,job_name,Prevent engineering system changes
+24536403336,facebook/react,109747446,2026-04-16T22:04:42Z,200,2,"Publish to Canary channel / Publish prelease (stable) 77319e2af0f9adf4269fc209879c351a8d71da21 @canary,next",build,job_name,Publish
+24530761213,curl/curl,804123,2026-04-16T19:52:02Z,200,1,AM clang OpenSSL SecTrust,other,none,
+24526671511,systemd/systemd,1523793,2026-04-16T18:19:06Z,200,1,"Fuzzing (address, x86_64)",test,job_name,Fuzz
+24525384930,rust-lang/rust,817415,2026-04-16T17:50:12Z,200,8,PR - pr-check-2,lint,job_name,check
+24523488922,actions/setup-node,43571586,2026-04-16T17:06:36Z,200,3,Basic validation / build (macos-latest),test,job_name,validat
+24522480816,facebook/react,109747447,2026-04-16T16:44:02Z,200,1,"Publish to Canary channel / Publish prelease (stable) 00f063c31d60308f8e4e0fd349b89ed043b9ea54 @canary,next",build,job_name,Publish
+24512852994,strapi/strapi,19537185,2026-04-16T13:26:28Z,200,1,check-pr-status,lint,annotation,The PR must
+24511925579,opencv/opencv,26504002,2026-04-16T13:06:43Z,200,2,"Windows / Windows (x86, base, 4.x)",test,annotation,Testing FAIL
+24499797783,prometheus/prometheus,34174364,2026-04-16T08:19:09Z,200,2,Go tests,test,job_name,test
+24485080394,helm/helm,50018658,2026-04-16T00:15:57Z,200,1,canary-release,build,job_name,release
+24468499749,actions/setup-python,15128615,2026-04-15T17:25:45Z,200,1,"Test poetry (Python pypy-3.11-v7.x, ubuntu-22.04-arm)",dependency,job_name,poetry
+24443970434,curl/curl,34788117,2026-04-15T08:17:55Z,200,1,CM openssl torture 2,timeout,annotation,has timed out
+24434150000,strapi/strapi,118142211,2026-04-15T03:01:18Z,200,0,,infrastructure,no_jobs_started,
+24397621662,prometheus/prometheus,176196490,2026-04-14T11:58:13Z,200,1,check,lint,job_name,check
+24381553586,python/cpython,6676,2026-04-14T04:51:09Z,200,2,WASI / build and test,test,job_name,test
+24380987991,actions/setup-python,150707913,2026-04-14T04:29:39Z,200,1,Setup 3.13.1t macos-15-intel version file without parameter,infrastructure,annotation,getaddrinfo
+24375795625,microsoft/vscode,244367662,2026-04-14T01:23:02Z,200,0,,infrastructure,no_jobs_started,
+24351577487,actions/cache,2505148,2026-04-13T15:22:42Z,200,1,Check licenses,lint,job_name,Check license
+24338964211,duckdb/duckdb,14633360,2026-04-13T10:38:44Z,200,1,OSSFuzz (memory),test,job_name,Fuzz
+24331309951,actions/runner,188491372,2026-04-13T07:33:00Z,200,1,npm-audit,lint,job_name,audit
+24328620271,curl/curl,93145073,2026-04-13T06:15:36Z,200,1,Windows gcc zlib-classic (x64),other,none,
+24326578687,tensorflow/tensorflow,73991497,2026-04-13T05:03:51Z,200,0,,infrastructure,no_jobs_started,
+24326058977,scikit-learn/scikit-learn,1878380,2026-04-13T04:43:42Z,200,1,Build wheel for cp314-win_amd64-,build,job_name,Build
+24295059479,rust-lang/rust,60578591,2026-04-12T00:36:12Z,200,1,amend PR,other,none,
+24285126403,python/cpython,80381540,2026-04-11T15:02:50Z,200,1,JIT with tail calling interpreter,other,none,
+24266770199,microsoft/vscode,21497327,2026-04-10T22:18:52Z,200,1,Monaco Editor checks,lint,job_name,checks
+24256756464,prometheus/prometheus,34112164,2026-04-10T17:59:39Z,200,1,repo_sync,infrastructure,job_name,sync
+24241645823,duckdb/duckdb,14913382,2026-04-10T11:54:34Z,200,1,Windows (64 Bit),test,annotation,Query unexpectedly
+24209750474,duckdb/duckdb,22088527,2026-04-09T19:40:46Z,200,1,Format Check,lint,job_name,Format
+24208208892,systemd/systemd,174332307,2026-04-09T19:04:06Z,200,1,"build (CLANG, ubuntu-24.04-ppc64le)",infrastructure,annotation,self-hosted runner
+24207483648,microsoft/vscode,258342321,2026-04-09T18:47:28Z,200,3,chat-lib tests (macos-latest),test,job_name,test
+24205637348,flutter/flutter,257103151,2026-04-09T18:05:17Z,200,0,,infrastructure,no_jobs_started,
+24200634939,flutter/flutter,242267982,2026-04-09T16:11:12Z,200,1,create-release-branch,build,job_name,release
+24192077229,duckdb/duckdb,155859120,2026-04-09T13:12:39Z,200,1,Checks extension entries,lint,job_name,Checks
+24190145647,strapi/strapi,72292849,2026-04-09T12:28:29Z,200,1,commitlint,lint,job_name,commitlint
+24172617608,helm/helm,50024049,2026-04-09T04:35:53Z,200,1,build,build,job_name,build
+24172617578,helm/helm,81644392,2026-04-09T04:35:53Z,200,1,golangci-lint,lint,annotation,formatting
+24152784216,facebook/react,106946368,2026-04-08T18:53:03Z,200,1,Confirm generated inline Fizz runtime is up to date,lint,job_name,up to date
+24152784269,facebook/react,103880090,2026-04-08T18:53:03Z,200,1,Test make-read-only-util,test,job_name,Test
+24134703244,tensorflow/tensorflow,10066984,2026-04-08T12:13:07Z,200,1,PyLint,lint,job_name,PyLint
+24099960481,home-assistant/core,8953128,2026-04-07T19:19:55Z,200,4,Build wheels cp314 for aarch64,build,job_name,Build
+24070863005,duckdb/duckdb,22052453,2026-04-07T07:59:20Z,200,2,Julia 1,other,none,
+24070863019,duckdb/duckdb,48681891,2026-04-07T07:59:20Z,200,1,"Test Apple Platforms (macOS, false)",test,job_name,Test
+24070862957,duckdb/duckdb,14913380,2026-04-07T07:59:20Z,200,4,Linux CLI (amd64),other,none,
+24070862951,duckdb/duckdb,16764607,2026-04-07T07:59:20Z,200,4,Regression Tests,test,job_name,Regression
+24046517985,strapi/strapi,74652128,2026-04-06T19:09:26Z,200,1,Check if PR was created by a Strapi Team Member,lint,job_name,Check
+24008831758,pallets/flask,1367898,2026-04-05T19:31:45Z,200,1,Development Versions,test,job_name,Development Versions
+23970176748,numpy/numpy,66948016,2026-04-04T03:15:42Z,200,2,"MSVC, x86_64, fast, openblas32",other,none,
+23960179459,systemd/systemd,13685905,2026-04-03T19:59:07Z,200,1,Lint Code Base,lint,job_name,Lint
+23951376375,docker/cli,13745641,2026-04-03T15:21:36Z,200,1,"tests (connhelper-ssh, alpine, 25)",test,job_name,test
+23916702397,docker/cli,92398885,2026-04-02T18:53:04Z,200,1,check-changelog,lint,annotation,Changelog
+23906643455,python/cpython,137471957,2026-04-02T14:53:13Z,200,1,x86_64-apple-darwin/clang,infrastructure,annotation,The hosted runner
+23883591843,actions/setup-python,4274181,2026-04-02T04:19:11Z,200,1,Setup PyPy pypy-2.7 macos-15-intel,infrastructure,annotation,getaddrinfo
+23870109690,numpy/numpy,67311712,2026-04-01T20:47:43Z,200,1,Accelerate - macos_x86_64 - 3.12,other,none,
+23867594152,hashicorp/terraform,138445617,2026-04-01T19:47:10Z,200,1,Check Changelog Entry,lint,annotation,changelog
+23862916594,curl/curl,113382645,2026-04-01T17:54:16Z,200,1,"spellcheck, linters, REUSE",lint,job_name,spell
+23854253985,docker/cli,15373816,2026-04-01T14:37:51Z,200,1,host (macos-15-intel),other,none,
+23853316524,python/cpython,56536102,2026-04-01T14:18:01Z,200,1,lint,lint,job_name,lint
+23844473798,elastic/elasticsearch,146525436,2026-04-01T10:37:31Z,200,1,build / match,build,job_name,build
+23839192534,denoland/deno,254705908,2026-04-01T08:23:25Z,200,1,start release,build,job_name,release
+23815454864,denoland/deno,2970,2026-03-31T19:26:01Z,200,7,build release macos-aarch64,build,job_name,build
+23806006644,prometheus/prometheus,17367646,2026-03-31T15:38:49Z,200,1,lint and publish,lint,job_name,lint
+23741128859,rust-lang/rust,148453141,2026-03-30T10:54:00Z,200,1,analysis,lint,job_name,analysis
+23655000935,curl/curl,35145584,2026-03-27T15:51:25Z,200,1,reproducible releases,build,job_name,release
+23655000916,curl/curl,88098614,2026-03-27T15:51:25Z,200,1,autotools & cmake,infrastructure,annotation,(Parameter 'ContainerId')
+23654666725,home-assistant/core,47565721,2026-03-27T15:43:55Z,200,1,Upload,infrastructure,job_name,Upload
+23601945344,systemd/systemd,4234526,2026-03-26T15:11:23Z,200,1,triage,infrastructure,annotation,Resource not accessible by integration
+23588322566,systemd/systemd,242529338,2026-03-26T09:59:29Z,200,1,post,infrastructure,job_name,post
+23562997293,bitcoin/bitcoin,66331447,2026-03-25T20:39:59Z,200,1,lint,lint,job_name,lint
+23492528328,tensorflow/tensorflow,17982076,2026-03-24T13:41:31Z,200,1,Scorecards analysis,infrastructure,annotation,429
+23406192977,numpy/numpy,227241331,2026-03-22T15:24:48Z,200,3,"MyPy (macos-latest, 3.14)",lint,job_name,MyPy
+23406192963,numpy/numpy,66948014,2026-03-22T15:24:48Z,200,1,custom_checks,other,none,
+23378645412,curl/curl,95877741,2026-03-21T11:25:30Z,200,1,C (Linux),other,none,
+23359100816,numpy/numpy,142112472,2026-03-20T19:24:43Z,200,2,clang_ASAN_UBSAN,test,job_name,ASAN
+23341284641,systemd/systemd,174332308,2026-03-20T11:42:10Z,200,1,"build (clang, 18, lld, ubuntu-24.04-s390x)",infrastructure,annotation,self-hosted runner
+23286084522,duckdb/duckdb,210365407,2026-03-19T08:22:49Z,200,2,"Build Extension / Build / MacOS (osx_amd64, x86_64, x64-osx-release, arm64-osx-release, false, false)",build,job_name,Build
+23161330478,numpy/numpy,14074893,2026-03-16T19:10:42Z,200,1,Build wheel cp312-win_arm64-,build,job_name,Build
+23160883474,numpy/numpy,29381267,2026-03-16T18:59:31Z,200,1,Pyodide test,test,annotation,pytest
+23021040123,tailwindlabs/tailwindcss,45824905,2026-03-12T19:54:37Z,200,1,Windows,other,none,
+23011049137,numpy/numpy,66948015,2026-03-12T15:55:00Z,200,1,baseline_only,other,none,
+23011049179,numpy/numpy,66948013,2026-03-12T15:55:00Z,200,2,Test Linux (nightly OpenBLAS),test,job_name,Test
+23011049151,numpy/numpy,168847527,2026-03-12T15:55:00Z,200,2,GCC,other,none,
+22986490936,scikit-learn/scikit-learn,116048067,2026-03-12T04:23:05Z,200,1,Upload scikit-learn WASM wheels to Anaconda.org,infrastructure,annotation,401 (Unauthorized)
+22986360815,actions/setup-python,4274180,2026-03-12T04:17:12Z,200,25,Setup pypy3.11-7.3.18 macos-latest .tool-versions file,test,job_name,test
+22984720611,facebook/react,103956432,2026-03-12T03:05:13Z,200,1,test_fuzz,test,job_name,test
+22984174862,hashicorp/terraform,9061687,2026-03-12T02:41:42Z,200,1,lock,infrastructure,annotation,401 (Unauthorized)
+22982719842,home-assistant/core,3472817,2026-03-12T01:37:36Z,200,1,Mark stale issues and PRs,infrastructure,job_name,stale
+22969482861,tailwindlabs/tailwindcss,12914688,2026-03-11T18:59:51Z,200,1,Build and release Tailwind CSS insiders,build,job_name,Build
+22960951270,hashicorp/terraform,23102955,2026-03-11T15:40:07Z,200,1,Unit Tests,test,job_name,Unit
+22957687010,hashicorp/terraform,16773206,2026-03-11T14:29:48Z,200,1,Build for linux_amd64 / Terraform linux amd64 v1.15.0-dev,infrastructure,annotation,504 (Gateway
+22893684299,duckdb/duckdb,241572578,2026-03-10T08:28:31Z,200,3,BWC Test (DuckDB v1.4.2),test,job_name,Test
+22865089097,helm/helm,116594022,2026-03-09T17:03:27Z,200,1,govulncheck,lint,job_name,vulncheck
+22728203428,elastic/elasticsearch,648178,2026-03-05T17:27:28Z,200,1,Validation,timeout,conclusion,cancelled
+22728067181,facebook/react,111191405,2026-03-05T17:25:03Z,200,1,Publish to Experimental channel / Publish prelease (experimental) 4610359651fa10247159e2050f8ec222cb7faa91 @experimental,timeout,conclusion,cancelled
+22710638471,denoland/deno,241862554,2026-03-05T09:11:06Z,200,1,insights,other,none,
+22502241098,numpy/numpy,39655806,2026-02-27T20:16:35Z,200,1,Scorecards analysis,lint,job_name,Scorecard
+22480257601,actions/runner,3200,2026-02-27T09:18:16Z,200,6,docker (ubuntu-latest),build,annotation,buildx
+22461109340,actions/runner,190112419,2026-02-26T21:03:35Z,200,1,dependency-status,dependency,job_name,dependenc
+22460335661,facebook/react,103880092,2026-02-26T20:40:58Z,200,1,Run eslint,lint,job_name,eslint
+22449724159,facebook/react,144504025,2026-02-26T15:51:27Z,200,5,ESLint v8,lint,job_name,ESLint
+22317805011,hashicorp/terraform,179246365,2026-02-23T17:42:59Z,200,1,backport,other,none,
+22182978148,tailwindlabs/tailwindcss,13027961,2026-02-19T13:05:41Z,404,0,,,unavailable,
+22145694075,facebook/react,103956433,2026-02-18T15:20:15Z,404,0,,,unavailable,
+22067902990,numpy/numpy,66275801,2026-02-16T15:09:07Z,404,0,,,unavailable,
+21882176569,duckdb/duckdb,64361423,2026-02-10T20:59:06Z,404,0,,,unavailable,
+21642326039,pallets/flask,115253103,2026-02-03T18:20:16Z,404,0,,,unavailable,
+21613950314,django/django,5147559,2026-02-03T02:05:47Z,404,0,,,unavailable,
+21608598488,prometheus/prometheus,115253430,2026-02-02T22:23:50Z,404,0,,,unavailable,
+21607844312,duckdb/duckdb,60811437,2026-02-02T21:50:04Z,404,0,,,unavailable,
+21605648950,facebook/react,103880096,2026-02-02T20:17:34Z,404,0,,,unavailable,
+21605023027,django/django,4693886,2026-02-02T19:53:33Z,404,0,,,unavailable,
+21605022998,django/django,218720371,2026-02-02T19:53:33Z,404,0,,,unavailable,
+21600291053,strapi/strapi,149592713,2026-02-02T17:24:02Z,404,0,,,unavailable,
+21511874602,actions/cache,33011,2026-01-30T10:00:16Z,404,0,,,unavailable,
+21251663947,helm/helm,4013033,2026-01-22T14:12:59Z,404,0,,,unavailable,
+21251372339,prometheus/prometheus,71028636,2026-01-22T14:03:24Z,404,0,,,unavailable,
+21177549252,actions/setup-python,43572388,2026-01-20T15:39:00Z,404,0,,,unavailable,
+21065414209,actions/cache,10763868,2026-01-16T11:39:37Z,404,0,,,unavailable,
+20990103998,denoland/deno,152291908,2026-01-14T10:03:09Z,404,0,,,unavailable,
+20962356624,docker/cli,11960887,2026-01-13T15:27:39Z,404,0,,,unavailable,
+20587452619,actions/setup-python,150707912,2025-12-30T02:36:44Z,404,0,,,unavailable,
+20304219729,strapi/strapi,30537028,2025-12-17T13:20:15Z,404,0,,,unavailable,
+20273689952,strapi/strapi,53947194,2025-12-16T15:39:59Z,404,0,,,unavailable,
+20272621958,strapi/strapi,216399105,2025-12-16T15:07:10Z,404,0,,,unavailable,
+20252241339,strapi/strapi,32767176,2025-12-16T00:30:00Z,404,0,,,unavailable,
+20232675081,denoland/deno,22956757,2025-12-15T12:46:20Z,404,0,,,unavailable,
+20173571833,actions/upload-artifact,10706194,2025-12-12T16:44:30Z,404,0,,,unavailable,
+20173466427,actions/upload-artifact,2171506,2025-12-12T16:40:32Z,404,0,,,unavailable,
+20171042180,actions/upload-artifact,561888,2025-12-12T15:11:10Z,404,0,,,unavailable,
+20103371584,strapi/strapi,138214899,2025-12-10T15:11:11Z,404,0,,,unavailable,
+19937024022,facebook/react,103956431,2025-12-04T16:57:22Z,404,0,,,unavailable,
+19866925591,docker/cli,11633413,2025-12-02T17:04:05Z,404,0,,,unavailable,
+19813078863,actions/runner,188203837,2025-12-01T06:08:18Z,404,0,,,unavailable,
+19638680141,actions/runner,209888974,2025-11-24T14:56:39Z,404,0,,,unavailable,
+24602838805,denoland/deno,254549617,2026-04-18T10:35:39Z,200,2,test node_compat release windows-x86_64,test,job_name,test
+24600283391,systemd/systemd,3936677,2026-04-18T07:56:41Z,200,4,"ci (fedora, rawhide, ubuntu-24.04, 0, -Og, 0, 0, 0, 0)",other,none,
+24600043380,tensorflow/tensorflow,248743471,2026-04-18T07:41:42Z,200,1,build-linux-x86-cpu / build-and-test,infrastructure,annotation,custom container implementation failed
+24587736124,microsoft/vscode,260899206,2026-04-17T21:35:48Z,200,3,Chat Perf (4),test,annotation,regression
+24586945011,microsoft/vscode,172517798,2026-04-17T21:13:07Z,200,1,Windows,infrastructure,annotation,self-hosted runner
+24582447522,flutter/flutter,36669197,2026-04-17T19:14:45Z,200,1,coverage,test,job_name,coverage
+24570102864,strapi/strapi,39957485,2026-04-17T14:23:18Z,200,0,,infrastructure,no_jobs_started,
+24567487098,microsoft/vscode,254760557,2026-04-17T13:26:21Z,200,1,Component Fixture Tests,test,job_name,Test
+24565006700,duckdb/duckdb,89573949,2026-04-17T12:27:18Z,200,1,extensions / Deploy extensions,infrastructure,job_name,Deploy
+24565004551,duckdb/duckdb,61151043,2026-04-17T12:27:14Z,200,4,Release Assertions OSX Storage,test,annotation,Wrong result in query
+24563818139,duckdb/duckdb,14913383,2026-04-17T11:56:40Z,200,2,prepare,dependency,job_name,prepare
+24562090032,home-assistant/core,1777664,2026-04-17T11:10:07Z,200,1,Run tests Python 3.14.2 (7),test,annotation,test_chattier_log_level_wins_2
+24556524524,microsoft/vscode,4196599,2026-04-17T08:50:42Z,200,1,macOS / Electron,other,none,
+24550076207,curl/curl,214388298,2026-04-17T05:52:06Z,200,1,linkcheck,lint,job_name,linkcheck
+24546972534,opencv/opencv,212509883,2026-04-17T04:02:04Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+24545801508,home-assistant/core,8538855,2026-04-17T03:14:29Z,200,1,Build and test hassfest image,build,annotation,buildx
+24541012772,systemd/systemd,130447919,2026-04-17T00:20:44Z,200,1,coverage,test,job_name,coverage
+24540798055,facebook/react,94341022,2026-04-17T00:13:52Z,200,3,Run DevTools tests for versions (17.0),test,job_name,test
+24537916333,facebook/react,146781699,2026-04-16T22:46:25Z,200,1,Publish releases,build,job_name,Publish
+24533418478,curl/curl,97710324,2026-04-16T20:52:25Z,200,1,"mingw, CM ucrt-x86_64 schannel U torture 1",test,job_name,torture
+24513385867,curl/curl,804123,2026-04-16T13:37:31Z,200,1,AM clang OpenSSL SecTrust,other,none,
+24512845043,strapi/strapi,2959688,2026-04-16T13:26:18Z,200,2,[EE] e2e (browser: webkit) (shard: 2/4),test,job_name,e2e
+24512007750,curl/curl,100562364,2026-04-16T13:08:31Z,200,1,CM gnutls,other,none,
+24511656078,curl/curl,97588317,2026-04-16T13:00:53Z,200,1,"OpenBSD, CM clang libressl x86_64",infrastructure,annotation,Unexpected HTTP response: 502
+24511264405,strapi/strapi,19537185,2026-04-16T12:52:20Z,200,1,check-pr-status,lint,annotation,The PR must
+24510634525,systemd/systemd,1523793,2026-04-16T12:38:13Z,200,1,"Fuzzing (address, x86_64)",test,job_name,Fuzz
+24457503906,helm/helm,50018658,2026-04-15T13:33:31Z,200,1,canary-release,build,job_name,release
+24455335702,prometheus/prometheus,34174364,2026-04-15T12:47:42Z,200,1,More Go tests,test,job_name,test
+24425954151,rust-lang/rust,817415,2026-04-14T22:24:31Z,200,8,PR - aarch64-gnu-llvm-21-1,other,none,
+24424289101,curl/curl,34788117,2026-04-14T21:39:58Z,200,2,CM address-sanitizer,test,job_name,sanitiz
+24397281297,prometheus/prometheus,176196490,2026-04-14T11:49:57Z,200,1,check,lint,job_name,check
+24379752907,scikit-learn/scikit-learn,176496170,2026-04-14T03:41:07Z,200,2,Linux x86-64 pylatest_free_threaded,test,job_name,test
+24361498400,python/cpython,6676,2026-04-13T19:02:56Z,200,3,Check if generated files are up to date,lint,job_name,Check
+24345590223,microsoft/vscode,244367662,2026-04-13T13:19:49Z,200,0,,infrastructure,no_jobs_started,
+24214216248,microsoft/vscode,21497327,2026-04-09T21:27:50Z,200,1,Monaco Editor checks,lint,job_name,checks
+24207146428,microsoft/vscode,258342321,2026-04-09T18:39:39Z,200,3,chat-lib tests (ubuntu-latest),test,annotation,spec
+24198402206,flutter/flutter,242267982,2026-04-09T15:24:22Z,200,1,create-release-branch,build,job_name,release
+24192263444,opencv/opencv,26504002,2026-04-09T13:16:47Z,200,2,"Windows / Windows (x86, base, 4.x)",test,annotation,Testing FAIL
+24181370428,duckdb/duckdb,155859120,2026-04-09T08:50:35Z,200,1,Checks extension entries,lint,job_name,Checks
+24172231742,helm/helm,50024049,2026-04-09T04:22:52Z,200,1,build,build,job_name,build
+24156890182,flutter/flutter,257103151,2026-04-08T20:25:09Z,200,0,,infrastructure,no_jobs_started,
+24147003508,facebook/react,109747447,2026-04-08T16:37:45Z,200,1,"Publish to Canary channel / Publish prelease (stable) 1b45e2439289fd8e094c44161c89e06c5488671e @canary,next",build,job_name,Publish
+24146830565,tensorflow/tensorflow,14324835,2026-04-08T16:33:55Z,200,1,create-issue-on-pr-rollback,other,none,
+24135381731,strapi/strapi,72292849,2026-04-08T12:29:54Z,200,1,commitlint,lint,job_name,commitlint
+24117880615,scikit-learn/scikit-learn,1878380,2026-04-08T04:33:53Z,200,1,Build wheel for cp312-win_amd64-,build,job_name,Build
+24116452490,django/django,21767459,2026-04-08T03:42:15Z,200,3,"Selenium tests, SQLite",test,job_name,Selenium
+24089771407,duckdb/duckdb,14913382,2026-04-07T15:29:43Z,200,1,Windows (64 Bit),other,none,
+24086683718,duckdb/duckdb,22088527,2026-04-07T14:26:39Z,200,1,Format Check,lint,job_name,Format
+24085411342,home-assistant/core,8953128,2026-04-07T14:00:11Z,200,3,Build Core wheels cp314 for amd64 (musllinux_1_2),build,job_name,Build
+24032521874,python/cpython,80381540,2026-04-06T12:52:45Z,200,1,i686-pc-windows-msvc/msvc (Release),build,job_name,Release
+24023227479,actions/runner,188491372,2026-04-06T07:30:43Z,200,1,npm-audit,lint,job_name,audit
+24019312987,tensorflow/tensorflow,73991497,2026-04-06T04:56:57Z,200,0,,infrastructure,no_jobs_started,
+24007687136,pallets/flask,1367898,2026-04-05T18:25:59Z,200,10,3.14t,test,job_name,3.14t
+23990824885,rust-lang/rust,60578591,2026-04-05T00:34:14Z,200,1,amend PR,other,none,
+23956291956,numpy/numpy,66948016,2026-04-03T17:55:36Z,200,2,"MSVC, x86_64, fast, openblas32",other,none,
+23946728974,duckdb/duckdb,14913380,2026-04-03T12:48:53Z,200,4,Linux CLI (amd64),test,annotation,mismatch
+23918180037,tensorflow/tensorflow,10066984,2026-04-02T19:29:21Z,200,1,PyLint,lint,job_name,PyLint
+23916702876,docker/cli,92398885,2026-04-02T18:53:04Z,200,1,check-changelog,lint,annotation,Changelog
+23871145450,duckdb/duckdb,22052453,2026-04-01T21:13:15Z,200,2,Julia 1.10,other,none,
+23866142421,duckdb/duckdb,16764607,2026-04-01T19:11:33Z,200,4,Storage Size Regression Test,test,job_name,Regression
+23866142414,duckdb/duckdb,48681891,2026-04-01T19:11:33Z,200,1,"Test Apple Platforms (macOS, false)",test,job_name,Test
+23853179904,python/cpython,56536102,2026-04-01T14:15:05Z,200,1,lint,lint,job_name,lint
+23844116476,elastic/elasticsearch,146525436,2026-04-01T10:27:41Z,200,1,build / match,build,job_name,build
+23829821994,strapi/strapi,118142211,2026-04-01T03:01:12Z,200,0,,infrastructure,no_jobs_started,
+23810885688,denoland/deno,2970,2026-03-31T17:32:07Z,200,7,build release windows-x86_64,build,job_name,build
+23786806936,python/cpython,137471957,2026-03-31T07:59:21Z,200,1,aarch64-apple-darwin/clang,other,none,
+23701287637,actions/setup-python,150707913,2026-03-29T04:22:49Z,200,1,Setup 3.13.1 macos-latest using freethread input parameter,infrastructure,annotation,getaddrinfo
+23689915524,rust-lang/rust,148453141,2026-03-28T16:58:45Z,200,1,analysis,lint,job_name,analysis
+23661629681,hashicorp/terraform,138445617,2026-03-27T18:31:38Z,200,1,Check Changelog Entry,lint,annotation,changelog
+23655000984,curl/curl,93145073,2026-03-27T15:51:25Z,200,5,Linux gcc glibc minimal (amd64),other,none,
+23654972977,curl/curl,35145584,2026-03-27T15:50:50Z,200,1,reproducible releases,build,job_name,release
+23654972949,curl/curl,88098614,2026-03-27T15:50:49Z,200,1,autotools & cmake,infrastructure,annotation,(Parameter 'ContainerId')
+23606988890,docker/cli,13745641,2026-03-26T16:53:44Z,200,1,"tests (connhelper-ssh, alpine, rc)",test,job_name,test
+23381191183,curl/curl,113382645,2026-03-21T13:56:39Z,200,1,misc checks,lint,job_name,checks
+23378295993,curl/curl,95877741,2026-03-21T11:05:06Z,200,1,C (Linux),other,none,
+23359100831,numpy/numpy,66948014,2026-03-20T19:24:43Z,200,2,smoke_test (3.14t),test,job_name,smoke
+23341284637,systemd/systemd,174332307,2026-03-20T11:42:10Z,200,2,"build (CLANG, ubuntu-24.04-s390x)",infrastructure,annotation,self-hosted runner
+23339953198,systemd/systemd,174332308,2026-03-20T11:01:36Z,200,1,"build (clang, 18, lld, ubuntu-24.04-s390x)",infrastructure,annotation,self-hosted runner
+23333003705,tensorflow/tensorflow,17982076,2026-03-20T07:19:36Z,200,1,Scorecards analysis,lint,job_name,Scorecard
+23308945194,bitcoin/bitcoin,66331447,2026-03-19T17:50:06Z,200,1,ASan + LSan + UBSan + integer,test,job_name,ASan
+23285951388,duckdb/duckdb,210365407,2026-03-19T08:18:42Z,200,2,"Build Extension / Build / MacOS (osx_amd64, x86_64, x64-osx-release, arm64-osx-release, false, false)",build,job_name,Build
+23247256660,actions/cache,2505148,2026-03-18T13:33:01Z,200,1,Check licenses,lint,job_name,Check license
+23154962269,docker/cli,15373816,2026-03-16T16:41:10Z,200,1,host (macos-14),other,none,
+23065289594,numpy/numpy,67311712,2026-03-13T18:35:59Z,200,1,macOS x86-64 conda (3.12),dependency,job_name,conda
+23018538551,tailwindlabs/tailwindcss,45824905,2026-03-12T18:50:31Z,200,1,Windows,other,none,
+23011049155,numpy/numpy,14074893,2026-03-12T15:55:00Z,200,6,Build wheel cp312-musllinux_aarch64-,test,annotation,test_command
+23010204437,numpy/numpy,66948013,2026-03-12T15:36:32Z,200,2,Test Linux (stable OpenBLAS),test,job_name,Test
+23010204417,numpy/numpy,66948015,2026-03-12T15:36:32Z,200,1,baseline_only,other,none,
+23010204410,numpy/numpy,168847527,2026-03-12T15:36:32Z,200,2,GCC,other,none,
+22986346161,actions/setup-python,4274181,2026-03-12T04:16:35Z,200,6,Check non-eol pypy-3.11 on macos-14,lint,job_name,Check
+22879885093,duckdb/duckdb,241572578,2026-03-09T23:38:55Z,200,2,BWC Test (DuckDB v1.4.4),test,job_name,Test
+22864597985,helm/helm,116594022,2026-03-09T16:52:10Z,200,1,govulncheck,lint,job_name,vulncheck
+22791714398,actions/setup-python,4274180,2026-03-07T04:08:44Z,200,1,Setup 3.9.13 macos-latest Pipfile with python_full_version,infrastructure,annotation,getaddrinfo
+22727736640,elastic/elasticsearch,648178,2026-03-05T17:02:26Z,200,1,Validation,timeout,conclusion,cancelled
+22707842257,denoland/deno,241862554,2026-03-05T07:51:09Z,200,1,insights,other,none,
+22664976410,numpy/numpy,142112472,2026-03-04T10:17:34Z,200,2,clang_ASAN_UBSAN,test,job_name,ASAN
+22664976389,numpy/numpy,29381267,2026-03-04T10:17:34Z,200,1,Pyodide test,test,annotation,pytest
+22664680493,hashicorp/terraform,16773206,2026-03-04T10:09:26Z,200,1,Build Docker image for linux_amd64,build,job_name,Build
+22506842301,hashicorp/terraform,23102955,2026-02-27T22:48:41Z,200,1,Code Consistency Checks,lint,job_name,Checks
+22457464351,actions/setup-node,43571586,2026-02-26T19:19:23Z,200,3,Basic validation / build (macos-latest),test,job_name,validat
+22449724126,facebook/react,103880092,2026-02-26T15:51:27Z,200,1,Run eslint,lint,job_name,eslint
+22449713207,facebook/react,144504025,2026-02-26T15:51:10Z,200,5,ESLint v6,lint,job_name,ESLint
+22446743975,actions/runner,3200,2026-02-26T14:36:59Z,200,3,build (osx-arm64),infrastructure,annotation,ETIMEDOUT
+22329582058,facebook/react,106946368,2026-02-23T23:35:55Z,200,1,"yarn build and lint (11, stable)",lint,job_name,lint
+22186318101,tailwindlabs/tailwindcss,12914688,2026-02-19T14:40:41Z,404,0,,,unavailable,
+22156970405,helm/helm,81644392,2026-02-18T20:46:13Z,404,0,,,unavailable,
+22143486310,facebook/react,103956433,2026-02-18T14:20:38Z,404,0,,,unavailable,
+21869399367,duckdb/duckdb,64361423,2026-02-10T14:42:33Z,404,0,,,unavailable,
+21608274783,facebook/react,103956432,2026-02-02T22:09:00Z,404,0,,,unavailable,
+21607692393,duckdb/duckdb,60811437,2026-02-02T21:43:29Z,404,0,,,unavailable,
+21605648946,facebook/react,103880090,2026-02-02T20:17:34Z,404,0,,,unavailable,
+21605642494,facebook/react,103880096,2026-02-02T20:17:17Z,404,0,,,unavailable,
+21605023002,django/django,5147559,2026-02-02T19:53:33Z,404,0,,,unavailable,
+21518986168,tailwindlabs/tailwindcss,13027961,2026-01-30T14:21:19Z,404,0,,,unavailable,
+21511770838,actions/cache,33011,2026-01-30T09:56:29Z,404,0,,,unavailable,
+21370983676,facebook/react,109747446,2026-01-26T19:26:44Z,404,0,,,unavailable,
+21365157258,strapi/strapi,149592713,2026-01-26T16:22:38Z,404,0,,,unavailable,
+21363611713,django/django,4693886,2026-01-26T15:37:15Z,404,0,,,unavailable,
+21161586277,actions/setup-python,43572388,2026-01-20T06:19:41Z,404,0,,,unavailable,
+21065397965,actions/cache,10763868,2026-01-16T11:38:54Z,404,0,,,unavailable,
+20938192497,numpy/numpy,66275801,2026-01-12T23:07:22Z,404,0,,,unavailable,
+20848247437,denoland/deno,152291908,2026-01-09T10:02:24Z,404,0,,,unavailable,
+20344397531,docker/cli,11960887,2025-12-18T16:48:52Z,404,0,,,unavailable,
+20239956408,strapi/strapi,53947194,2025-12-15T16:38:39Z,404,0,,,unavailable,
+20183752722,strapi/strapi,32767176,2025-12-13T00:28:13Z,404,0,,,unavailable,
+20173466430,actions/upload-artifact,10706194,2025-12-12T16:40:32Z,404,0,,,unavailable,
+20171042174,actions/upload-artifact,2171506,2025-12-12T15:11:10Z,404,0,,,unavailable,
+20161679044,actions/upload-artifact,561888,2025-12-12T09:02:39Z,404,0,,,unavailable,
+19503402049,strapi/strapi,30537028,2025-11-19T13:43:30Z,404,0,,,unavailable,
+19434018619,prometheus/prometheus,17367646,2025-11-17T14:59:43Z,404,0,,,unavailable,
+24602561197,denoland/deno,254549617,2026-04-18T10:18:26Z,200,3,test node_compat debug windows-x86_64,test,job_name,test
+24600199129,systemd/systemd,3936677,2026-04-18T07:51:26Z,200,2,"ci (fedora, rawhide, ubuntu-24.04, 0, -Og, 0, 0, 0, 0)",other,none,
+24598700809,tensorflow/tensorflow,248743471,2026-04-18T06:19:09Z,200,1,build-linux-x86-cpu / build-and-test,infrastructure,annotation,custom container implementation failed
+24574482507,microsoft/vscode,172517798,2026-04-17T16:00:48Z,200,1,Windows,infrastructure,annotation,self-hosted runner
+24568955301,strapi/strapi,39957485,2026-04-17T13:58:48Z,200,0,,infrastructure,no_jobs_started,
+24565420011,flutter/flutter,36669197,2026-04-17T12:37:29Z,200,1,coverage,test,job_name,coverage
+24563497751,duckdb/duckdb,14913383,2026-04-17T11:48:03Z,200,2,Linux Debug,other,none,
+24542282393,duckdb/duckdb,89573949,2026-04-17T01:03:46Z,200,0,,other,no_failed_job,
+24542281134,duckdb/duckdb,61151043,2026-04-17T01:03:43Z,200,5,Sqllogic tests,test,annotation,Query unexpectedly
+24524588834,microsoft/vscode,4196599,2026-04-16T17:31:54Z,200,2,Copilot - Test (Windows),test,annotation,test/automodeService.spec.ts > AutomodeService > available_models / knownEndpoints sync > should fall back to default wh
+24519334669,microsoft/vscode,254760557,2026-04-16T15:36:35Z,200,1,Component Fixture Tests,test,job_name,Test
+24515155770,home-assistant/core,1777664,2026-04-16T14:13:06Z,200,1,Run mariadb:10.6.10 tests Python 3.14.2,timeout,annotation,has timed out
+24512007728,curl/curl,97710324,2026-04-16T13:08:31Z,200,1,"msys2, AM x86_64 !proxy",other,none,
+24512007764,curl/curl,804123,2026-04-16T13:08:31Z,200,2,AM clang OpenSSL SecTrust,other,none,
+24511258707,strapi/strapi,19537185,2026-04-16T12:52:13Z,200,1,check-pr-status,lint,annotation,The PR must
+24507751400,systemd/systemd,1523793,2026-04-16T11:29:36Z,200,3,"Fuzzing (address, x86_64)",test,job_name,Fuzz
+24494487312,curl/curl,214388298,2026-04-16T05:51:31Z,200,1,linkcheck,lint,job_name,linkcheck
+24491369874,opencv/opencv,212509883,2026-04-16T04:02:43Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+24490056442,home-assistant/core,8538855,2026-04-16T03:14:41Z,200,1,Publish meta container for docker.io/homeassistant,build,job_name,Publish
+24485063519,facebook/react,94341022,2026-04-16T00:15:22Z,200,3,Run DevTools tests for versions (18.2),test,job_name,test
+24454798468,prometheus/prometheus,34174364,2026-04-15T12:35:50Z,200,1,Go tests for Prometheus upgrades and downgrades,test,job_name,test
+24453533871,strapi/strapi,2959688,2026-04-15T12:06:26Z,200,2,[EE] e2e (browser: chromium) (shard: 2/4),test,job_name,e2e
+24411923860,curl/curl,34788117,2026-04-14T16:54:49Z,200,2,CM mbedtls-prev,other,none,
+24411923873,curl/curl,97588317,2026-04-14T16:54:49Z,200,1,"NetBSD, CM clang openssl x86_64",infrastructure,annotation,The process '/usr/bin/ssh' failed
+24411923864,curl/curl,100562364,2026-04-14T16:54:49Z,200,1,CM openssl4,other,none,
+24376655911,rust-lang/rust,817415,2026-04-14T01:52:26Z,200,8,PR - aarch64-gnu-llvm-21-1,other,none,
+24364944575,prometheus/prometheus,176196490,2026-04-13T20:21:47Z,200,1,check,lint,job_name,check
+24359267313,python/cpython,6676,2026-04-13T18:12:30Z,200,2,"Windows (free-threading) / Build and test (x64, switch-case)",infrastructure,annotation,The hosted runner
+24320955958,microsoft/vscode,244367662,2026-04-13T01:04:28Z,200,0,,infrastructure,no_jobs_started,
+24256134496,helm/helm,50018658,2026-04-10T17:44:30Z,200,1,canary-release,build,job_name,release
+24207483660,microsoft/vscode,21497327,2026-04-09T18:47:28Z,200,1,Monaco Editor checks,lint,job_name,checks
+24206535588,microsoft/vscode,258342321,2026-04-09T18:25:41Z,200,3,chat-lib tests (windows-latest),test,annotation,spec
+24156666081,flutter/flutter,257103151,2026-04-08T20:20:15Z,200,0,,infrastructure,no_jobs_started,
+24153519620,helm/helm,50024049,2026-04-08T19:10:27Z,200,1,build,build,job_name,build
+24122673670,duckdb/duckdb,155859120,2026-04-08T07:08:05Z,200,1,"Main Extensions / Build / Linux (linux_amd64, ubuntu-24.04, x64-linux-release, x64-linux-release, true, false)",build,job_name,Build
+24110837192,systemd/systemd,130447919,2026-04-08T00:17:47Z,200,1,coverage,test,job_name,coverage
+24079132276,home-assistant/core,8953128,2026-04-07T11:31:55Z,200,3,Build wheels cp314 for amd64,build,job_name,Build
+24070862969,duckdb/duckdb,14913382,2026-04-07T07:59:20Z,200,1,Windows (64 Bit),other,none,
+24069657606,strapi/strapi,72292849,2026-04-07T07:26:17Z,200,1,commitlint,lint,job_name,commitlint
+24047548717,duckdb/duckdb,22088527,2026-04-06T19:35:06Z,200,1,Format Check,lint,job_name,Format
+24007482516,pallets/flask,1367898,2026-04-05T18:14:11Z,200,11,3.14,test,job_name,3.14
+23978957210,python/cpython,80381540,2026-04-04T12:32:15Z,200,1,x86_64-apple-darwin/clang (Release),infrastructure,annotation,The hosted runner
+23971262198,scikit-learn/scikit-learn,1878380,2026-04-04T04:25:12Z,200,1,Build wheel for cp311-win_amd64-,build,job_name,Build
+23964631763,opencv/opencv,26504002,2026-04-03T22:30:52Z,200,1,Ubuntu2004-x64-OpenVINO / BuildAndTest,test,job_name,Test
+23962582741,scikit-learn/scikit-learn,176496170,2026-04-03T21:18:06Z,200,1,Check all job statuses,other,aggregator_only,
+23956279400,numpy/numpy,66948016,2026-04-03T17:55:11Z,200,2,"MSVC, x86_64, full, openblas64",other,none,
+23916702657,docker/cli,92398885,2026-04-02T18:53:04Z,200,1,check-changelog,lint,annotation,Changelog
+23915676935,tensorflow/tensorflow,14324835,2026-04-02T18:27:59Z,200,1,create-issue-on-pr-rollback,other,none,
+23866142440,duckdb/duckdb,22052453,2026-04-01T19:11:33Z,200,2,Julia 1.10,other,none,
+23850299572,python/cpython,56536102,2026-04-01T13:10:32Z,200,1,lint,lint,job_name,lint
+23843887874,elastic/elasticsearch,146525436,2026-04-01T10:21:38Z,200,1,build / match,build,job_name,build
+23810571115,denoland/deno,2970,2026-03-31T17:24:45Z,200,7,build release windows-x86_64,build,job_name,build
+23787441384,tensorflow/tensorflow,10066984,2026-03-31T08:16:05Z,200,1,PyLint,lint,job_name,PyLint
+23749322718,duckdb/duckdb,14913380,2026-03-30T14:13:11Z,200,4,Linux CLI (arm64-musl),other,none,
+23745046886,duckdb/duckdb,16764607,2026-03-30T12:37:17Z,200,1,Regression Tests,test,job_name,Regression
+23744747839,duckdb/duckdb,48681891,2026-03-30T12:29:50Z,200,1,"Test Apple Platforms (macOS, false)",test,job_name,Test
+23733123310,actions/runner,188491372,2026-03-30T07:30:22Z,200,1,npm-audit,lint,job_name,audit
+23728634694,tensorflow/tensorflow,73991497,2026-03-30T04:57:15Z,200,0,,infrastructure,no_jobs_started,
+23697763427,rust-lang/rust,60578591,2026-03-29T00:33:34Z,200,1,amend PR,other,none,
+23654972962,curl/curl,93145073,2026-03-27T15:50:50Z,200,5,"Linux gcc glibc (amd64, arm64)",other,none,
+23576319343,django/django,21767459,2026-03-26T03:39:42Z,200,2,Byte-compiled Django with no source files (only .pyc files),build,job_name,compile
+23545964958,docker/cli,13745641,2026-03-25T14:22:21Z,200,1,"tests (local, debian, 29)",test,job_name,test
+23448288395,facebook/react,109747447,2026-03-23T16:30:06Z,200,1,"Publish to Canary channel / Publish prelease (stable) ed69815cebae33b0326cc69faa90f813bb924f3b @canary,next",build,job_name,Publish
+23395492652,actions/setup-python,150707913,2026-03-22T04:16:53Z,200,1,Setup 3.13.1t macos-15-intel version file without parameter,infrastructure,annotation,getaddrinfo
+23378645419,curl/curl,35145584,2026-03-21T11:25:30Z,200,1,AM in-tree & maketgz,other,none,
+23378645416,curl/curl,88098614,2026-03-21T11:25:30Z,200,1,autotools & cmake,build,job_name,cmake
+23378004578,python/cpython,137471957,2026-03-21T10:48:17Z,200,1,aarch64-unknown-linux-gnu/gcc,other,none,
+23348749435,curl/curl,113382645,2026-03-20T15:00:50Z,200,1,misc checks,lint,job_name,checks
+23339953213,systemd/systemd,174332307,2026-03-20T11:01:36Z,200,2,"build (GCC, ubuntu-24.04-s390x)",infrastructure,annotation,self-hosted runner
+23336347714,systemd/systemd,174332308,2026-03-20T09:13:56Z,200,1,"build (clang, 18, lld, ubuntu-24.04-s390x)",infrastructure,annotation,self-hosted runner
+23324113475,hashicorp/terraform,138445617,2026-03-20T00:48:19Z,200,1,Check Changelog Entry,lint,annotation,changelog
+23291749357,bitcoin/bitcoin,66331447,2026-03-19T11:01:04Z,200,1,macOS native,other,none,
+23102055637,strapi/strapi,118142211,2026-03-15T03:00:29Z,200,0,,infrastructure,no_jobs_started,
+23011049091,numpy/numpy,67311712,2026-03-12T15:55:00Z,200,1,macOS x86-64 conda (3.12),dependency,job_name,conda
+23011049116,numpy/numpy,66948014,2026-03-12T15:55:00Z,200,2,smoke_test (3.14t),test,job_name,smoke
+23010204390,numpy/numpy,14074893,2026-03-12T15:36:32Z,200,6,Build wheel cp312-manylinux_x86_64-,test,annotation,test_command
+22999465445,tailwindlabs/tailwindcss,45824905,2026-03-12T11:21:03Z,200,1,Windows,other,none,
+22875676676,duckdb/duckdb,241572578,2026-03-09T21:29:47Z,200,2,BWC Test (DuckDB v1.2.0),test,job_name,Test
+22833075310,helm/helm,116594022,2026-03-09T00:10:34Z,200,1,govulncheck,lint,job_name,vulncheck
+22727537102,tensorflow/tensorflow,17982076,2026-03-05T16:35:50Z,200,1,Scorecards analysis,timeout,conclusion,cancelled
+22664976486,numpy/numpy,66948013,2026-03-04T10:17:34Z,200,2,Test Linux (nightly OpenBLAS),test,job_name,Test
+22664976507,numpy/numpy,168847527,2026-03-04T10:17:34Z,200,2,GCC,other,none,
+22664976442,numpy/numpy,66948015,2026-03-04T10:17:34Z,200,1,baseline_only,other,none,
+22527051538,docker/cli,15373816,2026-02-28T19:04:28Z,200,1,ctn,build,annotation,buildx
+22457155578,actions/setup-node,43571586,2026-02-26T19:10:33Z,200,3,Basic validation / build (macos-latest),test,job_name,validat
+22449713249,facebook/react,103880092,2026-02-26T15:51:10Z,200,1,Run eslint,lint,job_name,eslint
+22413237434,facebook/react,144504025,2026-02-25T19:49:34Z,200,5,ESLint v7,lint,job_name,ESLint
+22329305543,facebook/react,106946368,2026-02-23T23:26:31Z,200,1,"yarn build and lint (6, experimental)",lint,job_name,lint
+22316518615,hashicorp/terraform,23102955,2026-02-23T17:06:45Z,200,2,Unit Tests,test,job_name,Unit
+22145169633,hashicorp/terraform,16773206,2026-02-18T15:06:02Z,404,0,,,unavailable,
+22141780158,facebook/react,103956433,2026-02-18T13:31:28Z,404,0,,,unavailable,
+21933375675,actions/setup-python,4274181,2026-02-12T04:18:28Z,404,0,,,unavailable,
+21607306062,duckdb/duckdb,60811437,2026-02-02T21:26:59Z,404,0,,,unavailable,
+21606906821,facebook/react,103956432,2026-02-02T21:10:13Z,404,0,,,unavailable,
+21605642503,facebook/react,103880090,2026-02-02T20:17:17Z,404,0,,,unavailable,
+21527152507,rust-lang/rust,148453141,2026-01-30T18:57:08Z,404,0,,,unavailable,
+21482752799,tailwindlabs/tailwindcss,13027961,2026-01-29T14:49:34Z,404,0,,,unavailable,
+21472872679,actions/cache,2505148,2026-01-29T09:31:47Z,404,0,,,unavailable,
+21363211712,django/django,4693886,2026-01-26T15:25:50Z,404,0,,,unavailable,
+21245300508,numpy/numpy,142112472,2026-01-22T10:39:07Z,404,0,,,unavailable,
+20950364947,strapi/strapi,149592713,2026-01-13T08:46:49Z,404,0,,,unavailable,
+20862299387,helm/helm,81644392,2026-01-09T18:55:47Z,404,0,,,unavailable,
+20750910174,tailwindlabs/tailwindcss,12914688,2026-01-06T14:12:52Z,404,0,,,unavailable,
+20171042178,actions/upload-artifact,10706194,2025-12-12T15:11:10Z,404,0,,,unavailable,
+20169813794,actions/cache,10763868,2025-12-12T14:26:30Z,404,0,,,unavailable,
+20169813638,actions/cache,33011,2025-12-12T14:26:29Z,404,0,,,unavailable,
+20161625588,actions/upload-artifact,561888,2025-12-12T09:00:29Z,404,0,,,unavailable,
+20161515292,actions/upload-artifact,2171506,2025-12-12T08:55:59Z,404,0,,,unavailable,
+20151997887,strapi/strapi,32767176,2025-12-12T00:29:30Z,404,0,,,unavailable,
+19866925716,docker/cli,11960887,2025-12-02T17:04:05Z,404,0,,,unavailable,
+19856544954,strapi/strapi,53947194,2025-12-02T11:10:17Z,404,0,,,unavailable,
+19442956802,facebook/react,103880096,2025-11-17T20:05:56Z,404,0,,,unavailable,
+24601941882,denoland/deno,254549617,2026-04-18T09:39:49Z,200,2,test node_compat release windows-x86_64,test,job_name,test
+24599070654,systemd/systemd,3936677,2026-04-18T06:41:50Z,200,4,"ci (ubuntu, noble, ubuntu-24.04, 0, -Og, 0, 0, 0, 0)",other,none,
+24597939602,tensorflow/tensorflow,248743471,2026-04-18T05:32:07Z,200,1,build-linux-x86-cpu / build-and-test,infrastructure,annotation,custom container implementation failed
+24568721394,strapi/strapi,39957485,2026-04-17T13:53:47Z,200,0,,infrastructure,no_jobs_started,
+24561348935,duckdb/duckdb,14913383,2026-04-17T10:50:26Z,200,2,prepare,dependency,job_name,prepare
+24548920837,flutter/flutter,36669197,2026-04-17T05:13:25Z,200,1,coverage,test,job_name,coverage
+24539112328,microsoft/vscode,172517798,2026-04-16T23:21:20Z,200,1,Windows,infrastructure,annotation,self-hosted runner
+24511259011,strapi/strapi,19537185,2026-04-16T12:52:13Z,200,1,check-pr-status,lint,annotation,The PR must
+24501084458,home-assistant/core,1777664,2026-04-16T08:49:40Z,200,1,Run tests Python 3.14.2 (6),test,annotation,test_record_stream_audio
+24500392981,curl/curl,97710324,2026-04-16T08:33:21Z,200,1,"mingw, CM ucrt-x86_64 schannel U torture 1",test,job_name,torture
+24487570665,microsoft/vscode,254760557,2026-04-16T01:45:54Z,200,1,Component Fixture Tests,test,job_name,Test
+24486435823,duckdb/duckdb,89573949,2026-04-16T01:05:04Z,200,0,,other,no_failed_job,
+24486434270,duckdb/duckdb,61151043,2026-04-16T01:05:01Z,200,4,Regression Tests between safe and unsafe builds,test,annotation,Regression
+24469627838,microsoft/vscode,4196599,2026-04-15T17:51:07Z,200,1,Compile & Hygiene,infrastructure,annotation,The hosted runner
+24447251004,strapi/strapi,2959688,2026-04-15T09:34:52Z,200,4,[EE] e2e (browser: chromium) (shard: 2/4),test,job_name,e2e
+24438723431,curl/curl,214388298,2026-04-15T05:51:00Z,200,1,linkcheck,lint,job_name,linkcheck
+24435689788,opencv/opencv,212509883,2026-04-15T04:01:05Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+24434503539,home-assistant/core,8538855,2026-04-15T03:14:12Z,200,1,Publish meta container for docker.io/homeassistant,build,job_name,Publish
+24429541598,facebook/react,94341022,2026-04-15T00:15:10Z,200,3,Run DevTools tests for versions (17.0),test,job_name,test
+24424289098,curl/curl,804123,2026-04-14T21:39:58Z,200,1,CM clang OpenSSL torture 3,test,job_name,torture
+24407733137,prometheus/prometheus,34174364,2026-04-14T15:26:25Z,200,12,golangci-lint,build,annotation,redeclared in this block
+24406342491,curl/curl,97588317,2026-04-14T14:59:26Z,200,1,"NetBSD, CM clang openssl x86_64",infrastructure,annotation,The process '/usr/bin/ssh' failed
+24405811947,curl/curl,100562364,2026-04-14T14:49:20Z,200,1,CM openssl4,other,none,
+24404204520,curl/curl,34788117,2026-04-14T14:18:31Z,200,1,AM IntelC openssl,other,none,
+24373679426,rust-lang/rust,817415,2026-04-14T00:12:13Z,200,4,PR - aarch64-gnu-llvm-21-2,infrastructure,annotation,The hosted runner
+24352354341,prometheus/prometheus,176196490,2026-04-13T15:39:14Z,200,1,check,lint,job_name,check
+24320655681,microsoft/vscode,244367662,2026-04-13T00:51:00Z,200,0,,infrastructure,no_jobs_started,
+24317689749,python/cpython,6676,2026-04-12T22:15:06Z,200,2,macOS (free-threading) / build and test (macos-26),test,job_name,test
+24206039519,microsoft/vscode,258342321,2026-04-09T18:14:27Z,200,3,chat-lib tests (windows-latest),build,annotation,Cannot find module
+24182350480,helm/helm,50018658,2026-04-09T09:14:09Z,200,1,canary-release,build,job_name,release
+24156665530,flutter/flutter,257103151,2026-04-08T20:20:14Z,200,0,,infrastructure,no_jobs_started,
+24078678269,home-assistant/core,8953128,2026-04-07T11:19:52Z,200,4,Build wheels cp314 for amd64,build,job_name,Build
+24076695798,helm/helm,50024049,2026-04-07T10:26:47Z,200,1,build,build,job_name,build
+24070863213,duckdb/duckdb,155859120,2026-04-07T07:59:21Z,200,4,"Rust-based Extensions / Build / Linux (linux_amd64, ubuntu-24.04, x64-linux-release, x64-linux-release, true, false)",build,job_name,Build
+24057770578,systemd/systemd,130447919,2026-04-07T00:16:57Z,200,1,coverage,test,job_name,coverage
+24046517919,strapi/strapi,72292849,2026-04-06T19:09:26Z,200,1,commitlint,lint,job_name,commitlint
+23976877788,python/cpython,80381540,2026-04-04T10:16:26Z,200,1,x86_64-apple-darwin/clang (Debug),infrastructure,annotation,The hosted runner
+23965343616,pallets/flask,1367898,2026-04-03T22:59:40Z,200,11,3.13,test,job_name,3.13
+23962112397,scikit-learn/scikit-learn,176496170,2026-04-03T21:02:41Z,200,1,Check all job statuses,other,aggregator_only,
+23941775643,opencv/opencv,26504002,2026-04-03T09:37:00Z,200,2,"Windows / Windows (x64, base, 4.x)",test,annotation,Testing FAIL
+23917508824,numpy/numpy,66948016,2026-04-02T19:12:20Z,200,2,"MSVC, x86_64, fast, openblas32",other,none,
+23916701876,docker/cli,92398885,2026-04-02T18:53:03Z,200,1,check-changelog,lint,annotation,Changelog
+23883944266,scikit-learn/scikit-learn,1878380,2026-04-02T04:32:20Z,200,1,Build wheel for cp314-win_amd64-,build,job_name,Build
+23866142432,duckdb/duckdb,22088527,2026-04-01T19:11:33Z,200,1,Tidy Check,lint,job_name,Tidy
+23797532205,denoland/deno,2970,2026-03-31T12:34:41Z,200,2,test node_compat release windows-x86_64,test,job_name,test
+23788520214,duckdb/duckdb,14913382,2026-03-31T08:43:27Z,200,1,MinGW (64 Bit),other,none,
+23744747880,duckdb/duckdb,16764607,2026-03-30T12:29:50Z,200,4,Regression Test Join Order Plan Cost,test,job_name,Regression
+23744747846,duckdb/duckdb,14913380,2026-03-30T12:29:50Z,200,4,Linux CLI (arm64-musl),other,none,
+23588932005,systemd/systemd,1523793,2026-03-26T10:14:13Z,200,3,"Fuzzing (memory, x86_64)",test,job_name,Fuzz
+23504569837,tensorflow/tensorflow,10066984,2026-03-24T17:57:41Z,200,1,PyLint,lint,job_name,PyLint
+23426130693,actions/runner,188491372,2026-03-23T07:27:22Z,200,1,npm-audit,lint,job_name,audit
+23421837809,tensorflow/tensorflow,73991497,2026-03-23T04:44:38Z,200,0,,infrastructure,no_jobs_started,
+23394896510,django/django,21767459,2026-03-22T03:34:51Z,200,1,Byte-compiled Django with no source files (only .pyc files),build,job_name,compile
+23392119060,rust-lang/rust,60578591,2026-03-22T00:30:11Z,200,1,amend PR,other,none,
+23378296007,curl/curl,35145584,2026-03-21T11:05:06Z,200,1,AM in-tree & maketgz,other,none,
+23378296000,curl/curl,88098614,2026-03-21T11:05:06Z,200,1,autotools & cmake,build,job_name,cmake
+23336347706,systemd/systemd,174332307,2026-03-20T09:13:56Z,200,4,"build (CLANG, ubuntu-24.04-s390x)",infrastructure,annotation,self-hosted runner
+23312340964,tensorflow/tensorflow,14324835,2026-03-19T19:10:15Z,200,1,create-issue-on-pr-rollback,other,none,
+23261953500,bitcoin/bitcoin,66331447,2026-03-18T18:59:39Z,200,1,"Windows native, VS",other,none,
+23240011396,curl/curl,113382645,2026-03-18T10:22:46Z,200,1,"spellcheck, linters, REUSE",lint,job_name,spell
+23214026502,docker/cli,13745641,2026-03-17T20:05:05Z,200,1,"tests (connhelper-ssh, debian, rc)",test,job_name,test
+23055058363,elastic/elasticsearch,146525436,2026-03-13T14:18:35Z,200,1,docs-preview / vale,infrastructure,annotation,error occurred trying to start process
+23016686680,hashicorp/terraform,138445617,2026-03-12T18:04:21Z,200,1,Check Changelog Entry,lint,annotation,changelog
+23012709484,facebook/react,109747447,2026-03-12T16:32:26Z,200,1,"Publish to Canary channel / Publish prelease (stable) a74302c02d220e3663fcad5836cb90607fc2d006 @canary,next",build,job_name,Publish
+23010204402,numpy/numpy,66948014,2026-03-12T15:36:32Z,200,2,smoke_test (3.12),test,job_name,smoke
+22986318421,actions/setup-python,150707913,2026-03-12T04:15:20Z,200,15,"check-latest (windows-latest, 3.13t)",lint,job_name,check
+22970907519,tailwindlabs/tailwindcss,45824905,2026-03-11T19:35:47Z,200,1,Windows,other,none,
+22870957285,numpy/numpy,67311712,2026-03-09T19:27:52Z,200,1,Accelerate - macos_x86_64 - 3.14t,other,none,
+22862726577,duckdb/duckdb,241572578,2026-03-09T16:09:19Z,200,3,BWC Test (DuckDB v1.2.2),test,job_name,Test
+22854198686,duckdb/duckdb,48681891,2026-03-09T12:48:55Z,200,1,"Test Apple Platforms (macOS, false)",test,job_name,Test
+22846970110,duckdb/duckdb,22052453,2026-03-09T09:30:58Z,200,2,Julia 1,other,none,
+22810142505,helm/helm,116594022,2026-03-08T00:10:14Z,200,1,govulncheck,lint,job_name,vulncheck
+22702878702,numpy/numpy,14074893,2026-03-05T04:51:10Z,200,1,Build wheel cp312-win_amd64-,build,job_name,Build
+22534602110,strapi/strapi,118142211,2026-03-01T03:00:12Z,200,0,,infrastructure,no_jobs_started,
+22369055573,facebook/react,144504025,2026-02-24T20:36:36Z,200,5,ESLint v6,lint,job_name,ESLint
+22318801271,actions/setup-node,43571586,2026-02-23T18:11:09Z,200,3,Basic validation / build (ubuntu-latest),test,job_name,validat
+22316083914,facebook/react,106946368,2026-02-23T16:55:00Z,200,1,"yarn build and lint (7, stable)",lint,job_name,lint
+22138642697,hashicorp/terraform,16773206,2026-02-18T11:53:19Z,404,0,,,unavailable,
+22106406291,facebook/react,103956433,2026-02-17T16:21:24Z,404,0,,,unavailable,
+22103344433,hashicorp/terraform,23102955,2026-02-17T14:55:59Z,404,0,,,unavailable,
+21947871448,docker/cli,15373816,2026-02-12T13:08:01Z,404,0,,,unavailable,
+21606422294,duckdb/duckdb,60811437,2026-02-02T20:50:19Z,404,0,,,unavailable,
+21605648960,facebook/react,103956432,2026-02-02T20:17:34Z,404,0,,,unavailable,
+21605648970,facebook/react,103880092,2026-02-02T20:17:34Z,404,0,,,unavailable,
+21481631630,tailwindlabs/tailwindcss,13027961,2026-01-29T14:16:35Z,404,0,,,unavailable,
+21472759015,actions/cache,2505148,2026-01-29T09:28:03Z,404,0,,,unavailable,
+21196664904,actions/setup-python,4274181,2026-01-21T03:57:16Z,404,0,,,unavailable,
+20997709215,numpy/numpy,66948015,2026-01-14T14:29:21Z,404,0,,,unavailable,
+20997709226,numpy/numpy,168847527,2026-01-14T14:29:21Z,404,0,,,unavailable,
+20997709251,numpy/numpy,66948013,2026-01-14T14:29:21Z,404,0,,,unavailable,
+20856030257,helm/helm,81644392,2026-01-09T15:02:40Z,404,0,,,unavailable,
+20804203769,rust-lang/rust,148453141,2026-01-08T03:12:39Z,404,0,,,unavailable,
+20750780188,tailwindlabs/tailwindcss,12914688,2026-01-06T14:08:10Z,404,0,,,unavailable,
+20169489106,actions/cache,33011,2025-12-12T14:15:10Z,404,0,,,unavailable,
+20169489366,actions/cache,10763868,2025-12-12T14:15:10Z,404,0,,,unavailable,
+20161515304,actions/upload-artifact,561888,2025-12-12T08:55:59Z,404,0,,,unavailable,
+20161502146,actions/upload-artifact,10706194,2025-12-12T08:55:24Z,404,0,,,unavailable,
+20161502139,actions/upload-artifact,2171506,2025-12-12T08:55:24Z,404,0,,,unavailable,
+20146367645,facebook/react,103880090,2025-12-11T20:24:27Z,404,0,,,unavailable,
+20117793151,strapi/strapi,32767176,2025-12-11T00:29:42Z,404,0,,,unavailable,
+20102278517,strapi/strapi,149592713,2025-12-10T14:36:16Z,404,0,,,unavailable,
+19855941951,strapi/strapi,53947194,2025-12-02T10:48:09Z,404,0,,,unavailable,
+19437634423,docker/cli,11960887,2025-11-17T16:55:51Z,404,0,,,unavailable,
+24600593489,denoland/deno,254549617,2026-04-18T08:15:49Z,200,2,build debug macos-x86_64,infrastructure,annotation,ENOTFOUND
+24595250938,tensorflow/tensorflow,248743471,2026-04-18T02:50:20Z,200,1,build-linux-x86-cpu / build-and-test,infrastructure,annotation,custom container implementation failed
+24580561940,systemd/systemd,3936677,2026-04-17T18:27:39Z,200,4,"ci (fedora, 43, ubuntu-24.04, address,undefined, 1, -Og, 0, 0, 0, 0)",other,none,
+24559123289,strapi/strapi,39957485,2026-04-17T09:54:01Z,200,0,,infrastructure,no_jobs_started,
+24555096276,duckdb/duckdb,14913383,2026-04-17T08:14:23Z,200,10,Linux Release Tests,test,annotation,test_slow
+24548733039,flutter/flutter,36669197,2026-04-17T05:06:48Z,200,1,coverage,test,job_name,coverage
+24511257814,strapi/strapi,19537185,2026-04-16T12:52:12Z,200,1,check-pr-status,lint,annotation,The PR must
+24479907013,home-assistant/core,1777664,2026-04-15T21:42:36Z,200,1,Run tests Python 3.14.2 (2),test,job_name,test
+24452766013,microsoft/vscode,4196599,2026-04-15T11:47:53Z,200,1,Compile & Hygiene,build,job_name,Compile
+24443999734,strapi/strapi,2959688,2026-04-15T08:18:37Z,200,2,unit_front (node: 20),test,job_name,unit
+24443887400,curl/curl,97710324,2026-04-15T08:15:58Z,200,1,"mingw, CM ucrt-x86_64 schannel U torture 2",test,job_name,torture
+24430920134,duckdb/duckdb,89573949,2026-04-15T01:03:54Z,200,0,,other,no_failed_job,
+24430918804,duckdb/duckdb,61151043,2026-04-15T01:03:51Z,200,6,Release Assertions,test,annotation,Wrong result in query
+24424587303,microsoft/vscode,254760557,2026-04-14T21:47:58Z,200,1,Component Fixture Tests,test,job_name,Test
+24423948744,curl/curl,804123,2026-04-14T21:31:08Z,200,2,CM clang OpenSSL torture 3,test,job_name,torture
+24406978078,prometheus/prometheus,34174364,2026-04-14T15:11:41Z,200,21,Go tests on Windows,build,annotation,redeclared in this block
+24405811910,curl/curl,97588317,2026-04-14T14:49:20Z,200,1,"NetBSD, CM clang openssl x86_64",infrastructure,annotation,The process '/usr/bin/ssh' failed
+24405769843,curl/curl,100562364,2026-04-14T14:48:31Z,200,2,CM gnutls,other,none,
+24404045974,curl/curl,34788117,2026-04-14T14:15:26Z,200,1,CM boringssl,other,none,
+24383268089,curl/curl,214388298,2026-04-14T05:50:45Z,200,1,linkcheck,lint,job_name,linkcheck
+24380259787,opencv/opencv,212509883,2026-04-14T04:01:11Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+24373750663,facebook/react,94341022,2026-04-14T00:14:34Z,200,3,Run DevTools tests for versions (17.0),test,job_name,test
+24340376672,prometheus/prometheus,176196490,2026-04-13T11:14:15Z,200,1,check,lint,job_name,check
+24320640897,microsoft/vscode,244367662,2026-04-13T00:50:16Z,200,0,,infrastructure,no_jobs_started,
+24316533808,python/cpython,6676,2026-04-12T21:12:22Z,200,1,Emscripten / build and test,test,job_name,test
+24313146169,microsoft/vscode,172517798,2026-04-12T18:14:02Z,200,1,Windows,infrastructure,annotation,self-hosted runner
+24273349130,home-assistant/core,8538855,2026-04-11T03:11:24Z,200,1,Publish meta container for docker.io/homeassistant,build,job_name,Publish
+24205480565,microsoft/vscode,258342321,2026-04-09T18:01:44Z,200,3,chat-lib tests (windows-latest),build,annotation,Cannot find module
+24157729916,rust-lang/rust,817415,2026-04-08T20:43:52Z,200,8,PR - pr-check-2,lint,job_name,check
+24155795114,helm/helm,50018658,2026-04-08T20:01:00Z,200,1,canary-release,build,job_name,release
+24155590045,flutter/flutter,257103151,2026-04-08T19:56:34Z,200,0,,infrastructure,no_jobs_started,
+24077453003,home-assistant/core,8953128,2026-04-07T10:47:07Z,200,3,Build Core wheels cp314 for amd64 (musllinux_1_2),build,job_name,Build
+23970580775,python/cpython,80381540,2026-04-04T03:42:17Z,200,1,x86_64-apple-darwin/clang (Release),infrastructure,annotation,The hosted runner
+23902818122,docker/cli,92398885,2026-04-02T13:28:52Z,200,1,check-changelog,lint,annotation,label
+23892494872,numpy/numpy,66948016,2026-04-02T08:54:44Z,200,2,"MSVC, x86_64, fast, openblas32",other,none,
+23846466457,duckdb/duckdb,22088527,2026-04-01T11:32:24Z,200,1,Format Check,lint,job_name,Format
+23793947845,duckdb/duckdb,155859120,2026-03-31T11:01:38Z,200,1,"Main Extensions / Build / DuckDB-Wasm (wasm_eh, wasm32-emscripten, x64-linux, false, false)",infrastructure,annotation,unable to access 'https://
+23749322761,duckdb/duckdb,14913382,2026-03-30T14:13:11Z,200,1,Windows (64 Bit),other,none,
+23748476329,denoland/deno,2970,2026-03-30T13:55:31Z,200,2,test node_compat release windows-x86_64,test,job_name,test
+23743739718,duckdb/duckdb,14913380,2026-03-30T12:03:23Z,200,1,Symbol Leakage,other,none,
+23728099323,scikit-learn/scikit-learn,1878380,2026-03-30T04:35:09Z,200,1,Build wheel for cp312-win_arm64-,build,job_name,Build
+23713394447,opencv/opencv,26504002,2026-03-29T16:17:17Z,200,7,"Linux / Ubuntu (22.04, 4.x)",test,annotation,Testing FAIL
+23586612007,systemd/systemd,1523793,2026-03-26T09:18:16Z,200,3,"Fuzzing (undefined, x86_64)",test,job_name,Fuzz
+23523475451,scikit-learn/scikit-learn,176496170,2026-03-25T03:28:19Z,200,2,Linux pylatest_pip_openblas_pandas,test,job_name,test
+23466578685,systemd/systemd,130447919,2026-03-24T00:12:16Z,200,1,coverage,test,job_name,coverage
+23353925401,tensorflow/tensorflow,10066984,2026-03-20T17:08:16Z,200,1,PyLint,lint,job_name,PyLint
+23301233375,duckdb/duckdb,16764607,2026-03-19T14:58:33Z,200,4,Regression test binary size,test,job_name,Regression
+23248322988,tensorflow/tensorflow,14324835,2026-03-18T13:57:32Z,200,1,create-issue-on-pr-rollback,other,none,
+23202474958,bitcoin/bitcoin,66331447,2026-03-17T15:35:46Z,200,1,macOS native,other,none,
+23154962232,docker/cli,13745641,2026-03-16T16:41:10Z,200,2,"tests (local, alpine, 29)",test,job_name,test
+23132629737,actions/runner,188491372,2026-03-16T07:29:35Z,200,1,npm-audit,lint,job_name,audit
+23128506743,tensorflow/tensorflow,73991497,2026-03-16T04:53:20Z,200,0,,infrastructure,no_jobs_started,
+23127006556,django/django,21767459,2026-03-16T03:44:26Z,200,1,Byte-compiled Django with no source files (only .pyc files),build,job_name,compile
+22973431437,hashicorp/terraform,138445617,2026-03-11T20:39:57Z,200,1,Check Changelog Entry,lint,annotation,changelog
+22963147703,facebook/react,109747447,2026-03-11T16:28:48Z,200,1,"Publish to Canary channel / Publish prelease (stable) 7b5b561bd2dda205ed8f397864379003b707d4ae @canary,next",build,job_name,Publish
+22861894296,duckdb/duckdb,241572578,2026-03-09T15:50:19Z,200,1,BWC Test (DuckDB v1.1.0),test,job_name,Test
+22832283593,pallets/flask,1367898,2026-03-08T23:24:19Z,200,1,Development Versions,test,job_name,Development Versions
+22804451253,numpy/numpy,66948014,2026-03-07T18:13:50Z,200,1,armhf_test,test,job_name,test
+22787281946,helm/helm,116594022,2026-03-07T00:10:28Z,200,1,govulncheck,lint,job_name,vulncheck
+22768745986,duckdb/duckdb,22052453,2026-03-06T14:55:59Z,200,2,Julia 1.10,other,none,
+22727736554,elastic/elasticsearch,146525436,2026-03-05T17:02:25Z,200,1,docs-preview / match,timeout,conclusion,cancelled
+22671093743,strapi/strapi,72292849,2026-03-04T13:19:11Z,200,1,commitlint,lint,job_name,commitlint
+22664976524,numpy/numpy,14074893,2026-03-04T10:17:34Z,200,8,Build wheel cp312-manylinux_x86_64-,test,annotation,test_command
+22578385379,duckdb/duckdb,48681891,2026-03-02T13:35:57Z,200,1,"Test Apple Platforms (macOS, false)",test,job_name,Test
+22522975809,helm/helm,50024049,2026-02-28T14:52:14Z,200,1,build,build,job_name,build
+22357949637,facebook/react,144504025,2026-02-24T15:36:42Z,200,5,ESLint v8,lint,job_name,ESLint
+22193661343,actions/setup-node,43571586,2026-02-19T17:58:18Z,404,0,,,unavailable,
+22190799675,facebook/react,106946368,2026-02-19T16:37:45Z,404,0,,,unavailable,
+22136296727,hashicorp/terraform,16773206,2026-02-18T10:37:34Z,404,0,,,unavailable,
+22103342862,hashicorp/terraform,23102955,2026-02-17T14:55:56Z,404,0,,,unavailable,
+22028635635,strapi/strapi,118142211,2026-02-15T03:00:14Z,404,0,,,unavailable,
+21836081716,docker/cli,15373816,2026-02-09T18:17:37Z,404,0,,,unavailable,
+21738476619,actions/setup-python,150707913,2026-02-06T04:15:38Z,404,0,,,unavailable,
+21608239146,facebook/react,103956433,2026-02-02T22:07:25Z,404,0,,,unavailable,
+21605642526,facebook/react,103880092,2026-02-02T20:17:17Z,404,0,,,unavailable,
+21605642515,facebook/react,103956432,2026-02-02T20:17:17Z,404,0,,,unavailable,
+21324025575,rust-lang/rust,60578591,2026-01-25T00:25:44Z,404,0,,,unavailable,
+21066635693,actions/cache,2505148,2026-01-16T12:28:22Z,404,0,,,unavailable,
+20939203725,numpy/numpy,67311712,2026-01-12T23:53:57Z,404,0,,,unavailable,
+20800531974,rust-lang/rust,148453141,2026-01-07T23:58:44Z,404,0,,,unavailable,
+20782105509,helm/helm,81644392,2026-01-07T12:51:52Z,404,0,,,unavailable,
+20753398971,tailwindlabs/tailwindcss,13027961,2026-01-06T15:40:58Z,404,0,,,unavailable,
+20749996232,tailwindlabs/tailwindcss,12914688,2026-01-06T13:38:09Z,404,0,,,unavailable,
+20161502180,actions/upload-artifact,561888,2025-12-12T08:55:24Z,404,0,,,unavailable,
+20161446473,actions/upload-artifact,10706194,2025-12-12T08:53:06Z,404,0,,,unavailable,
+20161446465,actions/upload-artifact,2171506,2025-12-12T08:53:06Z,404,0,,,unavailable,
+20145098898,facebook/react,103880090,2025-12-11T19:35:06Z,404,0,,,unavailable,
+20142738133,actions/cache,10763868,2025-12-11T18:05:45Z,404,0,,,unavailable,
+20135855915,actions/cache,33011,2025-12-11T14:07:53Z,404,0,,,unavailable,
+20102225534,strapi/strapi,149592713,2025-12-10T14:34:30Z,404,0,,,unavailable,
+20083062215,strapi/strapi,32767176,2025-12-10T00:29:51Z,404,0,,,unavailable,
+19855590476,strapi/strapi,53947194,2025-12-02T10:35:10Z,404,0,,,unavailable,
+24599759543,denoland/deno,254549617,2026-04-18T07:24:10Z,200,2,test node_compat release windows-x86_64,test,job_name,test
+24591829652,tensorflow/tensorflow,248743471,2026-04-17T23:57:13Z,200,1,build-linux-x86-cpu / build-and-test,infrastructure,annotation,custom container implementation failed
+24578004166,systemd/systemd,3936677,2026-04-17T17:25:21Z,200,3,"ci (debian, testing, ubuntu-24.04, 0, -Og, 0, 0, 0, 1)",test,job_name,test
+24557702138,strapi/strapi,39957485,2026-04-17T09:19:32Z,200,0,,infrastructure,no_jobs_started,
+24553718374,duckdb/duckdb,14913383,2026-04-17T07:38:03Z,200,2,prepare,dependency,job_name,prepare
+24545555072,flutter/flutter,36669197,2026-04-17T03:05:11Z,200,1,coverage,test,job_name,coverage
+24511246263,strapi/strapi,19537185,2026-04-16T12:51:57Z,200,1,check-pr-status,lint,annotation,The PR must
+24468370488,home-assistant/core,1777664,2026-04-15T17:22:50Z,200,1,Run tests Python 3.14.2 (7),test,annotation,test_announce
+24428948976,microsoft/vscode,4196599,2026-04-14T23:56:06Z,200,1,Compile & Hygiene,build,job_name,Compile
+24424289078,curl/curl,97710324,2026-04-14T21:39:58Z,200,1,"mingw, CM ucrt-x86_64 schannel U torture 1",test,job_name,torture
+24416708256,microsoft/vscode,254760557,2026-04-14T18:42:45Z,200,1,Component Fixture Tests,test,job_name,Test
+24411923820,curl/curl,804123,2026-04-14T16:54:49Z,200,2,CM clang OpenSSL torture 3,test,job_name,torture
+24406311137,prometheus/prometheus,34174364,2026-04-14T14:58:51Z,200,21,Go tests on Windows,build,annotation,redeclared in this block
+24405769795,curl/curl,97588317,2026-04-14T14:48:31Z,200,1,"NetBSD, CM clang openssl x86_64",infrastructure,annotation,The process '/usr/bin/ssh' failed
+24393307292,curl/curl,34788117,2026-04-14T10:10:16Z,200,2,CM openssl -O3 libssh valgrind 1,test,job_name,valgrind
+24390515233,curl/curl,100562364,2026-04-14T09:04:24Z,200,1,CM wolfssl,other,none,
+24375229891,duckdb/duckdb,89573949,2026-04-14T01:03:52Z,200,1,extensions / Checks extension entries,lint,job_name,Checks
+24375228530,duckdb/duckdb,61151043,2026-04-14T01:03:50Z,200,4,Release Assertions OSX Storage,test,annotation,Wrong result in query
+24332840624,prometheus/prometheus,176196490,2026-04-13T08:11:54Z,200,1,check,lint,job_name,check
+24328138673,curl/curl,214388298,2026-04-13T06:00:07Z,200,1,linkcheck,lint,job_name,linkcheck
+24325146837,opencv/opencv,212509883,2026-04-13T04:05:50Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+24320119439,microsoft/vscode,244367662,2026-04-13T00:26:06Z,200,0,,infrastructure,no_jobs_started,
+24319811519,facebook/react,94341022,2026-04-13T00:11:39Z,200,3,Run DevTools tests for versions (18.0),test,job_name,test
+24313484430,python/cpython,6676,2026-04-12T18:31:28Z,200,2,macOS (free-threading) / build and test (macos-26),test,job_name,test
+24238836586,microsoft/vscode,172517798,2026-04-10T10:35:45Z,200,1,Windows,infrastructure,annotation,self-hosted runner
+24235193033,strapi/strapi,2959688,2026-04-10T09:00:19Z,200,2,unit_front (node: 20),test,job_name,unit
+24155583826,flutter/flutter,257103151,2026-04-08T19:56:25Z,200,0,,infrastructure,no_jobs_started,
+24083822725,rust-lang/rust,817415,2026-04-07T13:26:19Z,200,8,PR - aarch64-gnu-llvm-21-1,other,none,
+24076452920,home-assistant/core,8953128,2026-04-07T10:20:26Z,200,3,Build Core wheels cp314 for aarch64 (musllinux_1_2),build,job_name,Build
+24062437380,home-assistant/core,8538855,2026-04-07T03:13:07Z,200,1,Initialize build,build,job_name,build
+23949966769,helm/helm,50018658,2026-04-03T14:37:07Z,200,1,canary-release,build,job_name,release
+23822179919,docker/cli,92398885,2026-03-31T22:21:47Z,200,1,check-labels,lint,annotation,label
+23793254650,duckdb/duckdb,155859120,2026-03-31T10:43:07Z,200,1,"Main Extensions / Build / DuckDB-Wasm (wasm_eh, wasm32-emscripten, x64-linux, false, false)",build,job_name,Build
+23742342343,duckdb/duckdb,22088527,2026-03-30T11:26:29Z,200,1,Format Check,lint,job_name,Format
+23742292404,denoland/deno,2970,2026-03-30T11:25:12Z,200,3,wpt release linux-x86_64,build,job_name,release
+23663627413,duckdb/duckdb,14913380,2026-03-27T19:22:57Z,200,4,Linux CLI (amd64),test,annotation,Query unexpectedly
+23663627434,duckdb/duckdb,14913382,2026-03-27T19:22:57Z,200,1,Windows (64 Bit),test,annotation,Query unexpectedly
+23631303178,scikit-learn/scikit-learn,1878380,2026-03-27T04:33:15Z,200,1,Build wheel for cp313-win_arm64-,build,job_name,Build
+23587556276,python/cpython,80381540,2026-03-26T09:41:12Z,200,15,i686-pc-windows-msvc/msvc (Release),build,job_name,Release
+23562790263,opencv/opencv,26504002,2026-03-25T20:35:07Z,200,1,Ubuntu2004-x64-OpenVINO / BuildAndTest,test,job_name,Test
+23471614865,scikit-learn/scikit-learn,176496170,2026-03-24T03:25:26Z,200,2,Linux x86-64 pylatest_conda_forge_mkl,test,job_name,test
+23391870271,systemd/systemd,130447919,2026-03-22T00:13:28Z,200,1,coverage,test,job_name,coverage
+23359100822,numpy/numpy,66948016,2026-03-20T19:24:43Z,200,2,"MSVC, x86_64, full, openblas64",other,none,
+23248157588,tensorflow/tensorflow,10066984,2026-03-18T13:53:52Z,200,1,PyLint,lint,job_name,PyLint
+23212994380,duckdb/duckdb,16764607,2026-03-17T19:37:31Z,200,1,Regression Tests,test,job_name,Regression
+23137237827,docker/cli,13745641,2026-03-16T09:40:16Z,200,2,"tests (local, alpine, rc)",test,job_name,test
+23102694649,django/django,21767459,2026-03-15T03:41:54Z,200,1,"PostgreSQL Versions (16, 1)",test,job_name,PostgreS
+23042377679,bitcoin/bitcoin,66331447,2026-03-13T08:22:23Z,200,1,"Windows native, VS",other,none,
+22973326191,hashicorp/terraform,138445617,2026-03-11T20:37:17Z,200,1,Check Changelog Entry,lint,annotation,changelog
+22913104156,facebook/react,109747447,2026-03-10T16:31:32Z,200,1,"Publish to Canary channel / Publish prelease (stable) 4610359651fa10247159e2050f8ec222cb7faa91 @canary,next",build,job_name,Publish
+22842664040,actions/runner,188491372,2026-03-09T07:20:55Z,200,1,npm-audit,lint,job_name,audit
+22838581264,tensorflow/tensorflow,73991497,2026-03-09T04:36:31Z,200,0,,infrastructure,no_jobs_started,
+22832215487,pallets/flask,1367898,2026-03-08T23:20:15Z,200,1,Development Versions,test,job_name,Development Versions
+22742759224,helm/helm,116594022,2026-03-06T00:16:16Z,200,1,govulncheck,lint,job_name,vulncheck
+22717986392,duckdb/duckdb,22052453,2026-03-05T12:30:25Z,200,2,Julia 1,other,none,
+22712500273,tensorflow/tensorflow,14324835,2026-03-05T09:59:24Z,200,1,create-issue-on-pr-rollback,other,none,
+22702878708,numpy/numpy,66948014,2026-03-05T04:51:10Z,200,1,custom_checks,other,none,
+22514471686,numpy/numpy,14074893,2026-02-28T05:40:02Z,200,1,Build wheel cp312-win_arm64-,build,job_name,Build
+22496115961,duckdb/duckdb,48681891,2026-02-27T17:12:17Z,200,1,"Test Apple Platforms (macOS, false)",test,job_name,Test
+22357594060,facebook/react,144504025,2026-02-24T15:28:05Z,200,5,ESLint v8,lint,job_name,ESLint
+22186994785,strapi/strapi,72292849,2026-02-19T14:58:20Z,404,0,,,unavailable,
+21992564539,hashicorp/terraform,23102955,2026-02-13T15:32:01Z,404,0,,,unavailable,
+21908973359,facebook/react,106946368,2026-02-11T14:26:26Z,404,0,,,unavailable,
+21907509036,hashicorp/terraform,16773206,2026-02-11T13:44:16Z,404,0,,,unavailable,
+21893330572,helm/helm,50024049,2026-02-11T05:00:00Z,404,0,,,unavailable,
+21712042578,docker/cli,15373816,2026-02-05T12:47:13Z,404,0,,,unavailable,
+21616737245,actions/setup-python,150707913,2026-02-03T04:15:47Z,404,0,,,unavailable,
+21606867997,facebook/react,103956433,2026-02-02T21:08:35Z,404,0,,,unavailable,
+21605441196,facebook/react,103956432,2026-02-02T20:09:21Z,404,0,,,unavailable,
+21555459796,strapi/strapi,118142211,2026-02-01T03:00:19Z,404,0,,,unavailable,
+21065481933,actions/cache,2505148,2026-01-16T11:42:25Z,404,0,,,unavailable,
+20794119655,rust-lang/rust,148453141,2026-01-07T19:35:48Z,404,0,,,unavailable,
+20752774132,tailwindlabs/tailwindcss,13027961,2026-01-06T15:18:58Z,404,0,,,unavailable,
+20749019399,tailwindlabs/tailwindcss,12914688,2026-01-06T12:59:25Z,404,0,,,unavailable,
+20173996125,helm/helm,81644392,2025-12-12T17:00:54Z,404,0,,,unavailable,
+20161446466,actions/upload-artifact,561888,2025-12-12T08:53:06Z,404,0,,,unavailable,
+20160985084,actions/upload-artifact,2171506,2025-12-12T08:32:44Z,404,0,,,unavailable,
+20160985072,actions/upload-artifact,10706194,2025-12-12T08:32:44Z,404,0,,,unavailable,
+20142707311,actions/cache,10763868,2025-12-11T18:04:37Z,404,0,,,unavailable,
+20135824198,actions/cache,33011,2025-12-11T14:06:47Z,404,0,,,unavailable,
+20047546325,strapi/strapi,32767176,2025-12-09T00:29:03Z,404,0,,,unavailable,
+19854214260,strapi/strapi,53947194,2025-12-02T09:47:10Z,404,0,,,unavailable,
+24591607550,tensorflow/tensorflow,248743471,2026-04-17T23:47:59Z,200,1,build-linux-x86-cpu / build-and-test,infrastructure,annotation,custom container implementation failed
+24576711056,systemd/systemd,3936677,2026-04-17T16:53:50Z,200,4,"ci (ubuntu, resolute, ubuntu-24.04, 0, -Og, 0, 0, 0, 0)",other,none,
+24564267579,denoland/deno,254549617,2026-04-17T12:08:16Z,200,2,test node_compat release windows-x86_64,test,job_name,test
+24555238202,strapi/strapi,39957485,2026-04-17T08:17:56Z,200,0,,infrastructure,no_jobs_started,
+24542632555,flutter/flutter,36669197,2026-04-17T01:15:52Z,200,1,coverage,test,job_name,coverage
+24542281828,duckdb/duckdb,14913383,2026-04-17T01:03:44Z,200,4,Tidy Check,lint,job_name,Tidy
+24451770193,strapi/strapi,19537185,2026-04-15T11:23:34Z,200,1,check-pr-status,lint,annotation,The PR must
+24426406330,microsoft/vscode,4196599,2026-04-14T22:36:42Z,200,1,Compile & Hygiene,infrastructure,annotation,The hosted runner
+24412017633,home-assistant/core,1777664,2026-04-14T16:56:56Z,200,6,Check pylint on tests,lint,job_name,Check
+24406342410,curl/curl,804123,2026-04-14T14:59:26Z,200,1,CM clang OpenSSL torture 3,test,job_name,torture
+24406162685,prometheus/prometheus,34174364,2026-04-14T14:56:01Z,200,1,Go tests on Windows,test,job_name,test
+24404204502,curl/curl,97588317,2026-04-14T14:18:31Z,200,1,"NetBSD, CM clang openssl x86_64",infrastructure,annotation,The process '/usr/bin/ssh' failed
+24391371759,curl/curl,34788117,2026-04-14T09:24:39Z,200,1,CM clang-tidy,lint,job_name,tidy
+24385424709,microsoft/vscode,254760557,2026-04-14T06:56:40Z,200,1,Component Fixture Tests,test,job_name,Test
+24375228062,duckdb/duckdb,89573949,2026-04-14T01:03:49Z,200,0,,other,no_failed_job,
+24375226513,duckdb/duckdb,61151043,2026-04-14T01:03:46Z,200,6,Release Assertions OSX Storage,test,annotation,Wrong result in query
+24374152643,curl/curl,100562364,2026-04-14T00:27:39Z,200,2,CM boringssl,other,none,
+24363958157,curl/curl,97710324,2026-04-13T19:59:13Z,200,2,"mingw, CM ucrt-x86_64 schannel U torture 2",test,job_name,torture
+24319789898,microsoft/vscode,244367662,2026-04-13T00:10:45Z,200,0,,infrastructure,no_jobs_started,
+24313340018,python/cpython,6676,2026-04-12T18:23:52Z,200,3,"Windows / Build and test (arm64, switch-case)",test,job_name,test
+24299837819,curl/curl,214388298,2026-04-12T05:47:33Z,200,1,linkcheck,lint,job_name,linkcheck
+24298239885,opencv/opencv,212509883,2026-04-12T04:01:30Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+24294654247,facebook/react,94341022,2026-04-12T00:10:26Z,200,3,Run DevTools tests for versions (17.0),test,job_name,test
+24193132250,strapi/strapi,2959688,2026-04-09T13:35:39Z,200,3,"[CE] API Integration (mysql:latest, package: mysql2}, node: 20, shard: 2/4)",test,job_name,Integration
+24184386872,prometheus/prometheus,176196490,2026-04-09T10:03:10Z,200,1,check,lint,job_name,check
+24155583214,flutter/flutter,257103151,2026-04-08T19:56:25Z,200,0,,infrastructure,no_jobs_started,
+23980753544,rust-lang/rust,817415,2026-04-04T14:22:12Z,200,8,PR - pr-check-1,lint,job_name,check
+23932082442,home-assistant/core,8538855,2026-04-03T03:12:43Z,200,1,Initialize build,build,job_name,build
+23897542407,helm/helm,50018658,2026-04-02T11:10:07Z,200,1,canary-release,build,job_name,release
+23822180006,docker/cli,92398885,2026-03-31T22:21:47Z,200,1,check-labels,lint,annotation,label
+23791400471,duckdb/duckdb,155859120,2026-03-31T09:54:47Z,200,1,"Main Extensions / Build / Linux (linux_amd64, ubuntu-24.04, x64-linux-release, x64-linux-release, true, false)",build,job_name,Build
+23740112558,denoland/deno,2970,2026-03-30T10:27:39Z,200,2,test node_compat release windows-x86_64,test,job_name,test
+23540367283,duckdb/duckdb,22088527,2026-03-25T12:12:40Z,200,1,Format Check,lint,job_name,Format
+23498808136,duckdb/duckdb,14913382,2026-03-24T15:51:18Z,200,1,Windows (64 Bit),test,annotation,"failed, but error message did not match expected error message: <REGEX>:.*(MAXVALUE|Maxvalue) should be passed at most o"
+23498808183,duckdb/duckdb,14913380,2026-03-24T15:51:18Z,200,4,Linux CLI (arm64),test,annotation,"failed, but error message did not match expected error message: <REGEX>:.*(MAXVALUE|Maxvalue) should be passed at most o"
+23475002022,opencv/opencv,26504002,2026-03-24T05:42:28Z,200,1,"Windows / Windows (x64, base, 4.x)",test,annotation,Testing FAIL
+23407074231,python/cpython,80381540,2026-03-22T16:11:41Z,200,1,i686-pc-windows-msvc/msvc (Release),build,job_name,Release
+23371807716,scikit-learn/scikit-learn,1878380,2026-03-21T04:16:21Z,200,2,Build wheel for cp314-win_amd64-,build,job_name,Build
+23370898629,scikit-learn/scikit-learn,176496170,2026-03-21T03:18:45Z,200,2,Linux x86-64 pylatest_conda_forge_mkl,test,job_name,test
+23332896704,home-assistant/core,8953128,2026-03-20T07:15:08Z,200,1,Build wheels cp314 for aarch64,build,job_name,Build
+23242091323,tensorflow/tensorflow,10066984,2026-03-18T11:17:24Z,200,1,PyLint,lint,job_name,PyLint
+23201764644,duckdb/duckdb,16764607,2026-03-17T15:20:47Z,200,1,Regression Tests,test,job_name,Regression
+23079446619,django/django,21767459,2026-03-14T03:30:48Z,200,1,Byte-compiled Django with no source files (only .pyc files),build,job_name,compile
+23055434517,docker/cli,13745641,2026-03-13T14:28:07Z,200,1,"tests (connhelper-ssh, alpine, 29)",test,job_name,test
+22955430240,bitcoin/bitcoin,66331447,2026-03-11T13:39:28Z,200,1,"Windows native, VS",other,none,
+22940210820,hashicorp/terraform,138445617,2026-03-11T06:39:50Z,200,1,Check Changelog Entry,lint,annotation,changelog
+22863677444,facebook/react,109747447,2026-03-09T16:31:10Z,200,1,"Publish to Canary channel / Publish prelease (stable) 4610359651fa10247159e2050f8ec222cb7faa91 @canary,next",build,job_name,Publish
+22832129265,pallets/flask,1367898,2026-03-08T23:15:03Z,200,1,Development Versions,test,job_name,Development Versions
+22695727686,helm/helm,116594022,2026-03-05T00:11:27Z,200,1,govulncheck,lint,job_name,vulncheck
+22664976400,numpy/numpy,66948014,2026-03-04T10:17:34Z,200,2,smoke_test (3.12),test,job_name,smoke
+22664976438,numpy/numpy,66948016,2026-03-04T10:17:34Z,200,5,"Clang-cl, x86-64, fast, openblas32",other,none,
+22565548931,actions/runner,188491372,2026-03-02T07:19:17Z,200,1,npm-audit,lint,job_name,audit
+22496116002,duckdb/duckdb,22052453,2026-02-27T17:12:18Z,200,2,Julia 1.10,other,none,
+22492995671,duckdb/duckdb,48681891,2026-02-27T15:45:10Z,200,1,"Test Apple Platforms (macOS, false)",test,job_name,Test
+22330789416,facebook/react,144504025,2026-02-24T00:18:47Z,200,5,ESLint v7,lint,job_name,ESLint
+22284800466,numpy/numpy,14074893,2026-02-22T20:33:06Z,200,1,Build wheel cp312-win_arm64-,build,job_name,Build
+21986923572,hashicorp/terraform,23102955,2026-02-13T12:30:59Z,404,0,,,unavailable,
+21908687527,strapi/strapi,72292849,2026-02-11T14:18:34Z,404,0,,,unavailable,
+21871356992,facebook/react,106946368,2026-02-10T15:35:06Z,404,0,,,unavailable,
+21719403770,hashicorp/terraform,16773206,2026-02-05T16:21:39Z,404,0,,,unavailable,
+21605399854,facebook/react,103956433,2026-02-02T20:07:47Z,404,0,,,unavailable,
+21603906582,facebook/react,103956432,2026-02-02T19:15:16Z,404,0,,,unavailable,
+21593555285,docker/cli,15373816,2026-02-02T14:15:56Z,404,0,,,unavailable,
+21538519376,actions/setup-python,150707913,2026-01-31T04:11:00Z,404,0,,,unavailable,
+21412463312,helm/helm,50024049,2026-01-27T20:10:29Z,404,0,,,unavailable,
+21065414073,actions/cache,2505148,2026-01-16T11:39:36Z,404,0,,,unavailable,
+21017684578,strapi/strapi,118142211,2026-01-15T02:37:50Z,404,0,,,unavailable,
+20751354050,tailwindlabs/tailwindcss,13027961,2026-01-06T14:29:06Z,404,0,,,unavailable,
+20748883843,tailwindlabs/tailwindcss,12914688,2026-01-06T12:53:38Z,404,0,,,unavailable,
+20173298828,helm/helm,81644392,2025-12-12T16:33:54Z,404,0,,,unavailable,
+20160985077,actions/upload-artifact,561888,2025-12-12T08:32:44Z,404,0,,,unavailable,
+20135856013,actions/cache,10763868,2025-12-11T14:07:53Z,404,0,,,unavailable,
+20135776692,actions/cache,33011,2025-12-11T14:05:11Z,404,0,,,unavailable,
+19979854163,strapi/strapi,32767176,2025-12-06T00:27:22Z,404,0,,,unavailable,
+24590590051,tensorflow/tensorflow,248743471,2026-04-17T23:08:34Z,200,1,build-linux-x86-cpu / build-and-test,infrastructure,annotation,custom container implementation failed
+24576099534,systemd/systemd,3936677,2026-04-17T16:38:43Z,200,4,"ci (debian, testing, ubuntu-24.04, 0, -Og, 0, 0, 0, 1)",test,job_name,test
+24556914007,denoland/deno,254549617,2026-04-17T09:00:18Z,200,2,deno_core test linux-x86_64,test,job_name,test
+24551877014,strapi/strapi,39957485,2026-04-17T06:46:38Z,200,0,,infrastructure,no_jobs_started,
+24541177129,flutter/flutter,36669197,2026-04-17T00:26:06Z,200,1,coverage,test,job_name,coverage
+24534017620,duckdb/duckdb,14913383,2026-04-16T21:06:25Z,200,3,Vector Sizes,test,annotation,Query unexpectedly
+24451730074,strapi/strapi,19537185,2026-04-15T11:22:33Z,200,1,check-pr-status,lint,annotation,The PR must
+24414048117,microsoft/vscode,4196599,2026-04-14T17:42:58Z,200,3,Copilot - Test (Linux),lint,annotation,label
+24409263498,home-assistant/core,1777664,2026-04-14T15:57:14Z,200,6,Check pylint on tests,lint,job_name,Check
+24405812109,curl/curl,804123,2026-04-14T14:49:21Z,200,1,CM clang OpenSSL torture 3,test,job_name,torture
+24404046090,curl/curl,97588317,2026-04-14T14:15:26Z,200,1,"NetBSD, CM clang openssl x86_64",infrastructure,annotation,The process '/usr/bin/ssh' failed
+24388516831,curl/curl,34788117,2026-04-14T08:16:57Z,200,1,CM thread-sanitizer,test,job_name,sanitiz
+24373931876,curl/curl,100562364,2026-04-14T00:20:41Z,200,2,CM gnutls,other,none,
+24368140221,microsoft/vscode,254760557,2026-04-13T21:36:27Z,200,1,Component Fixture Tests,test,job_name,Test
+24334456120,prometheus/prometheus,34174364,2026-04-13T08:51:04Z,200,1,Go tests,test,job_name,test
+24319769126,microsoft/vscode,244367662,2026-04-13T00:09:51Z,200,0,,infrastructure,no_jobs_started,
+24299864115,python/cpython,6676,2026-04-12T05:49:23Z,200,2,macOS / build and test (macos-26),test,job_name,test
+24295497914,duckdb/duckdb,89573949,2026-04-12T01:03:21Z,200,1,extensions / Checks extension entries,lint,job_name,Checks
+24295497238,duckdb/duckdb,61151043,2026-04-12T01:03:18Z,200,3,Release Assertions OSX Storage,test,annotation,Wrong result in query
+24285699757,curl/curl,97710324,2026-04-11T15:34:09Z,200,1,"mingw, CM clang-x86_64 gnutls libssh",other,none,
+24275853848,curl/curl,214388298,2026-04-11T05:38:39Z,200,1,linkcheck,lint,job_name,linkcheck
+24273992192,opencv/opencv,212509883,2026-04-11T03:49:29Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+24269858449,facebook/react,94341022,2026-04-11T00:09:46Z,200,3,Run DevTools tests for versions (18.2),test,job_name,test
+24139419504,strapi/strapi,2959688,2026-04-08T13:59:50Z,200,2,unit_front (node: 20),test,job_name,unit
+24136942856,prometheus/prometheus,176196490,2026-04-08T13:06:35Z,200,1,check,lint,job_name,check
+24126653468,flutter/flutter,257103151,2026-04-08T08:50:41Z,200,0,,infrastructure,no_jobs_started,
+23822179661,docker/cli,92398885,2026-03-31T22:21:46Z,200,1,check-labels,lint,annotation,label
+23778679525,home-assistant/core,8538855,2026-03-31T03:13:31Z,200,1,Initialize build,build,job_name,build
+23775768250,rust-lang/rust,817415,2026-03-31T01:16:45Z,200,9,PR - tidy,lint,job_name,tidy
+23739293308,denoland/deno,2970,2026-03-30T10:06:25Z,200,2,test node_compat release windows-x86_64,test,job_name,test
+23663627670,duckdb/duckdb,155859120,2026-03-27T19:22:58Z,200,1,"External Extensions (2nd batch) / Build / Linux (linux_amd64, ubuntu-24.04, x64-linux-release, x64-linux-release, true, false)",build,job_name,Build
+23514148456,duckdb/duckdb,22088527,2026-03-24T21:56:34Z,200,1,Tidy Check,lint,job_name,Tidy
+23333862315,opencv/opencv,26504002,2026-03-20T07:51:38Z,200,1,macOS-x64 / BuildContrib,timeout,annotation,has timed out
+23314187286,duckdb/duckdb,14913380,2026-03-19T19:56:35Z,200,1,Linux CLI (amd64-musl),infrastructure,annotation,The hosted runner
+23292906593,duckdb/duckdb,14913382,2026-03-19T11:33:56Z,200,1,Windows (64 Bit),test,annotation,.test:21
+23279854870,scikit-learn/scikit-learn,1878380,2026-03-19T04:28:52Z,200,6,Build wheel for cp311-macosx_x86_64-,build,job_name,Build
+23240144771,tensorflow/tensorflow,10066984,2026-03-18T10:26:07Z,200,1,PyLint,lint,job_name,PyLint
+23201546868,duckdb/duckdb,16764607,2026-03-17T15:16:07Z,200,1,Regression Tests,test,job_name,Regression
+23126902430,scikit-learn/scikit-learn,176496170,2026-03-16T03:39:05Z,200,2,Linux x86-64 pylatest_free_threaded,test,job_name,test
+23068843465,home-assistant/core,8953128,2026-03-13T20:16:31Z,200,4,Build wheels cp314 for aarch64,build,job_name,Build
+23053353527,docker/cli,13745641,2026-03-13T13:36:24Z,200,2,"tests (local, alpine, 25)",test,job_name,test
+23034931055,django/django,21767459,2026-03-13T03:31:33Z,200,2,"PostgreSQL Versions (18, 1)",test,job_name,PostgreS
+22979696540,helm/helm,50018658,2026-03-11T23:42:14Z,200,1,canary-release,build,job_name,release
+22949660427,bitcoin/bitcoin,66331447,2026-03-11T11:09:38Z,200,1,"macOS native, fuzz",infrastructure,annotation,The hosted runner
+22940121891,hashicorp/terraform,138445617,2026-03-11T06:36:29Z,200,1,Check Changelog Entry,lint,annotation,changelog
+22832077298,pallets/flask,1367898,2026-03-08T23:11:51Z,200,1,Development Versions,test,job_name,Development Versions
+22728064382,facebook/react,109747447,2026-03-05T17:25:01Z,200,1,"Publish to Canary channel / Publish prelease (stable) 4610359651fa10247159e2050f8ec222cb7faa91 @canary,next",timeout,conclusion,cancelled
+22648769297,helm/helm,116594022,2026-03-04T00:10:53Z,200,1,govulncheck,lint,job_name,vulncheck
+22490147232,duckdb/duckdb,48681891,2026-02-27T14:27:16Z,200,1,"Test Apple Platforms (macOS, false)",test,job_name,Test
+22330733929,facebook/react,144504025,2026-02-24T00:16:44Z,200,5,ESLint v9,lint,job_name,ESLint
+22296586799,actions/runner,188491372,2026-02-23T07:22:46Z,200,1,npm-audit,lint,job_name,audit
+22103893443,numpy/numpy,66948014,2026-02-17T15:11:27Z,404,0,,,unavailable,
+22055357004,duckdb/duckdb,22052453,2026-02-16T08:27:36Z,404,0,,,unavailable,
+21904300583,hashicorp/terraform,23102955,2026-02-11T12:03:24Z,404,0,,,unavailable,
+21837904616,facebook/react,106946368,2026-02-09T19:37:01Z,404,0,,,unavailable,
+21673016545,strapi/strapi,72292849,2026-02-04T13:19:38Z,404,0,,,unavailable,
+21603851002,facebook/react,103956433,2026-02-02T19:13:34Z,404,0,,,unavailable,
+21355481078,docker/cli,15373816,2026-01-26T11:07:41Z,404,0,,,unavailable,
+21282316585,numpy/numpy,14074893,2026-01-23T10:05:24Z,404,0,,,unavailable,
+21282316583,numpy/numpy,66948016,2026-01-23T10:05:24Z,404,0,,,unavailable,
+21251663929,helm/helm,50024049,2026-01-22T14:12:59Z,404,0,,,unavailable,
+21065397708,actions/cache,2505148,2026-01-16T11:38:53Z,404,0,,,unavailable,
+20750910188,tailwindlabs/tailwindcss,13027961,2026-01-06T14:12:52Z,404,0,,,unavailable,
+20748285779,tailwindlabs/tailwindcss,12914688,2026-01-06T12:28:04Z,404,0,,,unavailable,
+20631356060,strapi/strapi,118142211,2026-01-01T02:45:09Z,404,0,,,unavailable,
+20135824272,actions/cache,10763868,2025-12-11T14:06:47Z,404,0,,,unavailable,
+20096641802,actions/cache,33011,2025-12-10T11:13:02Z,404,0,,,unavailable,
+19948481859,strapi/strapi,32767176,2025-12-05T00:29:25Z,404,0,,,unavailable,
+19719267636,helm/helm,81644392,2025-11-26T22:34:14Z,404,0,,,unavailable,
+19480867778,facebook/react,103956432,2025-11-18T21:05:49Z,404,0,,,unavailable,
+19421884301,hashicorp/terraform,16773206,2025-11-17T07:33:28Z,404,0,,,unavailable,
+24587091474,tensorflow/tensorflow,248743471,2026-04-17T21:17:11Z,200,1,build-linux-x86-cpu / build-and-test,infrastructure,annotation,custom container implementation failed
+24575480581,systemd/systemd,3936677,2026-04-17T16:23:55Z,200,10,"ci (ubuntu, resolute, ubuntu-24.04, 0, -Og, 0, 0, 0, 0)",other,none,
+24556594819,denoland/deno,254549617,2026-04-17T08:52:30Z,200,2,test unit_node release windows-aarch64,test,job_name,test
+24537970610,flutter/flutter,36669197,2026-04-16T22:48:03Z,200,1,coverage,test,job_name,coverage
+24533791763,duckdb/duckdb,14913383,2026-04-16T21:01:03Z,200,2,prepare,dependency,job_name,prepare
+24512846767,strapi/strapi,39957485,2026-04-16T13:26:20Z,200,0,,infrastructure,no_jobs_started,
+24408700935,home-assistant/core,1777664,2026-04-14T15:45:48Z,200,6,Check all requirements,lint,job_name,Check
+24405769787,curl/curl,804123,2026-04-14T14:48:31Z,200,1,CM clang OpenSSL torture 3,test,job_name,torture
+24393307216,curl/curl,97588317,2026-04-14T10:10:16Z,200,1,"NetBSD, CM clang openssl x86_64",infrastructure,annotation,The process '/usr/bin/ssh' failed
+24374396714,microsoft/vscode,4196599,2026-04-14T00:35:44Z,200,2,Copilot - Test (Linux),lint,annotation,label
+24367625175,curl/curl,34788117,2026-04-13T21:23:53Z,200,1,CM address-sanitizer H3 c-ares,test,job_name,sanitiz
+24367625200,curl/curl,100562364,2026-04-13T21:23:53Z,200,2,CM openssl,other,none,
+24319552026,microsoft/vscode,244367662,2026-04-12T23:59:25Z,200,0,,infrastructure,no_jobs_started,
+24295496924,duckdb/duckdb,89573949,2026-04-12T01:03:18Z,200,0,,other,no_failed_job,
+24295496199,duckdb/duckdb,61151043,2026-04-12T01:03:15Z,200,7,Sqllogic tests,test,annotation,Query unexpectedly
+24285880072,python/cpython,6676,2026-04-11T15:43:57Z,200,2,macOS / build and test (macos-26),test,job_name,test
+24285492300,curl/curl,97710324,2026-04-11T15:22:49Z,200,1,"msvc, CM x64-windows openssl +examples",other,none,
+24249434645,microsoft/vscode,254760557,2026-04-10T15:02:04Z,200,1,Component Fixture Tests,test,job_name,Test
+24246973978,prometheus/prometheus,34174364,2026-04-10T14:06:56Z,200,3,Go tests,test,job_name,test
+24228614044,curl/curl,214388298,2026-04-10T05:50:09Z,200,1,linkcheck,lint,job_name,linkcheck
+24225677366,opencv/opencv,212509883,2026-04-10T04:01:08Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+24219663833,facebook/react,94341022,2026-04-10T00:11:15Z,200,3,Run DevTools tests for versions (18.2),test,job_name,test
+24190145681,strapi/strapi,19537185,2026-04-09T12:28:29Z,200,1,check-pr-status,lint,annotation,The PR must
+24135381706,strapi/strapi,2959688,2026-04-08T12:29:54Z,200,4,CLI Tests (node: 24),test,job_name,Test
+24126646971,flutter/flutter,257103151,2026-04-08T08:50:31Z,200,0,,infrastructure,no_jobs_started,
+24091019804,prometheus/prometheus,176196490,2026-04-07T15:56:05Z,200,1,check,lint,job_name,check
+23822179655,docker/cli,92398885,2026-03-31T22:21:46Z,200,1,check-labels,lint,annotation,label
+23771719038,rust-lang/rust,817415,2026-03-30T22:56:12Z,200,8,PR - x86_64-gnu-gcc,other,none,
+23691959483,denoland/deno,2970,2026-03-28T18:50:44Z,200,2,test node_compat release windows-x86_64,test,job_name,test
+23506352710,duckdb/duckdb,22088527,2026-03-24T18:39:34Z,200,1,Tidy Check,lint,job_name,Tidy
+23498808436,duckdb/duckdb,155859120,2026-03-24T15:51:18Z,200,1,Extension Autoloading Tests,test,annotation,"failed, but error message did not match expected error message: <REGEX>:.*(MAXVALUE|Maxvalue) should be passed at most o"
+23269970500,duckdb/duckdb,14913382,2026-03-18T22:22:44Z,200,1,MinGW (64 Bit),other,none,
+23239032690,tensorflow/tensorflow,10066984,2026-03-18T09:57:36Z,200,1,PyLint,lint,job_name,PyLint
+23139276207,opencv/opencv,26504002,2026-03-16T10:31:37Z,200,1,"Windows / Windows (x64, base, 4.x)",test,annotation,Testing FAIL
+23102617437,scikit-learn/scikit-learn,176496170,2026-03-15T03:36:26Z,200,2,Linux x86-64 pylatest_conda_forge_mkl,test,job_name,test
+23080263603,scikit-learn/scikit-learn,1878380,2026-03-14T04:19:51Z,200,3,Build wheel for cp312-win_amd64-,build,job_name,Build
+23064661780,home-assistant/core,8953128,2026-03-13T18:19:05Z,200,3,Build Core wheels cp314 for amd64 (musllinux_1_2),build,job_name,Build
+23057516120,duckdb/duckdb,16764607,2026-03-13T15:18:20Z,200,1,Regression Tests,test,job_name,Regression
+22985346761,django/django,21767459,2026-03-12T03:32:42Z,200,3,"PostgreSQL Versions (18, 1)",test,job_name,PostgreS
+22984771605,home-assistant/core,8538855,2026-03-12T03:07:19Z,200,1,Publish meta container for docker.io/homeassistant,infrastructure,annotation,401 (Unauthorized)
+22903754113,bitcoin/bitcoin,66331447,2026-03-10T13:02:21Z,200,1,ASan + LSan + UBSan + integer,test,job_name,ASan
+22899000873,duckdb/duckdb,14913380,2026-03-10T10:52:33Z,200,1,Linux CLI (arm64),other,none,
+22726555840,hashicorp/terraform,138445617,2026-03-05T16:03:35Z,200,1,Check Changelog Entry,lint,job_name,Check
+22724965339,docker/cli,13745641,2026-03-05T15:26:47Z,200,2,"tests (local, alpine, 25)",test,job_name,test
+22676566577,pallets/flask,1367898,2026-03-04T15:36:28Z,200,1,Development Versions,test,job_name,Development Versions
+22640205828,helm/helm,116594022,2026-03-03T19:58:54Z,200,1,govulncheck,lint,job_name,vulncheck
+22562640201,helm/helm,50018658,2026-03-02T05:24:24Z,200,1,canary-release,build,job_name,release
+22330652220,facebook/react,144504025,2026-02-24T00:13:49Z,200,5,ESLint v8,lint,job_name,ESLint
+22055356989,duckdb/duckdb,48681891,2026-02-16T08:27:36Z,404,0,,,unavailable,
+22042874351,duckdb/duckdb,22052453,2026-02-15T20:53:08Z,404,0,,,unavailable,
+22015428712,numpy/numpy,66948014,2026-02-14T09:59:13Z,404,0,,,unavailable,
+21955207320,facebook/react,109747447,2026-02-12T16:31:15Z,404,0,,,unavailable,
+21863386561,hashicorp/terraform,23102955,2026-02-10T11:39:38Z,404,0,,,unavailable,
+21684406572,facebook/react,106946368,2026-02-04T18:58:37Z,404,0,,,unavailable,
+21580953185,actions/runner,188491372,2026-02-02T07:20:56Z,404,0,,,unavailable,
+21443608188,strapi/strapi,72292849,2026-01-28T15:09:22Z,404,0,,,unavailable,
+21257676135,facebook/react,103956433,2026-01-22T17:10:49Z,404,0,,,unavailable,
+21245300430,numpy/numpy,66948016,2026-01-22T10:39:07Z,404,0,,,unavailable,
+21245300445,numpy/numpy,14074893,2026-01-22T10:39:07Z,404,0,,,unavailable,
+20876047337,helm/helm,50024049,2026-01-10T09:07:30Z,404,0,,,unavailable,
+20750780218,tailwindlabs/tailwindcss,13027961,2026-01-06T14:08:10Z,404,0,,,unavailable,
+20747517671,tailwindlabs/tailwindcss,12914688,2026-01-06T11:54:45Z,404,0,,,unavailable,
+20218692811,strapi/strapi,118142211,2025-12-15T02:37:45Z,404,0,,,unavailable,
+20172076602,actions/cache,2505148,2025-12-12T15:48:49Z,404,0,,,unavailable,
+20141355731,docker/cli,15373816,2025-12-11T17:12:17Z,404,0,,,unavailable,
+20135776711,actions/cache,10763868,2025-12-11T14:05:11Z,404,0,,,unavailable,
+20070414013,actions/cache,33011,2025-12-09T16:16:04Z,404,0,,,unavailable,
+19913436752,strapi/strapi,32767176,2025-12-04T00:29:12Z,404,0,,,unavailable,
+19710550520,helm/helm,81644392,2025-11-26T16:23:22Z,404,0,,,unavailable,
+24584635798,tensorflow/tensorflow,248743471,2026-04-17T20:11:40Z,200,1,build-linux-x86-cpu / build-and-test,infrastructure,annotation,custom container implementation failed
+24574228492,systemd/systemd,3936677,2026-04-17T15:54:51Z,200,10,"ci (ubuntu, resolute, ubuntu-24.04, 0, -Og, 0, 0, 0, 0)",other,none,
+24556463711,denoland/deno,254549617,2026-04-17T08:49:13Z,200,2,test node_compat release windows-x86_64,test,job_name,test
+24537064377,flutter/flutter,36669197,2026-04-16T22:22:24Z,200,1,coverage,test,job_name,coverage
+24529339229,duckdb/duckdb,14913383,2026-04-16T19:19:40Z,200,2,prepare,dependency,job_name,prepare
+24510700528,strapi/strapi,39957485,2026-04-16T12:39:43Z,200,0,,infrastructure,no_jobs_started,
+24408300174,home-assistant/core,1777664,2026-04-14T15:37:40Z,200,6,Check all requirements,lint,job_name,Check
+24404204452,curl/curl,804123,2026-04-14T14:18:31Z,200,2,CM clang OpenSSL torture 3,test,job_name,torture
+24391371781,curl/curl,97588317,2026-04-14T09:24:39Z,200,1,"NetBSD, CM clang openssl x86_64",infrastructure,annotation,The process '/usr/bin/ssh' failed
+24369480873,microsoft/vscode,4196599,2026-04-13T22:10:14Z,200,1,Compile & Hygiene,build,job_name,Compile
+24367144383,curl/curl,100562364,2026-04-13T21:12:22Z,200,1,AM libressl,other,none,
+24343608155,curl/curl,34788117,2026-04-13T12:34:37Z,200,3,CM openssl -O3 libssh valgrind 1,test,job_name,valgrind
+24319297401,microsoft/vscode,244367662,2026-04-12T23:45:35Z,200,0,,infrastructure,no_jobs_started,
+24285492887,python/cpython,6676,2026-04-11T15:22:52Z,200,1,"Ubuntu SSL tests (ubuntu-24.04, openssl, 3.5.5)",test,job_name,test
+24270872298,duckdb/duckdb,89573949,2026-04-11T00:56:02Z,200,1,extensions / Checks extension entries,lint,job_name,Checks
+24270871422,duckdb/duckdb,61151043,2026-04-11T00:56:00Z,200,2,Release Assertions OSX Storage,test,annotation,Wrong result in query
+24238571742,microsoft/vscode,254760557,2026-04-10T10:28:35Z,200,1,Component Fixture Tests,test,job_name,Test
+24235873173,prometheus/prometheus,34174364,2026-04-10T09:17:55Z,200,1,More Go tests,test,job_name,test
+24174621405,curl/curl,214388298,2026-04-09T05:45:35Z,200,1,linkcheck,lint,job_name,linkcheck
+24171522395,opencv/opencv,212509883,2026-04-09T03:56:09Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+24165279398,facebook/react,94341022,2026-04-09T00:08:37Z,200,3,Run DevTools tests for versions (18.0),test,job_name,test
+24135391979,strapi/strapi,19537185,2026-04-08T12:30:08Z,200,1,check-pr-status,lint,annotation,The PR must
+24128465391,curl/curl,97710324,2026-04-08T09:33:23Z,200,1,"mingw, CM ucrt-x86_64 schannel U torture 2",test,job_name,torture
+24125423693,flutter/flutter,257103151,2026-04-08T08:20:48Z,200,0,,infrastructure,no_jobs_started,
+24125244641,strapi/strapi,2959688,2026-04-08T08:16:27Z,200,3,unit_front (node: 20),test,job_name,unit
+24088126274,prometheus/prometheus,176196490,2026-04-07T14:56:04Z,200,1,check,lint,job_name,check
+23822179674,docker/cli,92398885,2026-03-31T22:21:46Z,200,1,check-labels,lint,annotation,label
+23681686669,denoland/deno,2970,2026-03-28T08:51:40Z,200,2,test specs (1/2) release macos-x86_64,test,job_name,test
+23475972162,duckdb/duckdb,155859120,2026-03-24T06:18:12Z,200,1,Extension Autoloading Tests,test,annotation,.test:25
+23290832064,rust-lang/rust,817415,2026-03-19T10:35:33Z,200,6,PR - x86_64-gnu-tools,other,none,
+23202857201,duckdb/duckdb,22088527,2026-03-17T15:43:56Z,200,1,Format Check,lint,job_name,Format
+23138216592,duckdb/duckdb,14913382,2026-03-16T10:04:34Z,200,1,MinGW (64 Bit),other,none,
+23119615804,opencv/opencv,26504002,2026-03-15T21:22:13Z,200,1,"Windows / Windows (x86, base, 4.x)",test,annotation,Testing FAIL
+23038943275,duckdb/duckdb,16764607,2026-03-13T06:21:30Z,200,1,Regression Tests,test,job_name,Regression
+23034694224,scikit-learn/scikit-learn,176496170,2026-03-13T03:20:59Z,200,1,Linux x86-64 pylatest_conda_forge_mkl,test,job_name,test
+22986468564,scikit-learn/scikit-learn,1878380,2026-03-12T04:22:07Z,200,2,Build wheel for cp313t-win_amd64-,infrastructure,annotation,401 (Unauthorized)
+22935336539,django/django,21767459,2026-03-11T03:30:13Z,200,3,"PostgreSQL Versions (18, 0)",test,job_name,PostgreS
+22905207324,tensorflow/tensorflow,10066984,2026-03-10T13:37:42Z,200,1,PyLint,lint,job_name,PyLint
+22855127516,duckdb/duckdb,14913380,2026-03-09T13:13:12Z,200,4,Linux CLI (arm64-musl),other,none,
+22813931804,home-assistant/core,8953128,2026-03-08T04:32:34Z,200,1,Build wheels cp314 for aarch64,build,job_name,Build
+22758801116,bitcoin/bitcoin,66331447,2026-03-06T10:08:57Z,200,1,TSan,test,job_name,TSan
+22724355860,hashicorp/terraform,138445617,2026-03-05T15:12:31Z,200,1,Check Changelog Entry,lint,annotation,changelog
+22716159681,docker/cli,13745641,2026-03-05T11:39:08Z,200,1,"tests (local, alpine, 29)",test,job_name,test
+22676559045,pallets/flask,1367898,2026-03-04T15:36:18Z,200,1,Development Versions,test,job_name,Development Versions
+22606480509,home-assistant/core,8538855,2026-03-03T03:08:55Z,200,1,Publish meta container for ghcr.io/home-assistant,infrastructure,annotation,Error response from daemon
+22601840188,helm/helm,116594022,2026-03-03T00:11:40Z,200,1,govulncheck,lint,job_name,vulncheck
+22494293141,helm/helm,50018658,2026-02-27T16:21:00Z,200,1,canary-release,build,job_name,release
+22330600100,facebook/react,144504025,2026-02-24T00:11:53Z,200,5,ESLint v9,lint,job_name,ESLint
+22041776838,duckdb/duckdb,22052453,2026-02-15T19:35:47Z,404,0,,,unavailable,
+21913700124,facebook/react,109747447,2026-02-11T16:33:16Z,404,0,,,unavailable,
+21890082979,numpy/numpy,66948014,2026-02-11T02:11:23Z,404,0,,,unavailable,
+21833399848,duckdb/duckdb,48681891,2026-02-09T16:48:55Z,404,0,,,unavailable,
+21683928834,facebook/react,106946368,2026-02-04T18:43:27Z,404,0,,,unavailable,
+21673649871,hashicorp/terraform,23102955,2026-02-04T13:39:26Z,404,0,,,unavailable,
+20992279092,strapi/strapi,72292849,2026-01-14T11:20:58Z,404,0,,,unavailable,
+20939203694,numpy/numpy,66948016,2026-01-12T23:53:57Z,404,0,,,unavailable,
+20939203661,numpy/numpy,14074893,2026-01-12T23:53:57Z,404,0,,,unavailable,
+20862299443,helm/helm,50024049,2026-01-09T18:55:47Z,404,0,,,unavailable,
+20749996234,tailwindlabs/tailwindcss,13027961,2026-01-06T13:38:09Z,404,0,,,unavailable,
+20747412534,tailwindlabs/tailwindcss,12914688,2026-01-06T11:49:44Z,404,0,,,unavailable,
+20169813654,actions/cache,2505148,2025-12-12T14:26:29Z,404,0,,,unavailable,
+20096641922,actions/cache,10763868,2025-12-10T11:13:02Z,404,0,,,unavailable,
+20070358417,actions/cache,33011,2025-12-09T16:14:19Z,404,0,,,unavailable,
+19967042726,facebook/react,103956433,2025-12-05T15:06:11Z,404,0,,,unavailable,
+19866925644,docker/cli,15373816,2025-12-02T17:04:05Z,404,0,,,unavailable,
+19842282255,strapi/strapi,32767176,2025-12-02T00:28:50Z,404,0,,,unavailable,
+19809499638,strapi/strapi,118142211,2025-12-01T02:45:01Z,404,0,,,unavailable,
+19421197727,actions/runner,188491372,2025-11-17T07:02:28Z,404,0,,,unavailable,
+19404470576,helm/helm,81644392,2025-11-16T10:49:29Z,404,0,,,unavailable,
+24583558255,tensorflow/tensorflow,248743471,2026-04-17T19:43:37Z,200,2,build-linux-x86-cpu / build-and-test,infrastructure,annotation,custom container implementation failed
+24567917227,systemd/systemd,3936677,2026-04-17T13:35:50Z,200,3,"ci (fedora, rawhide, ubuntu-24.04, 0, -Og, 0, 0, 0, 0)",other,none,
+24529898797,denoland/deno,254549617,2026-04-16T19:32:23Z,200,2,test node_compat release windows-x86_64,test,job_name,test
+24527211816,duckdb/duckdb,14913383,2026-04-16T18:31:18Z,200,2,prepare,dependency,job_name,prepare
+24509398377,strapi/strapi,39957485,2026-04-16T12:09:52Z,200,0,,infrastructure,no_jobs_started,
+24481188054,flutter/flutter,36669197,2026-04-15T22:15:18Z,200,1,coverage,test,job_name,coverage
+24407865050,home-assistant/core,1777664,2026-04-14T15:29:01Z,200,6,Check pylint on tests,lint,job_name,Check
+24404045989,curl/curl,804123,2026-04-14T14:15:26Z,200,2,CM clang OpenSSL torture 3,test,job_name,torture
+24390515253,curl/curl,97588317,2026-04-14T09:04:24Z,200,1,"NetBSD, CM clang openssl x86_64",infrastructure,annotation,The process '/usr/bin/ssh' failed
+24363958139,curl/curl,100562364,2026-04-13T19:59:13Z,200,2,AM gnutls,other,none,
+24319298396,microsoft/vscode,4196599,2026-04-12T23:45:38Z,200,1,Compile & Hygiene,build,job_name,Compile
+24316780809,microsoft/vscode,244367662,2026-04-12T21:25:53Z,200,0,,infrastructure,no_jobs_started,
+24285666841,curl/curl,34788117,2026-04-11T15:32:22Z,200,1,AM openssl arm C89,other,none,
+24285135847,python/cpython,6676,2026-04-11T15:03:16Z,200,2,Sanitizers / TSan,test,job_name,Sanitiz
+24270871069,duckdb/duckdb,89573949,2026-04-11T00:55:59Z,200,0,,other,no_failed_job,
+24270870132,duckdb/duckdb,61151043,2026-04-11T00:55:57Z,200,6,Release Assertions OSX Storage,test,annotation,Wrong result in query
+24234078880,prometheus/prometheus,34174364,2026-04-10T08:30:59Z,200,1,Go tests on Windows,test,job_name,test
+24211221238,microsoft/vscode,254760557,2026-04-09T20:15:59Z,200,1,Component Fixture Tests,test,job_name,Test
+24135381664,strapi/strapi,19537185,2026-04-08T12:29:54Z,200,1,check-pr-status,lint,annotation,The PR must
+24128225925,curl/curl,97710324,2026-04-08T09:27:52Z,200,1,"mingw, CM x86_64 schannel c-ares U",other,none,
+24122658754,flutter/flutter,257103151,2026-04-08T07:07:38Z,200,0,,infrastructure,no_jobs_started,
+24119972037,curl/curl,214388298,2026-04-08T05:44:59Z,200,1,linkcheck,lint,job_name,linkcheck
+24116880302,opencv/opencv,212509883,2026-04-08T03:57:47Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+24110658123,facebook/react,94341022,2026-04-08T00:11:35Z,200,3,Run DevTools tests for versions (18.2),test,job_name,test
+24087756235,prometheus/prometheus,176196490,2026-04-07T14:48:41Z,200,1,check,lint,job_name,check
+24086792796,strapi/strapi,2959688,2026-04-07T14:28:53Z,200,2,[EE] e2e (browser: chromium) (shard: 1/4),test,job_name,e2e
+23658211400,denoland/deno,2970,2026-03-27T17:06:20Z,200,2,test specs (1/2) debug macos-aarch64,infrastructure,annotation,Unable to download artifact
+23336043667,duckdb/duckdb,155859120,2026-03-20T09:04:42Z,200,1,"Main Extensions / Build / Linux (linux_amd64, ubuntu-24.04, x64-linux-release, x64-linux-release, true, false)",build,job_name,Build
+23196387484,duckdb/duckdb,22088527,2026-03-17T13:24:05Z,200,1,Format Check,lint,job_name,Format
+23168991222,rust-lang/rust,817415,2026-03-16T22:30:54Z,200,7,PR - x86_64-gnu-miri,other,none,
+23065192646,docker/cli,92398885,2026-03-13T18:33:21Z,200,1,check-changelog,lint,annotation,label
+23062667699,duckdb/duckdb,14913382,2026-03-13T17:26:17Z,200,1,Windows (64 Bit),other,none,
+23062285659,opencv/opencv,26504002,2026-03-13T17:16:26Z,200,1,macOS-x64 / BuildAndTest,test,job_name,Test
+23011327201,duckdb/duckdb,16764607,2026-03-12T16:01:01Z,200,1,Regression Tests,test,job_name,Regression
+22936543829,scikit-learn/scikit-learn,1878380,2026-03-11T04:19:15Z,200,2,Build wheel for cp312-macosx_x86_64-,test,annotation,test_wheels
+22935092331,scikit-learn/scikit-learn,176496170,2026-03-11T03:19:58Z,200,1,Linux x86-64 pylatest_conda_forge_mkl,test,job_name,test
+22905195786,tensorflow/tensorflow,10066984,2026-03-10T13:37:25Z,200,1,PyLint,lint,job_name,PyLint
+22885755626,django/django,21767459,2026-03-10T03:30:25Z,200,3,Byte-compiled Django with no source files (only .pyc files),build,job_name,compile
+22846970145,duckdb/duckdb,14913380,2026-03-09T09:30:58Z,200,4,Linux CLI (arm64),test,annotation,Query unexpectedly
+22716284539,bitcoin/bitcoin,66331447,2026-03-05T11:42:35Z,200,1,TSan,test,job_name,TSan
+22692120010,hashicorp/terraform,138445617,2026-03-04T22:20:12Z,200,1,Check Changelog Entry,lint,annotation,changelog
+22671803342,docker/cli,13745641,2026-03-04T13:38:29Z,200,2,"tests (local, debian, rc)",test,job_name,test
+22564051395,home-assistant/core,8953128,2026-03-02T06:22:41Z,200,1,Build Core wheels cp314 for amd64 (musllinux_1_2),build,job_name,Build
+22556183245,helm/helm,116594022,2026-03-02T00:10:41Z,200,1,govulncheck,lint,job_name,vulncheck
+22374834554,helm/helm,50018658,2026-02-24T23:35:03Z,200,1,canary-release,build,job_name,release
+22330556828,facebook/react,144504025,2026-02-24T00:10:20Z,200,5,ESLint v9,lint,job_name,ESLint
+22190734556,pallets/flask,1367898,2026-02-19T16:35:57Z,404,0,,,unavailable,
+21951320582,duckdb/duckdb,22052453,2026-02-12T14:46:54Z,404,0,,,unavailable,
+21880219555,numpy/numpy,66948014,2026-02-10T19:55:41Z,404,0,,,unavailable,
+21873530822,facebook/react,109747447,2026-02-10T16:34:13Z,404,0,,,unavailable,
+21606170385,duckdb/duckdb,48681891,2026-02-02T20:39:44Z,404,0,,,unavailable,
+21605648978,facebook/react,106946368,2026-02-02T20:17:34Z,404,0,,,unavailable,
+20856030271,helm/helm,50024049,2026-01-09T15:02:40Z,404,0,,,unavailable,
+20749019384,tailwindlabs/tailwindcss,13027961,2026-01-06T12:59:25Z,404,0,,,unavailable,
+20747336761,tailwindlabs/tailwindcss,12914688,2026-01-06T11:46:17Z,404,0,,,unavailable,
+20169489067,actions/cache,2505148,2025-12-12T14:15:10Z,404,0,,,unavailable,
+20070414137,actions/cache,10763868,2025-12-09T16:16:04Z,404,0,,,unavailable,
+20061484870,actions/cache,33011,2025-12-09T11:13:44Z,404,0,,,unavailable,
+19503402050,strapi/strapi,72292849,2025-11-19T13:43:30Z,404,0,,,unavailable,
+19398503752,helm/helm,81644392,2025-11-16T01:37:52Z,404,0,,,unavailable,
+19383028847,strapi/strapi,118142211,2025-11-15T02:29:41Z,404,0,,,unavailable,
+24582171437,tensorflow/tensorflow,248743471,2026-04-17T19:07:31Z,200,3,build-linux-x86-cpu / build-and-test,infrastructure,annotation,custom container implementation failed
+24566277212,systemd/systemd,3936677,2026-04-17T12:58:09Z,200,10,"ci (ubuntu, resolute, ubuntu-24.04, 0, -Og, 0, 0, 0, 0)",other,none,
+24526252187,denoland/deno,254549617,2026-04-16T18:09:48Z,200,3,test specs (1/2) debug macos-x86_64,test,job_name,test
+24522689263,duckdb/duckdb,14913383,2026-04-16T16:48:38Z,200,2,prepare,dependency,job_name,prepare
+24503281367,strapi/strapi,39957485,2026-04-16T09:40:48Z,200,0,,infrastructure,no_jobs_started,
+24470730374,flutter/flutter,36669197,2026-04-15T18:16:08Z,200,1,coverage,test,job_name,coverage
+24407656499,home-assistant/core,1777664,2026-04-14T15:24:55Z,200,6,Split tests for full run,test,job_name,test
+24393307240,curl/curl,804123,2026-04-14T10:10:16Z,200,1,CM clang OpenSSL torture 3,test,job_name,torture
+24388516854,curl/curl,97588317,2026-04-14T08:16:57Z,200,1,"NetBSD, CM clang openssl x86_64",infrastructure,annotation,The process '/usr/bin/ssh' failed
+24358389261,curl/curl,100562364,2026-04-13T17:52:41Z,200,2,AM boringssl,other,none,
+24315616609,microsoft/vscode,244367662,2026-04-12T20:23:44Z,200,0,,infrastructure,no_jobs_started,
+24313974859,microsoft/vscode,4196599,2026-04-12T18:57:28Z,200,1,Linux / Electron,other,none,
+24284416666,python/cpython,6676,2026-04-11T14:22:46Z,200,2,Sanitizers / TSan (free-threading),test,job_name,Sanitiz
+24231022308,prometheus/prometheus,34174364,2026-04-10T07:06:13Z,200,1,Go tests on Windows,test,job_name,test
+24220984447,duckdb/duckdb,61151043,2026-04-10T00:58:40Z,200,4,Release Assertions OSX Storage,test,annotation,Wrong result in query
+24220984059,duckdb/duckdb,89573949,2026-04-10T00:58:39Z,200,0,,other,no_failed_job,
+24181155081,microsoft/vscode,254760557,2026-04-09T08:45:28Z,200,1,Component Fixture Tests,test,job_name,Test
+24149538955,curl/curl,34788117,2026-04-08T17:35:37Z,200,1,CM openssl -O3 libssh valgrind 2,test,job_name,valgrind
+24122654276,flutter/flutter,257103151,2026-04-08T07:07:31Z,200,0,,infrastructure,no_jobs_started,
+24111242428,curl/curl,97710324,2026-04-08T00:32:05Z,200,1,"msvc, CM arm64-windows schannel U",other,none,
+24085401783,prometheus/prometheus,176196490,2026-04-07T14:00:00Z,200,1,check,lint,job_name,check
+24081549528,strapi/strapi,19537185,2026-04-07T12:34:05Z,200,1,check-pr-status,lint,annotation,The PR must
+24066403648,curl/curl,214388298,2026-04-07T05:44:56Z,200,1,linkcheck,lint,job_name,linkcheck
+24063498028,opencv/opencv,212509883,2026-04-07T03:57:00Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+24057585143,facebook/react,94341022,2026-04-07T00:10:40Z,200,3,Run DevTools tests for versions (17.0),test,job_name,test
+24046517997,strapi/strapi,2959688,2026-04-06T19:09:26Z,200,4,build (node: 20),build,job_name,build
+23642303644,denoland/deno,2970,2026-03-27T10:37:26Z,200,2,test node_compat release windows-x86_64,test,job_name,test
+23285104426,duckdb/duckdb,155859120,2026-03-19T07:52:23Z,200,2,"External Extensions / Build / Linux (linux_amd64, ubuntu-24.04, x64-linux-release, x64-linux-release, true, false)",build,job_name,Build
+23167737342,rust-lang/rust,817415,2026-03-16T21:54:44Z,200,8,PR - x86_64-gnu-gcc,other,none,
+23135007481,duckdb/duckdb,22088527,2026-03-16T08:41:35Z,200,1,Tidy Check,lint,job_name,Tidy
+23055669537,duckdb/duckdb,14913382,2026-03-13T14:33:47Z,200,1,Windows (64 Bit),other,none,
+23008611180,docker/cli,92398885,2026-03-12T15:02:53Z,200,1,check-changelog,lint,annotation,label
+22994837232,duckdb/duckdb,16764607,2026-03-12T09:19:00Z,200,1,Regression Tests,test,job_name,Regression
+22943039345,opencv/opencv,26504002,2026-03-11T08:13:15Z,200,1,Ubuntu2004-x64-OpenVINO / BuildAndTest,test,job_name,Test
+22905145236,tensorflow/tensorflow,10066984,2026-03-10T13:36:14Z,200,1,PyLint,lint,job_name,PyLint
+22837215919,django/django,21767459,2026-03-09T03:33:49Z,200,3,Byte-compiled Django with no source files (only .pyc files),build,job_name,compile
+22768745977,duckdb/duckdb,14913380,2026-03-06T14:55:59Z,200,4,Linux CLI (arm64),test,annotation,Wrong result in query
+22715452116,bitcoin/bitcoin,66331447,2026-03-05T11:19:08Z,200,1,32 bit ARM,other,none,
+22692109773,hashicorp/terraform,138445617,2026-03-04T22:19:54Z,200,1,Check Changelog Entry,lint,annotation,changelog
+22580378831,docker/cli,13745641,2026-03-02T14:28:11Z,200,1,"tests (local, debian, 25)",test,job_name,test
+22561549857,home-assistant/core,8953128,2026-03-02T04:34:10Z,200,1,Build wheels cp314 for aarch64,build,job_name,Build
+22532020164,helm/helm,116594022,2026-03-01T00:11:32Z,200,1,govulncheck,lint,job_name,vulncheck
+22330493815,facebook/react,144504025,2026-02-24T00:08:07Z,200,5,ESLint v8,lint,job_name,ESLint
+22169234370,pallets/flask,1367898,2026-02-19T05:01:56Z,404,0,,,unavailable,
+21949819990,duckdb/duckdb,22052453,2026-02-12T14:05:51Z,404,0,,,unavailable,
+21876410463,numpy/numpy,66948014,2026-02-10T17:57:27Z,404,0,,,unavailable,
+21833054233,facebook/react,109747447,2026-02-09T16:31:13Z,404,0,,,unavailable,
+21605642498,facebook/react,106946368,2026-02-02T20:17:17Z,404,0,,,unavailable,
+21548799945,duckdb/duckdb,48681891,2026-01-31T18:18:10Z,404,0,,,unavailable,
+20862299383,helm/helm,50018658,2026-01-09T18:55:47Z,404,0,,,unavailable,
+20782105506,helm/helm,50024049,2026-01-07T12:51:52Z,404,0,,,unavailable,
+20748883820,tailwindlabs/tailwindcss,13027961,2026-01-06T12:53:38Z,404,0,,,unavailable,
+20747295750,tailwindlabs/tailwindcss,12914688,2026-01-06T11:44:30Z,404,0,,,unavailable,
+20143448769,actions/cache,2505148,2025-12-11T18:32:46Z,404,0,,,unavailable,
+20070358607,actions/cache,10763868,2025-12-09T16:14:19Z,404,0,,,unavailable,
+20061446293,actions/cache,33011,2025-12-09T11:12:17Z,404,0,,,unavailable,
+24581717848,tensorflow/tensorflow,248743471,2026-04-17T18:56:05Z,200,3,build-linux-x86-cuda / build-and-test,infrastructure,annotation,custom container implementation failed
+24560445320,systemd/systemd,3936677,2026-04-17T10:27:09Z,200,6,"ci (debian, testing, ubuntu-24.04, 0, -Og, 0, 0, 0, 1)",test,job_name,test
+24522195406,duckdb/duckdb,14913383,2026-04-16T16:37:43Z,200,2,prepare,dependency,job_name,prepare
+24465361661,flutter/flutter,36669197,2026-04-15T16:14:33Z,200,1,coverage,test,job_name,coverage
+24463862872,strapi/strapi,39957485,2026-04-15T15:42:23Z,200,0,,infrastructure,no_jobs_started,
+24448713694,denoland/deno,254549617,2026-04-15T10:09:06Z,200,3,test specs (1/2) debug windows-x86_64,test,job_name,test
+24407208666,home-assistant/core,1777664,2026-04-14T15:16:04Z,200,6,Check pylint on tests,lint,job_name,Check
+24391371754,curl/curl,804123,2026-04-14T09:24:39Z,200,2,CM clang OpenSSL event-based,timeout,annotation,has timed out
+24374152642,curl/curl,97588317,2026-04-14T00:27:39Z,200,1,"NetBSD, CM clang openssl x86_64",infrastructure,annotation,The process '/usr/bin/ssh' failed
+24315221211,microsoft/vscode,244367662,2026-04-12T20:02:51Z,200,0,,infrastructure,no_jobs_started,
+24285011803,curl/curl,100562364,2026-04-11T14:56:29Z,200,1,CM gnutls,other,none,
+24284036600,python/cpython,6676,2026-04-11T14:01:30Z,200,2,macOS / build and test (macos-15-intel),test,job_name,test
+24264322772,microsoft/vscode,4196599,2026-04-10T21:10:12Z,200,1,Compile & Hygiene,build,job_name,Compile
+24220982793,duckdb/duckdb,61151043,2026-04-10T00:58:36Z,200,6,Release Assertions OSX Storage,test,annotation,Wrong result in query
+24190648752,prometheus/prometheus,34174364,2026-04-09T12:40:23Z,200,1,Go tests on Windows,test,job_name,test
+24170290394,microsoft/vscode,254760557,2026-04-09T03:09:22Z,200,1,Component Fixture Tests,test,job_name,Test
+24166531933,duckdb/duckdb,89573949,2026-04-09T00:49:57Z,200,0,,other,no_failed_job,
+24128465310,curl/curl,34788117,2026-04-08T09:33:23Z,200,3,CM openssl -O3 libssh valgrind 2,test,job_name,valgrind
+24122270503,flutter/flutter,257103151,2026-04-08T06:56:32Z,200,0,,infrastructure,no_jobs_started,
+24096710365,curl/curl,97710324,2026-04-07T18:05:05Z,200,3,"mingw, CM ucrt-x86_64 schannel U torture 2",timeout,annotation,exceeded the maximum execution time
+24081549549,strapi/strapi,19537185,2026-04-07T12:34:05Z,200,1,check-pr-status,lint,annotation,The PR must
+24076303306,prometheus/prometheus,176196490,2026-04-07T10:16:37Z,200,1,check,lint,job_name,check
+24020597012,curl/curl,214388298,2026-04-06T05:51:20Z,200,1,linkcheck,lint,job_name,linkcheck
+24018092446,opencv/opencv,212509883,2026-04-06T04:00:26Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+24013546992,facebook/react,94341022,2026-04-06T00:09:38Z,200,3,Run DevTools tests for versions (18.2),test,job_name,test
+23896267272,strapi/strapi,2959688,2026-04-02T10:34:36Z,200,2,SonarQube Analysis,infrastructure,annotation,Unable to download artifact
+23635755794,denoland/deno,2970,2026-03-27T07:23:33Z,200,2,test node_compat release windows-x86_64,test,job_name,test
+23279847633,duckdb/duckdb,155859120,2026-03-19T04:28:34Z,200,1,"External Extensions / Build / Linux (linux_amd64, ubuntu-24.04, x64-linux-release, x64-linux-release, true, false)",build,job_name,Build
+23096009507,rust-lang/rust,817415,2026-03-14T20:44:08Z,200,2,PR - x86_64-gnu-llvm-21,test,annotation,mismatch
+23062667712,duckdb/duckdb,22088527,2026-03-13T17:26:17Z,200,1,Format Check,lint,job_name,Format
+22996181039,docker/cli,92398885,2026-03-12T09:54:22Z,200,1,check-changelog,lint,annotation,label
+22953097967,duckdb/duckdb,16764607,2026-03-11T12:42:11Z,200,1,Regression Tests,test,job_name,Regression
+22942196946,opencv/opencv,26504002,2026-03-11T07:47:10Z,200,1,Ubuntu2004-x64-OpenVINO / BuildAndTest,test,job_name,Test
+22905143649,tensorflow/tensorflow,10066984,2026-03-10T13:36:12Z,200,1,PyLint,lint,job_name,PyLint
+22901673033,duckdb/duckdb,14913382,2026-03-10T12:06:58Z,200,1,Windows (64 Bit),other,none,
+22813056078,django/django,21767459,2026-03-08T03:32:11Z,200,1,Byte-compiled Django with no source files (only .pyc files),build,job_name,compile
+22717986423,duckdb/duckdb,14913380,2026-03-05T12:30:25Z,200,4,Linux CLI (arm64),test,annotation,Query unexpectedly
+22671540724,bitcoin/bitcoin,66331447,2026-03-04T13:31:21Z,200,1,TSan,test,job_name,TSan
+22670608926,hashicorp/terraform,138445617,2026-03-04T13:05:25Z,200,1,Check Changelog Entry,lint,annotation,changelog
+22508785737,helm/helm,116594022,2026-02-28T00:09:15Z,200,1,govulncheck,lint,job_name,vulncheck
+22502518105,docker/cli,13745641,2026-02-27T20:25:10Z,200,1,"tests (local, debian, 29)",test,job_name,test
+22330455255,facebook/react,144504025,2026-02-24T00:06:42Z,200,5,ESLint v7,lint,job_name,ESLint
+22167600632,pallets/flask,1367898,2026-02-19T03:42:47Z,404,0,,,unavailable,
+21949294100,duckdb/duckdb,22052453,2026-02-12T13:50:51Z,404,0,,,unavailable,
+21606287575,numpy/numpy,66948014,2026-02-02T20:44:33Z,404,0,,,unavailable,
+21404981018,facebook/react,109747447,2026-01-27T16:18:37Z,404,0,,,unavailable,
+21081688642,facebook/react,106946368,2026-01-16T21:39:28Z,404,0,,,unavailable,
+20856030261,helm/helm,50018658,2026-01-09T15:02:40Z,404,0,,,unavailable,
+20747517668,tailwindlabs/tailwindcss,13027961,2026-01-06T11:54:45Z,404,0,,,unavailable,
+20533629500,helm/helm,50024049,2025-12-27T03:22:22Z,404,0,,,unavailable,
+20367646933,tailwindlabs/tailwindcss,12914688,2025-12-19T10:45:18Z,404,0,,,unavailable,
+20142707169,actions/cache,2505148,2025-12-11T18:04:37Z,404,0,,,unavailable,
+20061485009,actions/cache,10763868,2025-12-09T11:13:44Z,404,0,,,unavailable,
+24581281866,tensorflow/tensorflow,248743471,2026-04-17T18:45:04Z,200,3,build-arm64 / build-and-test,infrastructure,annotation,custom container implementation failed
+24559165556,systemd/systemd,3936677,2026-04-17T09:55:02Z,200,5,"ci (debian, testing, ubuntu-24.04, 0, -Og, 0, 0, 0, 1)",test,job_name,test
+24520199529,duckdb/duckdb,14913383,2026-04-16T15:54:33Z,200,2,prepare,dependency,job_name,prepare
+24453534392,strapi/strapi,39957485,2026-04-15T12:06:27Z,200,0,,infrastructure,no_jobs_started,
+24440419776,flutter/flutter,36669197,2026-04-15T06:44:20Z,200,1,coverage,test,job_name,coverage
+24405042074,home-assistant/core,1777664,2026-04-14T14:34:47Z,200,6,Check hassfest,lint,job_name,Check
+24390515248,curl/curl,804123,2026-04-14T09:04:24Z,200,1,CM clang OpenSSL gsasl AppleIDN SecTrust +examples,timeout,annotation,has timed out
+24359266745,denoland/deno,254549617,2026-04-13T18:12:29Z,200,2,build release macos-aarch64,build,job_name,build
+24315028327,microsoft/vscode,244367662,2026-04-12T19:52:36Z,200,0,,infrastructure,no_jobs_started,
+24280547302,python/cpython,6676,2026-04-11T10:27:55Z,200,2,macOS / build and test (macos-26),test,job_name,test
+24264684359,curl/curl,100562364,2026-04-10T21:20:00Z,200,1,AM awslc,other,none,
+24261604842,microsoft/vscode,4196599,2026-04-10T20:00:01Z,200,1,Compile & Hygiene,build,job_name,Compile
+24179097676,prometheus/prometheus,34174364,2026-04-09T07:54:15Z,200,1,More Go tests,test,job_name,test
+24166532501,duckdb/duckdb,61151043,2026-04-09T00:49:59Z,200,2,Release Assertions OSX Storage,test,annotation,Wrong result in query
+24158432205,microsoft/vscode,254760557,2026-04-08T20:59:36Z,200,1,Component Fixture Tests,test,job_name,Test
+24128171894,curl/curl,34788117,2026-04-08T09:26:37Z,200,1,CM clang-tidy,lint,job_name,tidy
+24122266242,flutter/flutter,257103151,2026-04-08T06:56:24Z,200,0,,infrastructure,no_jobs_started,
+24111960367,duckdb/duckdb,89573949,2026-04-08T00:58:53Z,200,0,,other,no_failed_job,
+24082263384,curl/curl,97710324,2026-04-07T12:51:16Z,200,1,"mingw, CM ucrt-x86_64 schannel U torture 1",test,job_name,torture
+24081528529,strapi/strapi,19537185,2026-04-07T12:33:33Z,200,1,check-pr-status,lint,annotation,The PR must
+24076297625,prometheus/prometheus,176196490,2026-04-07T10:16:28Z,200,1,check,lint,job_name,check
+23995305384,curl/curl,214388298,2026-04-05T05:44:22Z,200,1,linkcheck,lint,job_name,linkcheck
+23993821267,opencv/opencv,212509883,2026-04-05T03:59:05Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+23990450279,facebook/react,94341022,2026-04-05T00:08:56Z,200,3,Run DevTools tests for versions (18.2),test,job_name,test
+23734731777,strapi/strapi,2959688,2026-03-30T08:14:13Z,200,3,unit_front (node: 20),test,job_name,unit
+23602433410,denoland/deno,2970,2026-03-26T15:21:06Z,200,2,wpt release linux-x86_64,build,job_name,release
+23430011849,curl/curl,97588317,2026-03-23T09:20:02Z,200,1,"FreeBSD, AM clang openssl x86_64",infrastructure,annotation,The process '/usr/bin/ssh' failed
+23273691487,duckdb/duckdb,155859120,2026-03-19T00:23:19Z,200,2,"Main Extensions / Build / Windows (windows_amd64, windows-latest, x64-windows-static-release, x64-windows-static-release, t...",dependency,annotation,vcpkg install failed
+23055669509,duckdb/duckdb,22088527,2026-03-13T14:33:47Z,200,1,Format Check,lint,job_name,Format
+22984227352,rust-lang/rust,817415,2026-03-12T02:43:55Z,200,8,PR - aarch64-gnu-llvm-20-1,other,none,
+22914304433,duckdb/duckdb,16764607,2026-03-10T16:58:52Z,200,1,Regression Tests,test,job_name,Regression
+22905142571,tensorflow/tensorflow,10066984,2026-03-10T13:36:10Z,200,1,PyLint,lint,job_name,PyLint
+22900370569,opencv/opencv,26504002,2026-03-10T11:30:33Z,200,1,Ubuntu2004-x64-OpenVINO / BuildAndTest,test,job_name,Test
+22897928024,docker/cli,92398885,2026-03-10T10:23:37Z,200,1,check-changelog,lint,annotation,Changelog
+22846970154,duckdb/duckdb,14913382,2026-03-09T09:30:58Z,200,1,Windows (64 Bit),test,annotation,"failed, but error message did not match expected error message: Permission Error (test/sql/settings/allowed_directories."
+22662193276,duckdb/duckdb,14913380,2026-03-04T08:58:08Z,200,4,Linux CLI (arm64),other,none,
+22653765564,django/django,21767459,2026-03-04T03:29:57Z,200,2,"PostgreSQL Versions (16, 1)",test,job_name,PostgreS
+22595557171,bitcoin/bitcoin,66331447,2026-03-02T21:02:16Z,200,1,TSan,test,job_name,TSan
+22495180051,docker/cli,13745641,2026-02-27T16:45:49Z,200,1,"tests (local, debian, 25)",test,job_name,test
+22466869540,helm/helm,116594022,2026-02-27T00:12:39Z,200,1,govulncheck,lint,job_name,vulncheck
+22330412652,facebook/react,144504025,2026-02-24T00:05:08Z,200,5,ESLint v9,lint,job_name,ESLint
+22167475302,pallets/flask,1367898,2026-02-19T03:36:02Z,404,0,,,unavailable,
+21949273295,duckdb/duckdb,22052453,2026-02-12T13:50:14Z,404,0,,,unavailable,
+21646589057,hashicorp/terraform,138445617,2026-02-03T20:27:45Z,404,0,,,unavailable,
+21604217927,numpy/numpy,66948014,2026-02-02T19:25:30Z,404,0,,,unavailable,
+20747412557,tailwindlabs/tailwindcss,13027961,2026-01-06T11:49:44Z,404,0,,,unavailable,
+20135855927,actions/cache,2505148,2025-12-11T14:07:53Z,404,0,,,unavailable,
+20104719904,tailwindlabs/tailwindcss,12914688,2025-12-10T15:53:23Z,404,0,,,unavailable,
+20061446422,actions/cache,10763868,2025-12-09T11:12:17Z,404,0,,,unavailable,
+19935873641,facebook/react,109747447,2025-12-04T16:18:22Z,404,0,,,unavailable,
+19436212814,helm/helm,50024049,2025-11-17T16:08:31Z,404,0,,,unavailable,
+24579337121,tensorflow/tensorflow,248743471,2026-04-17T17:58:10Z,200,3,build-arm64 / build-and-test,infrastructure,annotation,custom container implementation failed
+24554902248,systemd/systemd,3936677,2026-04-17T08:09:28Z,200,4,"ci (arch, rolling, ubuntu-24.04, 0, -O2 -D_FORTIFY_SOURCE=3, 1, 0, 0, 0)",other,none,
+24520156671,duckdb/duckdb,14913383,2026-04-16T15:53:42Z,200,2,prepare,dependency,job_name,prepare
+24447251522,strapi/strapi,39957485,2026-04-15T09:34:53Z,200,0,,infrastructure,no_jobs_started,
+24433471434,flutter/flutter,36669197,2026-04-15T02:35:54Z,200,1,coverage,test,job_name,coverage
+24404602686,home-assistant/core,1777664,2026-04-14T14:26:15Z,200,6,Check pylint on tests,lint,job_name,Check
+24371563586,curl/curl,804123,2026-04-13T23:08:51Z,200,1,AM clang OpenSSL SecTrust,other,none,
+24344210902,denoland/deno,254549617,2026-04-13T12:48:49Z,200,3,wpt release linux-x86_64,build,job_name,release
+24314930083,microsoft/vscode,244367662,2026-04-12T19:47:31Z,200,0,,infrastructure,no_jobs_started,
+24258764258,microsoft/vscode,4196599,2026-04-10T18:48:25Z,200,1,Compile & Hygiene,build,job_name,Compile
+24250787003,python/cpython,6676,2026-04-10T15:33:16Z,200,2,macOS / build and test (macos-26),test,job_name,test
+24166530546,duckdb/duckdb,61151043,2026-04-09T00:49:54Z,200,4,Release Assertions OSX Storage,test,annotation,Wrong result in query
+24145096383,prometheus/prometheus,34174364,2026-04-08T15:57:17Z,200,1,More Go tests,test,job_name,test
+24128465298,curl/curl,100562364,2026-04-08T09:33:23Z,200,1,CM quiche,other,none,
+24121435541,flutter/flutter,257103151,2026-04-08T06:31:27Z,200,0,,infrastructure,no_jobs_started,
+24088276142,curl/curl,34788117,2026-04-07T14:58:51Z,200,2,CM clang-tidy,lint,job_name,tidy
+24075617699,curl/curl,97710324,2026-04-07T09:59:09Z,200,1,"msvc, CM arm64-windows schannel U",other,none,
+24069657640,strapi/strapi,19537185,2026-04-07T07:26:17Z,200,1,check-pr-status,lint,annotation,The PR must
+24058910192,duckdb/duckdb,89573949,2026-04-07T00:58:27Z,200,0,,other,no_failed_job,
+23972383816,curl/curl,214388298,2026-04-04T05:35:45Z,200,1,linkcheck,lint,job_name,linkcheck
+23970658579,opencv/opencv,212509883,2026-04-04T03:47:21Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+23966864928,facebook/react,94341022,2026-04-04T00:08:14Z,200,3,Run DevTools tests for versions (18.0),test,job_name,test
+23940051981,prometheus/prometheus,176196490,2026-04-03T08:35:44Z,200,1,check,lint,job_name,check
+23551836385,denoland/deno,2970,2026-03-25T16:22:48Z,200,3,test integration (1/2) release linux-x86_64,infrastructure,annotation,unable to access 'https://
+23432156918,strapi/strapi,2959688,2026-03-23T10:13:27Z,200,4,typescript (node: 24),lint,annotation,is possibly 'undefined'
+23378645425,curl/curl,97588317,2026-03-21T11:25:30Z,200,9,"OpenBSD, CM clang libressl x86_64",infrastructure,annotation,The process '/usr/bin/ssh' failed
+23261295754,duckdb/duckdb,155859120,2026-03-18T18:43:52Z,200,1,"External Extensions / Build / Linux (linux_amd64, ubuntu-24.04, x64-linux-release, x64-linux-release, true, false)",build,job_name,Build
+22955655201,rust-lang/rust,817415,2026-03-11T13:44:38Z,200,8,PR - aarch64-gnu-llvm-20-2,other,none,
+22906354651,duckdb/duckdb,16764607,2026-03-10T14:03:12Z,200,1,Regression Tests,test,job_name,Regression
+22905141608,tensorflow/tensorflow,10066984,2026-03-10T13:36:09Z,200,1,PyLint,lint,job_name,PyLint
+22897927687,docker/cli,92398885,2026-03-10T10:23:37Z,200,1,check-changelog,lint,annotation,Changelog
+22841042534,opencv/opencv,26504002,2026-03-09T06:21:00Z,200,1,"Windows / Windows (x86, base, 4.x)",test,annotation,Testing FAIL
+22768746011,duckdb/duckdb,14913382,2026-03-06T14:55:59Z,200,1,Windows (64 Bit),test,annotation,Wrong result in query
+22762915588,duckdb/duckdb,22088527,2026-03-06T12:11:43Z,200,1,Format Check,lint,job_name,Format
+22632887341,duckdb/duckdb,14913380,2026-03-03T16:36:27Z,200,2,Linux CLI (amd64-musl),other,none,
+22492780780,docker/cli,13745641,2026-02-27T15:39:32Z,200,2,"tests (local, debian, rc)",test,job_name,test
+22453639734,bitcoin/bitcoin,66331447,2026-02-26T17:33:02Z,200,1,macOS native,other,none,
+22421818513,helm/helm,116594022,2026-02-26T00:10:34Z,200,1,govulncheck,lint,job_name,vulncheck
+22380988518,django/django,21767459,2026-02-25T03:33:59Z,200,1,Byte-compiled Django with no source files (only .pyc files),build,job_name,compile
+22330342853,facebook/react,144504025,2026-02-24T00:02:35Z,200,5,ESLint v7,lint,job_name,ESLint
+21964410516,pallets/flask,1367898,2026-02-12T21:11:14Z,404,0,,,unavailable,
+21833399834,duckdb/duckdb,22052453,2026-02-09T16:48:55Z,404,0,,,unavailable,
+21490554674,hashicorp/terraform,138445617,2026-01-29T18:45:17Z,404,0,,,unavailable,
+20997709237,numpy/numpy,66948014,2026-01-14T14:29:21Z,404,0,,,unavailable,
+20747336757,tailwindlabs/tailwindcss,13027961,2026-01-06T11:46:17Z,404,0,,,unavailable,
+20135824207,actions/cache,2505148,2025-12-11T14:06:47Z,404,0,,,unavailable,
+20060951103,tailwindlabs/tailwindcss,12914688,2025-12-09T10:54:22Z,404,0,,,unavailable,
+19508336579,facebook/react,109747447,2025-11-19T16:18:12Z,404,0,,,unavailable,
+19436034403,helm/helm,50024049,2025-11-17T16:02:56Z,404,0,,,unavailable,
+24577522346,tensorflow/tensorflow,248743471,2026-04-17T17:13:27Z,200,2,build-linux-x86-cuda / build-and-test,infrastructure,annotation,custom container implementation failed
+24532702593,systemd/systemd,3936677,2026-04-16T20:36:26Z,200,1,"ci (fedora, rawhide, ubuntu-24.04, 0, -Og, 0, 0, 0, 0)",other,none,
+24516503166,duckdb/duckdb,14913383,2026-04-16T14:39:44Z,200,2,prepare,dependency,job_name,prepare
+24444000185,strapi/strapi,39957485,2026-04-15T08:18:37Z,200,0,,infrastructure,no_jobs_started,
+24433111264,flutter/flutter,36669197,2026-04-15T02:22:45Z,200,1,coverage,test,job_name,coverage
+24404175048,home-assistant/core,1777664,2026-04-14T14:17:56Z,200,6,Check pylint,lint,job_name,Check
+24314586737,microsoft/vscode,244367662,2026-04-12T19:29:20Z,200,0,,infrastructure,no_jobs_started,
+24285699746,curl/curl,804123,2026-04-11T15:34:09Z,200,1,AM clang OpenSSL SecTrust,other,none,
+24284459459,denoland/deno,254549617,2026-04-11T14:25:13Z,200,3,test node_compat release windows-x86_64,test,job_name,test
+24256860429,microsoft/vscode,4196599,2026-04-10T18:02:08Z,200,1,Linux / Electron,other,none,
+24192449077,python/cpython,6676,2026-04-09T13:20:56Z,200,20,Check if generated files are up to date,lint,job_name,Check
+24128225923,curl/curl,100562364,2026-04-08T09:27:52Z,200,1,CM libressl,other,none,
+24121248300,flutter/flutter,257103151,2026-04-08T06:25:38Z,200,0,,infrastructure,no_jobs_started,
+24111960735,duckdb/duckdb,61151043,2026-04-08T00:58:54Z,200,2,Release Assertions OSX Storage,test,annotation,Wrong result in query
+24089201353,prometheus/prometheus,34174364,2026-04-07T15:17:52Z,200,1,More Go tests,test,job_name,test
+24085428711,curl/curl,34788117,2026-04-07T14:00:30Z,200,1,AM openssl i686,other,none,
+24066521828,curl/curl,97710324,2026-04-07T05:49:12Z,200,1,"dl-mingw, CM 15.1.0-x86_64 schannel +analyzer",other,none,
+24046517886,strapi/strapi,19537185,2026-04-06T19:09:26Z,200,1,check-pr-status,lint,annotation,The PR must
+24014510145,duckdb/duckdb,89573949,2026-04-06T01:00:06Z,200,0,,other,no_failed_job,
+23935535150,curl/curl,214388298,2026-04-03T05:43:26Z,200,1,linkcheck,lint,job_name,linkcheck
+23933021322,opencv/opencv,212509883,2026-04-03T03:54:59Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+23927807561,facebook/react,94341022,2026-04-03T00:09:23Z,200,3,Run DevTools tests for versions (17.0),test,job_name,test
+23894702590,prometheus/prometheus,176196490,2026-04-02T09:52:21Z,200,1,check,lint,job_name,check
+23541050552,denoland/deno,2970,2026-03-25T12:29:56Z,200,2,build debug macos-x86_64,infrastructure,annotation,ENOTFOUND
+23378295995,curl/curl,97588317,2026-03-21T11:05:06Z,200,9,"OpenBSD, CM clang libressl x86_64",infrastructure,annotation,The process '/usr/bin/ssh' failed
+23254209316,duckdb/duckdb,155859120,2026-03-18T16:01:50Z,200,1,"External Extensions / Build / Linux (linux_amd64, ubuntu-24.04, x64-linux-release, x64-linux-release, true, false)",build,job_name,Build
+23247621773,strapi/strapi,2959688,2026-03-18T13:41:31Z,200,12,"[EE] API Integration (sqlite, client: better-sqlite3, node: 24, shard: 4/4)",test,job_name,Integration
+22932440630,rust-lang/rust,817415,2026-03-11T01:36:15Z,200,8,PR - aarch64-gnu-llvm-20-1,other,none,
+22905140738,tensorflow/tensorflow,10066984,2026-03-10T13:36:07Z,200,1,PyLint,lint,job_name,PyLint
+22897927715,docker/cli,92398885,2026-03-10T10:23:37Z,200,1,check-changelog,lint,annotation,Changelog
+22749961389,opencv/opencv,26504002,2026-03-06T05:06:18Z,200,1,Ubuntu2004-x64-OpenVINO / BuildAndTest,test,job_name,Test
+22717986422,duckdb/duckdb,14913382,2026-03-05T12:30:25Z,200,1,Windows (64 Bit),test,annotation,Query unexpectedly
+22714333028,duckdb/duckdb,22088527,2026-03-05T10:47:50Z,200,1,Format Check,lint,job_name,Format
+22549645304,duckdb/duckdb,16764607,2026-03-01T18:23:59Z,200,1,Regression Tests,test,job_name,Regression
+22496115973,duckdb/duckdb,14913380,2026-02-27T17:12:17Z,200,4,Linux CLI (amd64),other,none,
+22450655437,bitcoin/bitcoin,66331447,2026-02-26T16:14:40Z,200,1,TSan,test,job_name,TSan
+22375897607,helm/helm,116594022,2026-02-25T00:12:52Z,200,1,govulncheck,lint,job_name,vulncheck
+22335450024,django/django,21767459,2026-02-24T03:33:42Z,200,1,Byte-compiled Django with no source files (only .pyc files),build,job_name,compile
+22330301469,facebook/react,144504025,2026-02-24T00:01:05Z,200,5,ESLint v9,lint,job_name,ESLint
+22316205398,docker/cli,13745641,2026-02-23T16:58:20Z,200,2,"tests (local, debian, 28)",test,job_name,test
+21964306366,pallets/flask,1367898,2026-02-12T21:07:53Z,404,0,,,unavailable,
+21676075192,duckdb/duckdb,22052453,2026-02-04T14:49:50Z,404,0,,,unavailable,
+21489632988,hashicorp/terraform,138445617,2026-01-29T18:14:59Z,404,0,,,unavailable,
+20939203691,numpy/numpy,66948014,2026-01-12T23:53:57Z,404,0,,,unavailable,
+20541789892,tailwindlabs/tailwindcss,13027961,2025-12-27T16:56:32Z,404,0,,,unavailable,
+20135776675,actions/cache,2505148,2025-12-11T14:05:11Z,404,0,,,unavailable,
+24576905254,tensorflow/tensorflow,248743471,2026-04-17T16:58:36Z,200,2,build-linux-x86-cpu / build-and-test,infrastructure,annotation,custom container implementation failed
+24529041473,systemd/systemd,3936677,2026-04-16T19:12:36Z,200,2,"ci (fedora, rawhide, ubuntu-24.04, 0, -Og, 0, 0, 0, 0)",other,none,
+24509298582,duckdb/duckdb,14913383,2026-04-16T12:07:27Z,200,2,prepare,dependency,job_name,prepare
+24441589223,strapi/strapi,39957485,2026-04-15T07:16:53Z,200,0,,infrastructure,no_jobs_started,
+24432870000,flutter/flutter,36669197,2026-04-15T02:13:32Z,200,1,coverage,test,job_name,coverage
+24403736860,home-assistant/core,1777664,2026-04-14T14:09:25Z,200,6,Check all requirements,lint,job_name,Check
+24314411072,microsoft/vscode,244367662,2026-04-12T19:20:10Z,200,0,,infrastructure,no_jobs_started,
+24277989446,denoland/deno,254549617,2026-04-11T07:48:50Z,200,3,test node_compat release windows-x86_64,test,job_name,test
+24213991497,microsoft/vscode,4196599,2026-04-09T21:22:07Z,200,1,Linux / Electron,other,none,
+24178196315,curl/curl,804123,2026-04-09T07:31:00Z,200,1,CM clang wolfSSL !ldap brotli zstd,other,none,
+24162477072,python/cpython,6676,2026-04-08T22:42:30Z,200,2,macOS / build and test (macos-26),test,job_name,test
+24128171700,curl/curl,100562364,2026-04-08T09:26:37Z,200,1,AM openssl,other,none,
+24118408802,flutter/flutter,257103151,2026-04-08T04:52:30Z,200,0,,infrastructure,no_jobs_started,
+24111959318,duckdb/duckdb,61151043,2026-04-08T00:58:51Z,200,5,Release Assertions OSX Storage,test,annotation,Wrong result in query
+24089116024,prometheus/prometheus,34174364,2026-04-07T15:16:03Z,200,1,golangci-lint,lint,job_name,golangci
+24082263369,curl/curl,34788117,2026-04-07T12:51:15Z,200,1,CM thread-sanitizer,test,job_name,sanitiz
+24054543537,curl/curl,97710324,2026-04-06T22:34:09Z,200,1,"mingw, CM ucrt-x86_64 schannel U torture 1",test,job_name,torture
+23991231910,duckdb/duckdb,89573949,2026-04-05T01:01:19Z,200,0,,other,no_failed_job,
+23949877839,strapi/strapi,19537185,2026-04-03T14:34:15Z,200,1,check-pr-status,lint,annotation,The PR must
+23890570398,prometheus/prometheus,176196490,2026-04-02T08:04:10Z,200,1,check,lint,job_name,check
+23885928903,curl/curl,214388298,2026-04-02T05:43:20Z,200,1,linkcheck,lint,job_name,linkcheck
+23882967141,opencv/opencv,212509883,2026-04-02T03:54:35Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+23877044858,facebook/react,94341022,2026-04-02T00:08:32Z,200,3,Run DevTools tests for versions (17.0),test,job_name,test
+23536231477,denoland/deno,2970,2026-03-25T10:24:18Z,200,3,wpt release linux-x86_64,build,job_name,release
+23253532940,duckdb/duckdb,155859120,2026-03-18T15:47:24Z,200,1,"External Extensions / Build / Linux (linux_amd64, ubuntu-24.04, x64-linux-release, x64-linux-release, true, false)",build,job_name,Build
+23204924264,strapi/strapi,2959688,2026-03-17T16:28:42Z,200,2,[EE] e2e (browser: chromium) (shard: 1/4),test,job_name,e2e
+23200400175,curl/curl,97588317,2026-03-17T14:52:00Z,200,1,"FreeBSD, AM clang openssl x86_64",infrastructure,annotation,The process '/usr/bin/ssh' failed
+22905138738,tensorflow/tensorflow,10066984,2026-03-10T13:36:05Z,200,1,PyLint,lint,job_name,PyLint
+22861294491,rust-lang/rust,817415,2026-03-09T15:36:43Z,200,9,PR - x86_64-gnu-tools,other,none,
+22713131603,opencv/opencv,26504002,2026-03-05T10:15:34Z,200,1,macOS-ARM64-Vulkan / BuildAndTest,test,job_name,Test
+22668079592,duckdb/duckdb,22088527,2026-03-04T11:49:41Z,200,1,Format Check,lint,job_name,Format
+22632887406,duckdb/duckdb,14913382,2026-03-03T16:36:27Z,200,1,Windows (64 Bit),test,annotation,Wrong result in query
+22496115967,duckdb/duckdb,16764607,2026-02-27T17:12:17Z,200,4,Regression Test Join Order Plan Cost,test,job_name,Regression
+22492186466,duckdb/duckdb,14913380,2026-02-27T15:23:46Z,200,4,Linux CLI (amd64-musl),other,none,
+22366099967,bitcoin/bitcoin,66331447,2026-02-24T19:12:43Z,200,1,macOS native,other,none,
+22330593415,helm/helm,116594022,2026-02-24T00:11:39Z,200,1,govulncheck,lint,job_name,vulncheck
+22329582052,facebook/react,144504025,2026-02-23T23:35:55Z,200,5,ESLint v9,lint,job_name,ESLint
+22249489064,django/django,21767459,2026-02-21T03:29:03Z,200,1,Byte-compiled Django with no source files (only .pyc files),build,job_name,compile
+22075783605,docker/cli,13745641,2026-02-16T19:52:35Z,404,0,,,unavailable,
+21964267703,pallets/flask,1367898,2026-02-12T21:06:39Z,404,0,,,unavailable,
+21672220713,duckdb/duckdb,22052453,2026-02-04T12:54:01Z,404,0,,,unavailable,
+21164553266,hashicorp/terraform,138445617,2026-01-20T08:28:15Z,404,0,,,unavailable,
+21060875320,docker/cli,92398885,2026-01-16T08:47:36Z,404,0,,,unavailable,
+20432824020,tailwindlabs/tailwindcss,13027961,2025-12-22T13:09:22Z,404,0,,,unavailable,
+20096641815,actions/cache,2505148,2025-12-10T11:13:02Z,404,0,,,unavailable,
+24576499031,tensorflow/tensorflow,248743471,2026-04-17T16:48:34Z,200,1,build-linux-x86-cpu / build-and-test,infrastructure,annotation,custom container implementation failed
+24526671442,systemd/systemd,3936677,2026-04-16T18:19:06Z,200,3,"ci (fedora, rawhide, ubuntu-24.04, 0, -Og, 0, 0, 0, 0)",other,none,
+24504093561,duckdb/duckdb,14913383,2026-04-16T09:59:28Z,200,2,Tidy Check,lint,job_name,Tidy
+24441337623,strapi/strapi,39957485,2026-04-15T07:10:11Z,200,0,,infrastructure,no_jobs_started,
+24401495418,home-assistant/core,1777664,2026-04-14T13:24:45Z,200,1,Run mysql:8.0.32 tests Python 3.14.2,timeout,annotation,has timed out
+24355498649,flutter/flutter,36669197,2026-04-13T16:48:13Z,200,1,coverage,test,job_name,coverage
+24314368264,microsoft/vscode,244367662,2026-04-12T19:17:55Z,200,0,,infrastructure,no_jobs_started,
+24212963729,microsoft/vscode,4196599,2026-04-09T20:57:03Z,200,1,Compile & Hygiene,lint,annotation,is not assignable to type
+24206204426,denoland/deno,254549617,2026-04-09T18:18:11Z,200,3,build release macos-x86_64,build,job_name,build
+24159846219,curl/curl,804123,2026-04-08T21:33:03Z,200,1,CM clang OpenSSL event-based,timeout,annotation,has timed out
+24118404941,flutter/flutter,257103151,2026-04-08T04:52:22Z,200,0,,infrastructure,no_jobs_started,
+24111242477,curl/curl,100562364,2026-04-08T00:32:05Z,200,2,CM wolfssl,other,none,
+24088968503,prometheus/prometheus,34174364,2026-04-07T15:12:58Z,200,1,Go tests,test,job_name,test
+24075617691,curl/curl,34788117,2026-04-07T09:59:09Z,200,2,CM boringssl,other,none,
+24058910659,duckdb/duckdb,61151043,2026-04-07T00:58:28Z,200,4,Release Assertions OSX Storage,test,annotation,Wrong result in query
+24020514435,python/cpython,6676,2026-04-06T05:48:04Z,200,7,Hypothesis tests on Ubuntu,test,job_name,test
+24009394427,curl/curl,97710324,2026-04-05T20:04:03Z,200,1,"msvc, CM x64-windows openssl +examples",other,none,
+23967744507,duckdb/duckdb,89573949,2026-04-04T00:53:06Z,200,0,,other,no_failed_job,
+23895796789,strapi/strapi,19537185,2026-04-02T10:21:42Z,200,1,check-pr-status,lint,annotation,The PR must
+23856319847,prometheus/prometheus,176196490,2026-04-01T15:22:12Z,200,1,check,lint,job_name,check
+23834050242,curl/curl,214388298,2026-04-01T05:48:31Z,200,1,linkcheck,lint,job_name,linkcheck
+23831291640,opencv/opencv,212509883,2026-04-01T04:02:00Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+23825377509,facebook/react,94341022,2026-04-01T00:10:34Z,200,3,Run DevTools tests for versions (18.2),test,job_name,test
+23533306729,denoland/deno,2970,2026-03-25T09:10:06Z,200,2,test node_compat release windows-x86_64,test,job_name,test
+23249630494,duckdb/duckdb,155859120,2026-03-18T14:26:08Z,200,1,"External Extensions / Build / Linux (linux_amd64, ubuntu-24.04, x64-linux-release, x64-linux-release, true, false)",build,job_name,Build
+23189595367,strapi/strapi,2959688,2026-03-17T10:24:36Z,200,2,[EE] e2e (browser: chromium) (shard: 1/4),test,job_name,e2e
+22905139031,tensorflow/tensorflow,10066984,2026-03-10T13:36:05Z,200,1,PyLint,lint,job_name,PyLint
+22775638008,rust-lang/rust,817415,2026-03-06T18:01:34Z,200,8,PR - aarch64-gnu-llvm-20-1,other,none,
+22587504560,opencv/opencv,26504002,2026-03-02T17:24:11Z,200,3,Ubuntu2004-x64-OpenVINO / BuildAndTest,test,job_name,Test
+22579369827,duckdb/duckdb,22088527,2026-03-02T14:02:04Z,200,1,Format Check,lint,job_name,Format
+22496115974,duckdb/duckdb,14913382,2026-02-27T17:12:17Z,200,1,Windows (64 Bit),other,none,
+22492995664,duckdb/duckdb,16764607,2026-02-27T15:45:10Z,200,4,Regression Test Join Order Plan Cost,test,job_name,Regression
+22392839756,duckdb/duckdb,14913380,2026-02-25T10:29:51Z,200,4,Linux CLI (amd64-musl),other,none,
+22329305550,facebook/react,144504025,2026-02-23T23:26:31Z,200,5,ESLint v6,lint,job_name,ESLint
+22314419940,bitcoin/bitcoin,66331447,2026-02-23T16:10:58Z,200,1,"i686, no IPC",other,none,
+22288421832,helm/helm,116594022,2026-02-23T00:11:42Z,200,1,govulncheck,lint,job_name,vulncheck
+22167435089,django/django,21767459,2026-02-19T03:34:08Z,404,0,,,unavailable,
+21953556547,docker/cli,13745641,2026-02-12T15:46:19Z,404,0,,,unavailable,
+21766384600,pallets/flask,1367898,2026-02-06T21:23:03Z,404,0,,,unavailable,
+21606170350,duckdb/duckdb,22052453,2026-02-02T20:39:44Z,404,0,,,unavailable,
+21071069290,hashicorp/terraform,138445617,2026-01-16T15:07:59Z,404,0,,,unavailable,
+21060875101,docker/cli,92398885,2026-01-16T08:47:36Z,404,0,,,unavailable,
+20411627722,tailwindlabs/tailwindcss,13027961,2025-12-21T15:03:02Z,404,0,,,unavailable,
+20070414000,actions/cache,2505148,2025-12-09T16:16:04Z,404,0,,,unavailable,
+24575193867,tensorflow/tensorflow,248743471,2026-04-17T16:17:14Z,200,1,build-linux-x86-cpu / build-and-test,infrastructure,annotation,custom container implementation failed
+24525003967,systemd/systemd,3936677,2026-04-16T17:41:27Z,200,10,"ci (ubuntu, resolute, ubuntu-24.04, 0, -Og, 0, 0, 0, 0)",other,none,
+24498614884,duckdb/duckdb,14913383,2026-04-16T07:49:54Z,200,2,prepare,dependency,job_name,prepare
+24401621595,strapi/strapi,39957485,2026-04-14T13:27:18Z,200,0,,infrastructure,no_jobs_started,
+24399209604,home-assistant/core,1777664,2026-04-14T12:35:33Z,200,1,Run postgres:15.2 tests Python 3.14.2,timeout,annotation,has timed out
+24313973974,microsoft/vscode,244367662,2026-04-12T18:57:25Z,200,0,,infrastructure,no_jobs_started,
+24272820049,flutter/flutter,36669197,2026-04-11T02:41:58Z,200,1,coverage,test,job_name,coverage
+24211128917,microsoft/vscode,4196599,2026-04-09T20:13:53Z,200,6,Linux / Browser,other,none,
+24201328222,denoland/deno,254549617,2026-04-09T16:26:48Z,200,2,test node_compat release windows-x86_64,test,job_name,test
+24128225980,curl/curl,804123,2026-04-08T09:27:52Z,200,1,CM clang OpenSSL event-based,timeout,annotation,has timed out
+24117792880,flutter/flutter,257103151,2026-04-08T04:30:51Z,200,0,,infrastructure,no_jobs_started,
+24088939545,prometheus/prometheus,34174364,2026-04-07T15:12:21Z,200,2,More Go tests,test,job_name,test
+24087023212,curl/curl,100562364,2026-04-07T14:33:35Z,200,2,CM libressl,other,none,
+24058908739,duckdb/duckdb,61151043,2026-04-07T00:58:24Z,200,4,Release Assertions OSX Storage,test,annotation,Wrong result in query
+24002425408,curl/curl,97710324,2026-04-05T13:23:23Z,200,1,"mingw, CM ucrt-x86_64 schannel U torture 1",test,job_name,torture
+23976877845,python/cpython,6676,2026-04-04T10:16:27Z,200,2,macOS / build and test (macos-26),test,job_name,test
+23928985428,duckdb/duckdb,89573949,2026-04-03T00:57:19Z,200,1,static-libraries / Windows MingW static libs,other,none,
+23895790824,strapi/strapi,19537185,2026-04-02T10:21:32Z,200,1,check-pr-status,lint,annotation,The PR must
+23806726535,prometheus/prometheus,176196490,2026-03-31T15:55:01Z,200,1,check,lint,job_name,check
+23805138689,curl/curl,34788117,2026-03-31T15:20:19Z,200,1,CM boringssl,other,none,
+23782459470,curl/curl,214388298,2026-03-31T05:44:29Z,200,1,linkcheck,lint,job_name,linkcheck
+23779716899,opencv/opencv,212509883,2026-03-31T03:57:22Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+23773955533,facebook/react,94341022,2026-03-31T00:10:04Z,200,3,Run DevTools tests for versions (18.0),test,job_name,test
+23532918140,denoland/deno,2970,2026-03-25T08:59:41Z,200,2,test node_compat release windows-x86_64,test,job_name,test
+23249192210,duckdb/duckdb,155859120,2026-03-18T14:16:42Z,200,1,"External Extensions / Build / Linux (linux_amd64, ubuntu-24.04, x64-linux-release, x64-linux-release, true, false)",build,job_name,Build
+22905136760,tensorflow/tensorflow,10066984,2026-03-10T13:36:02Z,200,1,PyLint,lint,job_name,PyLint
+22767231511,rust-lang/rust,817415,2026-03-06T14:16:06Z,200,5,PR - x86_64-gnu-tools,lint,annotation,clippy
+22756664840,strapi/strapi,2959688,2026-03-06T09:06:53Z,200,2,[EE] e2e (browser: webkit) (shard: 1/4),test,job_name,e2e
+22578385377,duckdb/duckdb,22088527,2026-03-02T13:35:57Z,200,1,Tidy Check,lint,job_name,Tidy
+22578092429,opencv/opencv,26504002,2026-03-02T13:27:50Z,200,3,Ubuntu2004-x64-CUDA / BuildAndTest,test,job_name,Test
+22492995672,duckdb/duckdb,14913382,2026-02-27T15:45:10Z,200,1,Windows (64 Bit),other,none,
+22389661639,duckdb/duckdb,14913380,2026-02-25T09:00:32Z,200,4,Linux CLI (amd64),test,annotation,Wrong result in query
+22307163265,bitcoin/bitcoin,66331447,2026-02-23T12:59:36Z,200,1,No wallet,other,none,
+22275430490,duckdb/duckdb,16764607,2026-02-22T10:32:12Z,200,1,Regression Test Join Order Plan Cost,test,job_name,Regression
+22266985708,helm/helm,116594022,2026-02-22T00:10:08Z,200,1,govulncheck,lint,job_name,vulncheck
+22084998589,django/django,21767459,2026-02-17T03:34:07Z,404,0,,,unavailable,
+21947871440,docker/cli,13745641,2026-02-12T13:08:01Z,404,0,,,unavailable,
+21642396406,pallets/flask,1367898,2026-02-03T18:22:26Z,404,0,,,unavailable,
+21605648987,facebook/react,144504025,2026-02-02T20:17:34Z,404,0,,,unavailable,
+21060875243,docker/cli,92398885,2026-01-16T08:47:36Z,404,0,,,unavailable,
+20342770211,tailwindlabs/tailwindcss,13027961,2025-12-18T15:51:03Z,404,0,,,unavailable,
+20070358490,actions/cache,2505148,2025-12-09T16:14:19Z,404,0,,,unavailable,
+24574785105,tensorflow/tensorflow,248743471,2026-04-17T16:07:40Z,200,1,build-linux-x86-cpu / build-and-test,infrastructure,annotation,custom container implementation failed
+24519932693,systemd/systemd,3936677,2026-04-16T15:49:05Z,200,3,"ci (fedora, rawhide, ubuntu-24.04, 0, -Og, 0, 0, 0, 0)",other,none,
+24486435025,duckdb/duckdb,14913383,2026-04-16T01:05:03Z,200,4,Tidy Check,lint,job_name,Tidy
+24401091499,strapi/strapi,39957485,2026-04-14T13:16:17Z,200,0,,infrastructure,no_jobs_started,
+24396881886,home-assistant/core,1777664,2026-04-14T11:40:00Z,200,1,Run mysql:8.0.32 tests Python 3.14.2,test,job_name,mysql
+24313936710,microsoft/vscode,244367662,2026-04-12T18:55:19Z,200,0,,infrastructure,no_jobs_started,
+24207483872,microsoft/vscode,4196599,2026-04-09T18:47:28Z,200,13,Compile & Hygiene,build,job_name,Compile
+24199853284,denoland/deno,254549617,2026-04-09T15:54:44Z,200,3,build release linux-x86_64,build,job_name,build
+24196552293,flutter/flutter,36669197,2026-04-09T14:46:19Z,200,1,coverage,test,job_name,coverage
+24117788831,flutter/flutter,257103151,2026-04-08T04:30:42Z,200,0,,infrastructure,no_jobs_started,
+24088126359,prometheus/prometheus,34174364,2026-04-07T14:56:04Z,200,1,golangci-lint,lint,job_name,golangci
+24086693569,curl/curl,100562364,2026-04-07T14:26:51Z,200,1,CM libressl,other,none,
+24082263322,curl/curl,804123,2026-04-07T12:51:15Z,200,1,AM clang OpenSSL SecTrust,timeout,annotation,has timed out
+24014508956,duckdb/duckdb,61151043,2026-04-06T01:00:03Z,200,4,Build DuckDB,build,job_name,Build
+23951425223,python/cpython,6676,2026-04-03T15:23:08Z,200,2,macOS / build and test (macos-26-intel),infrastructure,annotation,The hosted runner
+23928984852,duckdb/duckdb,89573949,2026-04-03T00:57:17Z,200,2,static-libraries / Windows MingW static libs,other,none,
+23906068812,curl/curl,97710324,2026-04-02T14:40:44Z,200,3,"cygwin, CM x86_64 openssl",infrastructure,annotation,(Parameter 'expression')
+23895790987,strapi/strapi,19537185,2026-04-02T10:21:32Z,200,1,check-pr-status,lint,annotation,The PR must
+23794224201,prometheus/prometheus,176196490,2026-03-31T11:09:03Z,200,1,check,lint,job_name,check
+23784813158,curl/curl,34788117,2026-03-31T07:02:59Z,200,2,CM openssl -O3 libssh valgrind 2,test,job_name,valgrind
+23730046555,curl/curl,214388298,2026-03-30T05:51:44Z,200,1,linkcheck,lint,job_name,linkcheck
+23727331266,opencv/opencv,212509883,2026-03-30T04:00:56Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+23722390682,facebook/react,94341022,2026-03-30T00:09:42Z,200,3,Run DevTools tests for versions (18.2),test,job_name,test
+23531082237,denoland/deno,2970,2026-03-25T08:07:31Z,200,3,test node_compat release macos-x86_64,test,job_name,test
+23247350497,duckdb/duckdb,155859120,2026-03-18T13:35:15Z,200,1,"External Extensions / Build / Linux (linux_amd64, ubuntu-24.04, x64-linux-release, x64-linux-release, true, false)",build,job_name,Build
+22905135149,tensorflow/tensorflow,10066984,2026-03-10T13:36:00Z,200,1,PyLint,lint,job_name,PyLint
+22740510751,rust-lang/rust,817415,2026-03-05T23:03:32Z,200,5,PR - x86_64-gnu-tools,lint,annotation,clippy
+22719493644,strapi/strapi,2959688,2026-03-05T13:11:23Z,200,5,"[CE] API Integration (mysql:latest, package: mysql2}, node: 20, shard: 4/4)",test,job_name,Integration
+22521152207,opencv/opencv,26504002,2026-02-28T12:55:09Z,200,2,"Windows / Windows (x64, base, 4.x)",test,annotation,Testing FAIL
+22496115975,duckdb/duckdb,22088527,2026-02-27T17:12:17Z,200,1,Tidy Check,lint,job_name,Tidy
+22492186470,duckdb/duckdb,14913382,2026-02-27T15:23:46Z,200,1,Windows (64 Bit),other,none,
+22323470708,duckdb/duckdb,14913380,2026-02-23T20:26:03Z,200,4,Linux CLI (arm64),test,annotation,test_state_export_struct
+22306800386,bitcoin/bitcoin,66331447,2026-02-23T12:48:59Z,200,1,32 bit ARM,other,none,
+22246155611,helm/helm,116594022,2026-02-21T00:11:10Z,200,1,govulncheck,lint,job_name,vulncheck
+22178648223,duckdb/duckdb,16764607,2026-02-19T10:47:50Z,404,0,,,unavailable,
+22010350805,django/django,21767459,2026-02-14T03:31:24Z,404,0,,,unavailable,
+21913109386,docker/cli,13745641,2026-02-11T16:17:27Z,404,0,,,unavailable,
+21642349856,pallets/flask,1367898,2026-02-03T18:20:59Z,404,0,,,unavailable,
+21605642509,facebook/react,144504025,2026-02-02T20:17:17Z,404,0,,,unavailable,
+21060875072,docker/cli,92398885,2026-01-16T08:47:35Z,404,0,,,unavailable,
+20325037173,tailwindlabs/tailwindcss,13027961,2025-12-18T03:27:55Z,404,0,,,unavailable,
+20061484859,actions/cache,2505148,2025-12-09T11:13:44Z,404,0,,,unavailable,
+24573764571,tensorflow/tensorflow,248743471,2026-04-17T15:44:12Z,200,1,build-linux-x86-cpu / build-and-test,infrastructure,annotation,custom container implementation failed
+24517375122,systemd/systemd,3936677,2026-04-16T14:56:53Z,200,2,"ci (fedora, rawhide, ubuntu-24.04, 0, -Og, 0, 0, 0, 0)",other,none,
+24468787171,duckdb/duckdb,14913383,2026-04-15T17:32:07Z,200,2,prepare,dependency,job_name,prepare
+24401061432,strapi/strapi,39957485,2026-04-14T13:15:40Z,200,0,,infrastructure,no_jobs_started,
+24392048278,home-assistant/core,1777664,2026-04-14T09:40:17Z,200,1,Run tests Python 3.14.2 (7),test,annotation,test_can_set_level_from_store
+24313622135,microsoft/vscode,244367662,2026-04-12T18:38:40Z,200,0,,infrastructure,no_jobs_started,
+24198917202,denoland/deno,254549617,2026-04-09T15:35:03Z,200,2,wpt release linux-x86_64,build,job_name,release
+24177647409,flutter/flutter,36669197,2026-04-09T07:16:12Z,200,1,coverage,test,job_name,coverage
+24152243474,microsoft/vscode,4196599,2026-04-08T18:40:13Z,200,1,Compile & Hygiene,build,job_name,Compile
+24117572529,flutter/flutter,257103151,2026-04-08T04:23:13Z,200,0,,infrastructure,no_jobs_started,
+24085891988,curl/curl,100562364,2026-04-07T14:10:19Z,200,2,CM gnutls,other,none,
+24084734131,prometheus/prometheus,34174364,2026-04-07T13:45:50Z,200,1,golangci-lint,lint,job_name,golangci
+23991232096,duckdb/duckdb,61151043,2026-04-05T01:01:20Z,200,4,Release Assertions OSX Storage,test,annotation,Wrong result in query
+23951308627,python/cpython,6676,2026-04-03T15:19:34Z,200,2,macOS / build and test (macos-26-intel),infrastructure,annotation,The hosted runner
+23928984108,duckdb/duckdb,89573949,2026-04-03T00:57:16Z,200,5,"extensions / Main Extensions / Build / Windows (windows_arm64, windows-11-arm, arm64-windows-static-md-release-vs2019comp, arm64-windows...",dependency,annotation,vcpkg install failed
+23912646846,curl/curl,804123,2026-04-02T17:13:09Z,200,1,CM clang OpenSSL event-based,timeout,annotation,has timed out
+23897757111,curl/curl,97710324,2026-04-02T11:16:05Z,200,3,"mingw, CM x86_64 schannel U torture 1",test,job_name,torture
+23895787418,strapi/strapi,19537185,2026-04-02T10:21:27Z,200,1,check-pr-status,lint,annotation,The PR must
+23794217822,prometheus/prometheus,176196490,2026-03-31T11:08:53Z,200,1,check,lint,job_name,check
+23719756274,curl/curl,34788117,2026-03-29T21:42:32Z,200,2,CM clang-tidy H3 c-ares !examples,lint,job_name,tidy
+23702514709,curl/curl,214388298,2026-03-29T05:43:46Z,200,1,linkcheck,lint,job_name,linkcheck
+23700922550,opencv/opencv,212509883,2026-03-29T03:59:04Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+23697379464,facebook/react,94341022,2026-03-29T00:08:43Z,200,3,Run DevTools tests for versions (18.0),test,job_name,test
+23512684895,denoland/deno,2970,2026-03-24T21:17:54Z,200,2,test node_compat release windows-x86_64,test,job_name,test
+23211843447,duckdb/duckdb,155859120,2026-03-17T19:08:53Z,200,1,Extension Autoloading Tests,test,annotation,Query unexpectedly
+22905134663,tensorflow/tensorflow,10066984,2026-03-10T13:35:59Z,200,1,PyLint,lint,job_name,PyLint
+22717813282,strapi/strapi,2959688,2026-03-05T12:25:40Z,200,2,unit_front (node: 20),test,job_name,unit
+22490147244,duckdb/duckdb,14913382,2026-02-27T14:27:16Z,200,1,Windows (64 Bit),other,none,
+22476447679,opencv/opencv,26504002,2026-02-27T07:05:18Z,200,2,Ubuntu2004-x64-OpenVINO / BuildAndTest,test,job_name,Test
+22453791240,rust-lang/rust,817415,2026-02-26T17:37:21Z,200,9,PR - tidy,lint,job_name,tidy
+22341674690,duckdb/duckdb,22088527,2026-02-24T07:54:36Z,200,1,Format Check,lint,job_name,Format
+22322326633,duckdb/duckdb,14913380,2026-02-23T19:52:34Z,200,4,Linux CLI (arm64),test,annotation,Wrong result in query
+22261676438,bitcoin/bitcoin,66331447,2026-02-21T18:06:47Z,200,1,"Windows, msvcrt, test cross-built",test,job_name,test
+22205607949,helm/helm,116594022,2026-02-20T00:10:31Z,404,0,,,unavailable,
+22055357005,duckdb/duckdb,16764607,2026-02-16T08:27:36Z,404,0,,,unavailable,
+21973647842,django/django,21767459,2026-02-13T03:35:31Z,404,0,,,unavailable,
+21712557847,docker/cli,13745641,2026-02-05T13:03:54Z,404,0,,,unavailable,
+21642326026,pallets/flask,1367898,2026-02-03T18:20:16Z,404,0,,,unavailable,
+20334216082,docker/cli,92398885,2025-12-18T10:40:54Z,404,0,,,unavailable,
+20324817720,tailwindlabs/tailwindcss,13027961,2025-12-18T03:15:44Z,404,0,,,unavailable,
+20061446282,actions/cache,2505148,2025-12-09T11:12:16Z,404,0,,,unavailable,
+24572144879,tensorflow/tensorflow,248743471,2026-04-17T15:07:51Z,200,1,build-linux-x86-cpu / build-and-test,infrastructure,annotation,custom container implementation failed
+24507751422,systemd/systemd,3936677,2026-04-16T11:29:36Z,200,7,"ci (debian, testing, ubuntu-24.04, 0, -Og, 0, 0, 0, 1)",test,job_name,test
+24465004330,duckdb/duckdb,14913383,2026-04-15T16:06:38Z,200,2,prepare,dependency,job_name,prepare
+24388334040,home-assistant/core,1777664,2026-04-14T08:12:30Z,200,1,Run postgres:15.2 tests Python 3.14.2,timeout,annotation,has timed out
+24387726965,strapi/strapi,39957485,2026-04-14T07:57:21Z,200,0,,infrastructure,no_jobs_started,
+24313378075,microsoft/vscode,244367662,2026-04-12T18:25:56Z,200,0,,infrastructure,no_jobs_started,
+24192170873,denoland/deno,254549617,2026-04-09T13:14:44Z,200,2,test node_compat release windows-x86_64,test,job_name,test
+24166206135,flutter/flutter,36669197,2026-04-09T00:38:51Z,200,1,coverage,test,job_name,coverage
+24117438556,flutter/flutter,257103151,2026-04-08T04:18:14Z,200,0,,infrastructure,no_jobs_started,
+24079785852,prometheus/prometheus,34174364,2026-04-07T11:49:28Z,200,1,golangci-lint,lint,job_name,golangci
+24075617716,curl/curl,100562364,2026-04-07T09:59:09Z,200,1,CM quiche,other,none,
+23991231400,duckdb/duckdb,61151043,2026-04-05T01:01:16Z,200,4,Release Assertions OSX Storage,test,annotation,Wrong result in query
+23922781879,python/cpython,6676,2026-04-02T21:26:26Z,200,2,macOS / build and test (macos-26-intel),infrastructure,annotation,The hosted runner
+23906972035,curl/curl,804123,2026-04-02T15:00:25Z,200,0,,other,no_failed_job,
+23897709878,curl/curl,97710324,2026-04-02T11:14:47Z,200,2,"msvc, CM x64-windows openssl +examples",timeout,annotation,exceeded the maximum execution time
+23878280764,duckdb/duckdb,89573949,2026-04-02T00:54:03Z,200,0,,other,no_failed_job,
+23841824493,strapi/strapi,19537185,2026-04-01T09:29:04Z,200,1,check-pr-status,lint,annotation,The PR must
+23784550326,prometheus/prometheus,176196490,2026-03-31T06:55:04Z,200,1,check,lint,job_name,check
+23714233278,curl/curl,34788117,2026-03-29T16:59:51Z,200,1,CM openssl torture 2,timeout,annotation,has timed out
+23678542518,curl/curl,214388298,2026-03-28T05:35:42Z,200,1,linkcheck,lint,job_name,linkcheck
+23676810279,opencv/opencv,212509883,2026-03-28T03:47:46Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+23672766318,facebook/react,94341022,2026-03-28T00:08:05Z,200,3,Run DevTools tests for versions (18.0),test,job_name,test
+23492800665,denoland/deno,2970,2026-03-24T13:47:24Z,200,2,test node_compat release windows-x86_64,test,job_name,test
+23195268442,duckdb/duckdb,155859120,2026-03-17T12:56:44Z,200,2,"External Extensions (2nd batch) / Build / MacOS (osx_amd64, x86_64, x64-osx-release, arm64-osx-release, false, false)",build,job_name,Build
+22905132107,tensorflow/tensorflow,10066984,2026-03-10T13:35:56Z,200,1,PyLint,lint,job_name,PyLint
+22715259561,strapi/strapi,2959688,2026-03-05T11:13:41Z,200,2,unit_front (node: 20),test,job_name,unit
+22447693726,duckdb/duckdb,14913382,2026-02-26T15:01:29Z,200,1,Windows (64 Bit),test,annotation,Wrong result in query
+22349309879,rust-lang/rust,817415,2026-02-24T11:42:32Z,200,1,Calculate job matrix,timeout,conclusion,cancelled
+22311914253,duckdb/duckdb,22088527,2026-02-23T15:07:56Z,200,1,Format Check,lint,job_name,Format
+22279874614,duckdb/duckdb,14913380,2026-02-22T15:24:10Z,200,4,Linux CLI (arm64),test,annotation,Query unexpectedly
+22273906557,opencv/opencv,26504002,2026-02-22T08:46:58Z,200,1,"Windows / Windows (x64, base, 4.x)",test,annotation,Testing FAIL
+22246875382,bitcoin/bitcoin,66331447,2026-02-21T00:46:17Z,200,1,previous releases,build,job_name,release
+21991915987,duckdb/duckdb,16764607,2026-02-13T15:12:43Z,404,0,,,unavailable,
+21773437342,django/django,21767459,2026-02-07T03:29:49Z,404,0,,,unavailable,
+21602007876,docker/cli,13745641,2026-02-02T18:16:41Z,404,0,,,unavailable,
+20334216103,docker/cli,92398885,2025-12-18T10:40:54Z,404,0,,,unavailable,
+20235985089,tailwindlabs/tailwindcss,13027961,2025-12-15T14:35:12Z,404,0,,,unavailable,
+20075978009,helm/helm,116594022,2025-12-09T19:29:36Z,404,0,,,unavailable,
+19439632683,pallets/flask,1367898,2025-11-17T18:05:59Z,404,0,,,unavailable,
+24571475544,tensorflow/tensorflow,248743471,2026-04-17T14:52:55Z,200,1,build-linux-x86-cpu / build-and-test,infrastructure,annotation,custom container implementation failed
+24499870436,systemd/systemd,3936677,2026-04-16T08:20:53Z,200,6,"ci (opensuse, tumbleweed, ubuntu-24.04, 0, -Og, 0, 0, 0, 0)",other,none,
+24453853101,duckdb/duckdb,14913383,2026-04-15T12:13:59Z,200,2,extensions / Deploy extensions,infrastructure,job_name,Deploy
+24385595040,strapi/strapi,39957485,2026-04-14T07:01:27Z,200,0,,infrastructure,no_jobs_started,
+24361864701,home-assistant/core,1777664,2026-04-13T19:11:24Z,200,1,Run postgres:15.2 tests Python 3.14.2,timeout,annotation,has timed out
+24313285188,microsoft/vscode,244367662,2026-04-12T18:21:05Z,200,0,,infrastructure,no_jobs_started,
+24191503154,denoland/deno,254549617,2026-04-09T12:59:57Z,200,2,test node_compat release windows-x86_64,test,job_name,test
+24164958916,flutter/flutter,36669197,2026-04-08T23:58:33Z,200,1,coverage,test,job_name,coverage
+24117434278,flutter/flutter,257103151,2026-04-08T04:18:04Z,200,0,,infrastructure,no_jobs_started,
+24079151032,prometheus/prometheus,34174364,2026-04-07T11:32:24Z,200,1,More Go tests,test,job_name,test
+23967744808,duckdb/duckdb,61151043,2026-04-04T00:53:07Z,200,2,Release Assertions OSX Storage,test,annotation,Wrong result in query
+23909202014,python/cpython,6676,2026-04-02T15:50:43Z,200,2,macOS / build and test (macos-26-intel),test,job_name,test
+23892346640,curl/curl,97710324,2026-04-02T08:50:52Z,200,1,"mingw, CM clang-x86_64 gnutls libssh",other,none,
+23878279726,duckdb/duckdb,89573949,2026-04-02T00:54:00Z,200,2,windows / Windows (32 Bit),test,annotation,"failed, but error message did not match expected error message: Invalid Input Error (test/sql/json/issues/issue10784.tes"
+23851447985,curl/curl,100562364,2026-04-01T13:36:46Z,200,1,CM openssl4,other,none,
+23851448006,curl/curl,804123,2026-04-01T13:36:46Z,200,1,CM clang OpenSSL gsasl AppleIDN SecTrust +examples,other,none,
+23841816616,strapi/strapi,19537185,2026-04-01T09:28:52Z,200,1,check-pr-status,lint,annotation,The PR must
+23734076492,prometheus/prometheus,176196490,2026-03-30T07:56:38Z,200,1,check,lint,job_name,check
+23655000933,curl/curl,34788117,2026-03-27T15:51:25Z,200,3,AM Alpine MUSL https-rr,infrastructure,annotation,(Parameter 'ContainerId')
+23633044950,curl/curl,214388298,2026-03-27T05:43:48Z,200,1,linkcheck,lint,job_name,linkcheck
+23630404256,opencv/opencv,212509883,2026-03-27T03:57:06Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+23624333290,facebook/react,94341022,2026-03-27T00:09:05Z,200,3,Run DevTools tests for versions (18.0),test,job_name,test
+23456607064,denoland/deno,2970,2026-03-23T19:40:33Z,200,3,test unit debug windows-aarch64,test,job_name,test
+23175416828,duckdb/duckdb,155859120,2026-03-17T02:21:17Z,200,1,Extension Autoloading Tests,test,annotation,Query unexpectedly
+22905130847,tensorflow/tensorflow,10066984,2026-03-10T13:35:54Z,200,1,PyLint,lint,job_name,PyLint
+22683564369,strapi/strapi,2959688,2026-03-04T18:33:29Z,200,2,[CE] e2e (browser: webkit) (shard: 4/4),test,job_name,e2e
+22403531509,duckdb/duckdb,14913382,2026-02-25T15:27:12Z,200,1,Windows (64 Bit),other,none,
+22348026796,rust-lang/rust,817415,2026-02-24T11:03:08Z,200,8,PR - pr-check-2,lint,job_name,check
+22276003069,duckdb/duckdb,14913380,2026-02-22T11:11:41Z,200,4,Linux CLI (arm64),other,none,
+22227876457,bitcoin/bitcoin,66331447,2026-02-20T14:26:55Z,404,0,,,unavailable,
+22224247946,duckdb/duckdb,22088527,2026-02-20T12:32:45Z,404,0,,,unavailable,
+22114920828,opencv/opencv,26504002,2026-02-17T20:41:14Z,404,0,,,unavailable,
+21901258098,duckdb/duckdb,16764607,2026-02-11T10:21:52Z,404,0,,,unavailable,
+21598584904,docker/cli,13745641,2026-02-02T16:34:03Z,404,0,,,unavailable,
+21537976392,django/django,21767459,2026-01-31T03:28:31Z,404,0,,,unavailable,
+20142812390,tailwindlabs/tailwindcss,13027961,2025-12-11T18:08:27Z,404,0,,,unavailable,
+20047104512,helm/helm,116594022,2025-12-09T00:08:06Z,404,0,,,unavailable,
+19891072113,docker/cli,92398885,2025-12-03T10:44:31Z,404,0,,,unavailable,
+19439568378,pallets/flask,1367898,2025-11-17T18:03:52Z,404,0,,,unavailable,
+24569915434,tensorflow/tensorflow,248743471,2026-04-17T14:19:14Z,200,1,build-linux-x86-cpu / build-and-test,infrastructure,annotation,custom container implementation failed
+24450346878,systemd/systemd,3936677,2026-04-15T10:49:03Z,200,3,"ci (debian, testing, ubuntu-24.04, 0, -Og, 0, 0, 0, 1)",test,job_name,test
+24450111257,duckdb/duckdb,14913383,2026-04-15T10:43:08Z,200,3,Tests a release build with different configurations,test,annotation,Query unexpectedly
+24359308198,home-assistant/core,1777664,2026-04-13T18:13:28Z,200,1,Run postgres:15.2 tests Python 3.14.2,timeout,annotation,has timed out
+24343294430,strapi/strapi,39957485,2026-04-13T12:27:24Z,200,0,,infrastructure,no_jobs_started,
+24313145800,microsoft/vscode,244367662,2026-04-12T18:14:01Z,200,0,,infrastructure,no_jobs_started,
+24190841685,denoland/deno,254549617,2026-04-09T12:44:56Z,200,2,test node_compat release windows-x86_64,test,job_name,test
+24161695201,flutter/flutter,36669197,2026-04-08T22:20:33Z,200,1,coverage,test,job_name,coverage
+24117072309,flutter/flutter,257103151,2026-04-08T04:04:36Z,200,0,,infrastructure,no_jobs_started,
+24073257495,prometheus/prometheus,34174364,2026-04-07T09:00:49Z,200,1,More Go tests,test,job_name,test
+23967743711,duckdb/duckdb,61151043,2026-04-04T00:53:03Z,200,4,Release Assertions OSX Storage,test,annotation,Wrong result in query
+23891272193,curl/curl,97710324,2026-04-02T08:22:52Z,200,1,"mingw, CM clang-x86_64 gnutls libssh",other,none,
+23859585160,python/cpython,6676,2026-04-01T16:35:00Z,200,4,"Ubuntu SSL tests (ubuntu-24.04, openssl, 3.0.19)",test,job_name,test
+23843304006,curl/curl,804123,2026-04-01T10:06:07Z,200,1,AM clang OpenSSL SecTrust,timeout,annotation,has timed out
+23826821181,duckdb/duckdb,89573949,2026-04-01T01:03:26Z,200,2,static-libraries / Linux Static Libraries (amd64),other,none,
+23805138684,curl/curl,100562364,2026-03-31T15:20:19Z,200,1,AM openssl,other,none,
+23798204140,strapi/strapi,19537185,2026-03-31T12:50:52Z,200,1,check-pr-status,lint,annotation,The PR must
+23732803915,prometheus/prometheus,176196490,2026-03-30T07:21:18Z,200,1,check,lint,job_name,check
+23654972950,curl/curl,34788117,2026-03-27T15:50:49Z,200,3,AM Alpine MUSL https-rr c-ares,infrastructure,annotation,(Parameter 'ContainerId')
+23579474408,curl/curl,214388298,2026-03-26T05:43:29Z,200,1,linkcheck,lint,job_name,linkcheck
+23576740153,opencv/opencv,212509883,2026-03-26T03:56:47Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+23570682686,facebook/react,94341022,2026-03-26T00:09:38Z,200,3,Run DevTools tests for versions (18.2),test,job_name,test
+23434727770,denoland/deno,2970,2026-03-23T11:19:41Z,200,2,build release linux-aarch64,infrastructure,annotation,The hosted runner
+23171225973,duckdb/duckdb,155859120,2026-03-16T23:42:24Z,200,1,Checks extension entries,lint,job_name,Checks
+22905130625,tensorflow/tensorflow,10066984,2026-03-10T13:35:53Z,200,1,PyLint,lint,job_name,PyLint
+22677053179,strapi/strapi,2959688,2026-03-04T15:48:08Z,200,2,[EE] e2e (browser: webkit) (shard: 1/4),test,job_name,e2e
+22395618506,duckdb/duckdb,14913382,2026-02-25T11:51:37Z,200,1,Windows (64 Bit),test,annotation,Wrong result in query
+22275848817,rust-lang/rust,817415,2026-02-22T11:01:29Z,200,6,PR - x86_64-gnu-tools,other,none,
+22275430492,duckdb/duckdb,14913380,2026-02-22T10:32:12Z,200,4,Linux CLI (arm64),test,annotation,Query unexpectedly
+22181787708,bitcoin/bitcoin,66331447,2026-02-19T12:28:31Z,404,0,,,unavailable,
+22173468989,duckdb/duckdb,22088527,2026-02-19T08:03:25Z,404,0,,,unavailable,
+21900472707,duckdb/duckdb,16764607,2026-02-11T09:56:42Z,404,0,,,unavailable,
+21814351823,opencv/opencv,26504002,2026-02-09T06:09:36Z,404,0,,,unavailable,
+21598182265,docker/cli,13745641,2026-02-02T16:22:41Z,404,0,,,unavailable,
+21423596633,django/django,21767459,2026-01-28T03:18:56Z,404,0,,,unavailable,
+20139374340,tailwindlabs/tailwindcss,13027961,2025-12-11T16:03:39Z,404,0,,,unavailable,
+20012503178,helm/helm,116594022,2025-12-08T00:08:27Z,404,0,,,unavailable,
+19867149343,docker/cli,92398885,2025-12-02T17:11:15Z,404,0,,,unavailable,
+19437463270,pallets/flask,1367898,2025-11-17T16:49:56Z,404,0,,,unavailable,
+24566041676,tensorflow/tensorflow,248743471,2026-04-17T12:52:35Z,200,1,build-linux-x86-cpu / build-and-test,infrastructure,annotation,custom container implementation failed
+24450011876,duckdb/duckdb,14913383,2026-04-15T10:40:35Z,200,2,prepare,infrastructure,annotation,is not defined in object type
+24443852409,systemd/systemd,3936677,2026-04-15T08:15:10Z,200,4,"ci (debian, testing, ubuntu-24.04, 0, -Og, 0, 0, 0, 1)",test,job_name,test
+24342938388,strapi/strapi,39957485,2026-04-13T12:18:53Z,200,0,,infrastructure,no_jobs_started,
+24340077627,home-assistant/core,1777664,2026-04-13T11:06:37Z,200,1,Run postgres:12.14 tests Python 3.14.2,timeout,annotation,has timed out
+24313014403,microsoft/vscode,244367662,2026-04-12T18:06:57Z,200,0,,infrastructure,no_jobs_started,
+24189740351,denoland/deno,254549617,2026-04-09T12:18:33Z,200,4,build release linux-aarch64,infrastructure,annotation,self-hosted runner
+24156666894,flutter/flutter,36669197,2026-04-08T20:20:16Z,200,1,coverage,test,job_name,coverage
+24117068002,flutter/flutter,257103151,2026-04-08T04:04:27Z,200,0,,infrastructure,no_jobs_started,
+23945722673,prometheus/prometheus,34174364,2026-04-03T12:11:11Z,200,1,More Go tests,test,job_name,test
+23928981979,duckdb/duckdb,61151043,2026-04-03T00:57:11Z,200,17,Release Assertions OSX Storage,test,annotation,Wrong result in query
+23890259412,curl/curl,97710324,2026-04-02T07:55:44Z,200,1,"mingw, CM clang-x86_64 gnutls libssh",other,none,
+23858786822,python/cpython,6676,2026-04-01T16:16:41Z,200,3,macOS (free-threading) / build and test (macos-26),test,job_name,test
+23826819756,duckdb/duckdb,89573949,2026-04-01T01:03:23Z,200,1,windows / Windows (32 Bit),test,annotation,"failed, but error message did not match expected error message: Invalid Input Error (test/sql/json/issues/issue10784.tes"
+23798177891,strapi/strapi,19537185,2026-03-31T12:50:13Z,200,1,check-pr-status,lint,annotation,The PR must
+23784813150,curl/curl,100562364,2026-03-31T07:02:59Z,200,1,CM libressl,other,none,
+23782449357,curl/curl,804123,2026-03-31T05:44:06Z,200,1,AM gcc-13 !ssl !debug brotli zstd,timeout,annotation,has timed out
+23653281408,curl/curl,34788117,2026-03-27T15:13:14Z,200,1,AM IntelC openssl,other,none,
+23640224211,prometheus/prometheus,176196490,2026-03-27T09:40:47Z,200,1,check,lint,job_name,check
+23526688240,curl/curl,214388298,2026-03-25T05:38:06Z,200,1,linkcheck,lint,job_name,linkcheck
+23523956177,opencv/opencv,212509883,2026-03-25T03:48:32Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+23518320709,facebook/react,94341022,2026-03-25T00:07:57Z,200,3,Run DevTools tests for versions (17.0),test,job_name,test
+23430854419,denoland/deno,2970,2026-03-23T09:40:47Z,200,2,test node_compat debug linux-x86_64,test,job_name,test
+23159590410,duckdb/duckdb,155859120,2026-03-16T18:27:54Z,200,1,"External Extensions / Build / Linux (linux_amd64, ubuntu-24.04, x64-linux-release, x64-linux-release, true, false)",build,job_name,Build
+22905130542,tensorflow/tensorflow,10066984,2026-03-10T13:35:53Z,200,1,PyLint,lint,job_name,PyLint
+22578418173,strapi/strapi,2959688,2026-03-02T13:36:53Z,200,2,[EE] e2e (browser: webkit) (shard: 2/4),test,job_name,e2e
+22389661609,duckdb/duckdb,14913382,2026-02-25T09:00:32Z,200,1,Windows (64 Bit),test,annotation,Query unexpectedly
+22265186012,rust-lang/rust,817415,2026-02-21T22:01:39Z,200,8,PR - aarch64-gnu-llvm-20-1,other,none,
+22225743050,duckdb/duckdb,14913380,2026-02-20T13:21:50Z,404,0,,,unavailable,
+22163591188,bitcoin/bitcoin,66331447,2026-02-19T00:36:29Z,404,0,,,unavailable,
+22134580878,duckdb/duckdb,22088527,2026-02-18T09:45:15Z,404,0,,,unavailable,
+21897702455,duckdb/duckdb,16764607,2026-02-11T08:22:31Z,404,0,,,unavailable,
+21622126275,opencv/opencv,26504002,2026-02-03T08:06:12Z,404,0,,,unavailable,
+21374042172,docker/cli,13745641,2026-01-26T21:08:46Z,404,0,,,unavailable,
+21308246388,django/django,21767459,2026-01-24T03:14:44Z,404,0,,,unavailable,
+20105756276,tailwindlabs/tailwindcss,13027961,2025-12-10T16:27:01Z,404,0,,,unavailable,
+19996176253,helm/helm,116594022,2025-12-07T00:08:44Z,404,0,,,unavailable,
+19866925889,docker/cli,92398885,2025-12-02T17:04:06Z,404,0,,,unavailable,
+24565653055,tensorflow/tensorflow,248743471,2026-04-17T12:43:16Z,200,1,build-linux-x86-cpu / build-and-test,infrastructure,annotation,custom container implementation failed
+24449996464,duckdb/duckdb,14913383,2026-04-15T10:40:13Z,200,2,prepare,dependency,job_name,prepare
+24439373801,systemd/systemd,3936677,2026-04-15T06:12:02Z,200,4,"ci (centos, 10, ubuntu-24.04, 0, -Og, 0, 0, 0, 0)",other,none,
+24339415763,strapi/strapi,39957485,2026-04-13T10:50:06Z,200,0,,infrastructure,no_jobs_started,
+24339146953,home-assistant/core,1777664,2026-04-13T10:43:18Z,200,1,Run postgres:12.14 tests Python 3.14.2,timeout,annotation,has timed out
+24312299676,microsoft/vscode,244367662,2026-04-12T17:29:43Z,200,0,,infrastructure,no_jobs_started,
+24185030517,denoland/deno,254549617,2026-04-09T10:19:12Z,200,2,test node_compat release windows-x86_64,test,job_name,test
+24155583981,flutter/flutter,36669197,2026-04-08T19:56:26Z,200,1,coverage,test,job_name,coverage
+24116674043,flutter/flutter,257103151,2026-04-08T03:50:16Z,200,0,,infrastructure,no_jobs_started,
+23943674140,prometheus/prometheus,34174364,2026-04-03T10:48:45Z,200,1,More Go tests,test,job_name,test
+23928981244,duckdb/duckdb,61151043,2026-04-03T00:57:09Z,200,4,Build DuckDB,build,job_name,Build
+23878117181,curl/curl,97710324,2026-04-02T00:48:18Z,200,1,"mingw, CM clang-x86_64 gnutls libssh",other,none,
+23839593106,python/cpython,6676,2026-04-01T08:33:34Z,200,2,macOS / build and test (macos-26-intel),infrastructure,annotation,The hosted runner
+23798171024,strapi/strapi,19537185,2026-03-31T12:50:03Z,200,1,check-pr-status,lint,annotation,The PR must
+23775249966,duckdb/duckdb,89573949,2026-03-31T00:57:03Z,200,0,,other,no_failed_job,
+23756647313,curl/curl,804123,2026-03-30T16:50:21Z,200,1,AM clang OpenSSL SecTrust,timeout,annotation,has timed out
+23637922107,curl/curl,100562364,2026-03-27T08:34:11Z,200,1,CM boringssl,other,none,
+23635273104,curl/curl,34788117,2026-03-27T07:06:06Z,200,3,CM rustls valgrind 2,test,job_name,valgrind
+23591387914,prometheus/prometheus,176196490,2026-03-26T11:15:04Z,200,1,check,lint,job_name,check
+23474874578,curl/curl,214388298,2026-03-24T05:37:30Z,200,1,linkcheck,lint,job_name,linkcheck
+23472125580,opencv/opencv,212509883,2026-03-24T03:47:17Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+23466413450,facebook/react,94341022,2026-03-24T00:06:58Z,200,3,Run DevTools tests for versions (17.0),test,job_name,test
+23430744532,denoland/deno,2970,2026-03-23T09:38:02Z,200,3,build release linux-aarch64,infrastructure,annotation,The hosted runner
+23038943466,duckdb/duckdb,155859120,2026-03-13T06:21:30Z,200,1,"External Extensions / Build / Linux (linux_amd64, ubuntu-24.04, x64-linux-release, x64-linux-release, true, false)",build,job_name,Build
+22905128561,tensorflow/tensorflow,10066984,2026-03-10T13:35:51Z,200,1,PyLint,lint,job_name,PyLint
+22569948720,strapi/strapi,2959688,2026-03-02T09:36:05Z,200,2,unit_front (node: 20),test,job_name,unit
+22323470725,duckdb/duckdb,14913382,2026-02-23T20:26:03Z,200,1,Windows (64 Bit),test,annotation,test_state_export_struct
+22227644996,rust-lang/rust,817415,2026-02-20T14:20:10Z,404,0,,,unavailable,
+22193178798,duckdb/duckdb,14913380,2026-02-19T17:44:17Z,404,0,,,unavailable,
+22146720255,bitcoin/bitcoin,66331447,2026-02-18T15:48:05Z,404,0,,,unavailable,
+22093008586,duckdb/duckdb,22088527,2026-02-17T09:29:23Z,404,0,,,unavailable,
+21869399340,duckdb/duckdb,16764607,2026-02-10T14:42:33Z,404,0,,,unavailable,
+21511719336,opencv/opencv,26504002,2026-01-30T09:54:34Z,404,0,,,unavailable,
+21367839703,docker/cli,13745641,2026-01-26T17:44:46Z,404,0,,,unavailable,
+21195948355,django/django,21767459,2026-01-21T03:18:10Z,404,0,,,unavailable,
+20060951116,tailwindlabs/tailwindcss,13027961,2025-12-09T10:54:22Z,404,0,,,unavailable,
+19979528913,helm/helm,116594022,2025-12-06T00:07:15Z,404,0,,,unavailable,
+19866925602,docker/cli,92398885,2025-12-02T17:04:05Z,404,0,,,unavailable,
+24563818633,tensorflow/tensorflow,248743471,2026-04-17T11:56:41Z,200,1,build-linux-x86-cpu / build-and-test,infrastructure,annotation,custom container implementation failed
+24443618512,duckdb/duckdb,14913383,2026-04-15T08:09:32Z,200,3,Tests a release build with different configurations,test,annotation,Wrong result in query
+24426021326,systemd/systemd,3936677,2026-04-14T22:26:19Z,200,4,"ci (fedora, 43, ubuntu-24.04, address,undefined, 1, -Og, 0, 0, 0, 0)",other,none,
+24337973914,strapi/strapi,39957485,2026-04-13T10:13:51Z,200,0,,infrastructure,no_jobs_started,
+24333596046,home-assistant/core,1777664,2026-04-13T08:30:37Z,200,1,Run tests Python 3.14.2 (10),test,job_name,test
+24312281663,microsoft/vscode,244367662,2026-04-12T17:28:39Z,200,0,,infrastructure,no_jobs_started,
+24155061292,denoland/deno,254549617,2026-04-08T19:45:30Z,200,2,test node_compat release windows-x86_64,test,job_name,test
+24122654766,flutter/flutter,36669197,2026-04-08T07:07:32Z,200,1,coverage,test,job_name,coverage
+24116669421,flutter/flutter,257103151,2026-04-08T03:50:07Z,200,0,,infrastructure,no_jobs_started,
+23942460698,prometheus/prometheus,34174364,2026-04-03T10:01:53Z,200,1,Go tests,test,job_name,test
+23878278085,duckdb/duckdb,61151043,2026-04-02T00:53:56Z,200,7,Release Assertions OSX Storage,test,annotation,Wrong result in query
+23870239134,curl/curl,97710324,2026-04-01T20:50:53Z,200,1,"mingw, CM clang-x86_64 gnutls libssh",other,none,
+23792480715,strapi/strapi,19537185,2026-03-31T10:22:31Z,200,1,check-pr-status,lint,annotation,The PR must
+23775248258,duckdb/duckdb,89573949,2026-03-31T00:57:00Z,200,1,windows / Windows (32 Bit),test,annotation,"failed, but error message did not match expected error message: Invalid Input Error (test/sql/json/issues/issue10784.tes"
+23764397753,python/cpython,6676,2026-03-30T19:48:38Z,200,3,WASI / build and test,test,job_name,test
+23736591435,curl/curl,804123,2026-03-30T09:00:53Z,200,1,CM clang LibreSSL !ldap +examples,timeout,annotation,has timed out
+23635273133,curl/curl,100562364,2026-03-27T07:06:06Z,200,4,AM awslc,other,none,
+23559772755,prometheus/prometheus,176196490,2026-03-25T19:22:47Z,200,1,check,lint,job_name,check
+23430705841,denoland/deno,2970,2026-03-23T09:37:04Z,200,3,test unit debug linux-x86_64,test,job_name,test
+23430011846,curl/curl,34788117,2026-03-23T09:20:02Z,200,1,AM Alpine MUSL https-rr,other,none,
+23423243110,curl/curl,214388298,2026-03-23T05:42:54Z,200,1,linkcheck,lint,job_name,linkcheck
+23420691100,opencv/opencv,212509883,2026-03-23T03:53:33Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+23415821714,facebook/react,94341022,2026-03-23T00:08:20Z,200,3,Run DevTools tests for versions (17.0),test,job_name,test
+22966936804,duckdb/duckdb,155859120,2026-03-11T17:57:13Z,200,1,"Main Extensions / Build / Linux (linux_amd64, ubuntu-24.04, x64-linux-release, x64-linux-release, true, false)",build,job_name,Build
+22905126818,tensorflow/tensorflow,10066984,2026-03-10T13:35:47Z,200,1,PyLint,lint,job_name,PyLint
+22478870018,strapi/strapi,2959688,2026-02-27T08:33:28Z,200,5,unit_front (node: 20),test,job_name,unit
+22322326636,duckdb/duckdb,14913382,2026-02-23T19:52:34Z,200,1,Windows (64 Bit),test,annotation,Wrong result in query
+22188328677,duckdb/duckdb,14913380,2026-02-19T15:32:55Z,404,0,,,unavailable,
+22115011683,rust-lang/rust,817415,2026-02-17T20:44:10Z,404,0,,,unavailable,
+22055357013,duckdb/duckdb,22088527,2026-02-16T08:27:36Z,404,0,,,unavailable,
+21972397454,bitcoin/bitcoin,66331447,2026-02-13T02:31:35Z,404,0,,,unavailable,
+21833399865,duckdb/duckdb,16764607,2026-02-09T16:48:55Z,404,0,,,unavailable,
+21384909331,opencv/opencv,26504002,2026-01-27T04:46:43Z,404,0,,,unavailable,
+21356050924,docker/cli,13745641,2026-01-26T11:28:38Z,404,0,,,unavailable,
+21158267646,django/django,21767459,2026-01-20T03:18:30Z,404,0,,,unavailable,
+20044312254,tailwindlabs/tailwindcss,13027961,2025-12-08T22:04:54Z,404,0,,,unavailable,
+19948058113,helm/helm,116594022,2025-12-05T00:08:14Z,404,0,,,unavailable,
+19866925597,docker/cli,92398885,2025-12-02T17:04:05Z,404,0,,,unavailable,
+24562700010,tensorflow/tensorflow,248743471,2026-04-17T11:26:29Z,200,1,build-linux-x86-cpu / build-and-test,infrastructure,annotation,custom container implementation failed
+24430919487,duckdb/duckdb,14913383,2026-04-15T01:03:53Z,200,3,extensions / Main Extensions / wasm_eh,other,none,
+24416383628,systemd/systemd,3936677,2026-04-14T18:35:29Z,200,3,"ci (arch, rolling, ubuntu-24.04, 0, -O2 -D_FORTIFY_SOURCE=3, 1, 0, 0, 0)",other,none,
+24336684341,strapi/strapi,39957485,2026-04-13T09:43:35Z,200,0,,infrastructure,no_jobs_started,
+24310421371,microsoft/vscode,244367662,2026-04-12T15:49:00Z,200,0,,infrastructure,no_jobs_started,
+24303896589,home-assistant/core,1777664,2026-04-12T09:50:56Z,200,1,Run tests Python 3.14.2 (2),test,job_name,test
+24154368638,denoland/deno,254549617,2026-04-08T19:30:10Z,200,2,test node_compat release windows-x86_64,test,job_name,test
+24122266796,flutter/flutter,36669197,2026-04-08T06:56:25Z,200,1,coverage,test,job_name,coverage
+24116667879,flutter/flutter,257103151,2026-04-08T03:50:03Z,200,0,,infrastructure,no_jobs_started,
+23924610808,prometheus/prometheus,34174364,2026-04-02T22:17:49Z,200,1,golangci-lint,lint,job_name,golangci
+23878277516,duckdb/duckdb,61151043,2026-04-02T00:53:54Z,200,4,Release Assertions OSX Storage,test,annotation,Wrong result in query
+23862916598,curl/curl,97710324,2026-04-01T17:54:16Z,200,1,"mingw, CM clang-x86_64 gnutls libssh",other,none,
+23792480697,strapi/strapi,19537185,2026-03-31T10:22:31Z,200,1,check-pr-status,lint,annotation,The PR must
+23748490923,python/cpython,6676,2026-03-30T13:55:49Z,200,2,macOS (free-threading) / build and test (macos-26),test,job_name,test
+23723433321,duckdb/duckdb,89573949,2026-03-30T00:59:50Z,200,0,,other,no_failed_job,
+23652510462,curl/curl,804123,2026-03-27T14:56:33Z,200,1,AM clang OpenSSL SecTrust,timeout,annotation,has timed out
+23479390488,curl/curl,100562364,2026-03-24T08:09:41Z,200,1,CM awslc,other,none,
+23399216529,denoland/deno,2970,2026-03-22T08:30:22Z,200,5,wpt release linux-x86_64,build,job_name,release
+23396585968,curl/curl,214388298,2026-03-22T05:34:13Z,200,1,linkcheck,lint,job_name,linkcheck
+23395088799,opencv/opencv,212509883,2026-03-22T03:48:32Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+23391764161,facebook/react,94341022,2026-03-22T00:06:20Z,200,3,Run DevTools tests for versions (17.0),test,job_name,test
+23381191164,curl/curl,34788117,2026-03-21T13:56:39Z,200,1,CM openssl -O3 libssh valgrind 1,test,job_name,valgrind
+23292643630,prometheus/prometheus,176196490,2026-03-19T11:26:17Z,200,1,check,lint,job_name,check
+22958846268,duckdb/duckdb,155859120,2026-03-11T14:54:51Z,200,1,"Main Extensions / Build / Linux (linux_amd64, ubuntu-24.04, x64-linux-release, x64-linux-release, true, false)",build,job_name,Build
+22905125984,tensorflow/tensorflow,10066984,2026-03-10T13:35:46Z,200,1,PyLint,lint,job_name,PyLint
+22447696827,strapi/strapi,2959688,2026-02-26T15:01:34Z,200,2,unit_front (node: 20),test,job_name,unit
+22279874615,duckdb/duckdb,14913382,2026-02-22T15:24:10Z,200,1,Windows (64 Bit),test,annotation,Query unexpectedly
+22178648228,duckdb/duckdb,14913380,2026-02-19T10:47:50Z,404,0,,,unavailable,
+22054242916,rust-lang/rust,817415,2026-02-16T07:45:32Z,404,0,,,unavailable,
+22023862232,duckdb/duckdb,22088527,2026-02-14T20:34:56Z,404,0,,,unavailable,
+21929085595,bitcoin/bitcoin,66331447,2026-02-12T00:48:25Z,404,0,,,unavailable,
+21829088844,duckdb/duckdb,16764607,2026-02-09T14:30:55Z,404,0,,,unavailable,
+21354321866,docker/cli,13745641,2026-01-26T10:25:54Z,404,0,,,unavailable,
+21305746168,opencv/opencv,26504002,2026-01-24T00:27:00Z,404,0,,,unavailable,
+21087493733,django/django,21767459,2026-01-17T03:11:29Z,404,0,,,unavailable,
+20035047884,tailwindlabs/tailwindcss,13027961,2025-12-08T16:23:23Z,404,0,,,unavailable,
+19913005146,helm/helm,116594022,2025-12-04T00:08:11Z,404,0,,,unavailable,
+19543805694,docker/cli,92398885,2025-11-20T16:24:25Z,404,0,,,unavailable,
+24562567314,tensorflow/tensorflow,248743471,2026-04-17T11:22:57Z,200,1,build-linux-x86-cpu / build-and-test,infrastructure,annotation,custom container implementation failed
+24421600062,duckdb/duckdb,14913383,2026-04-14T20:35:00Z,200,2,prepare,dependency,job_name,prepare
+24402976520,systemd/systemd,3936677,2026-04-14T13:54:37Z,-1,0,,,unavailable,
+24336260975,strapi/strapi,39957485,2026-04-13T09:33:47Z,200,0,,infrastructure,no_jobs_started,
+24310414769,microsoft/vscode,244367662,2026-04-12T15:48:37Z,200,0,,infrastructure,no_jobs_started,
+24290922262,home-assistant/core,1777664,2026-04-11T20:27:08Z,200,1,Run postgres:12.14 tests Python 3.14.2,test,annotation,test_recorder
+24154139992,denoland/deno,254549617,2026-04-08T19:25:02Z,200,2,test node_compat release windows-x86_64,test,job_name,test
+24118405353,flutter/flutter,36669197,2026-04-08T04:52:23Z,200,1,coverage,test,job_name,coverage
+24116441733,flutter/flutter,257103151,2026-04-08T03:41:49Z,200,0,,infrastructure,no_jobs_started,
+23907428774,prometheus/prometheus,34174364,2026-04-02T15:10:32Z,200,5,Go tests on Windows,build,annotation,assignment mismatch
+23848985560,curl/curl,97710324,2026-04-01T12:38:56Z,200,1,"msvc, CM x64-windows openssl +examples",other,none,
+23826817539,duckdb/duckdb,61151043,2026-04-01T01:03:18Z,200,5,Release Assertions OSX Storage,test,annotation,Wrong result in query
+23792433547,strapi/strapi,19537185,2026-03-31T10:21:15Z,200,1,check-pr-status,lint,annotation,The PR must
+23723432466,duckdb/duckdb,89573949,2026-03-30T00:59:47Z,200,1,windows / Windows (32 Bit),test,annotation,"failed, but error message did not match expected error message: Invalid Input Error (test/sql/json/issues/issue10784.tes"
+23673633697,python/cpython,6676,2026-03-28T00:48:57Z,200,2,macOS / build and test (macos-26-intel),test,job_name,test
+23638500992,curl/curl,804123,2026-03-27T08:51:54Z,200,1,CM clang OpenSSL event-based,timeout,annotation,has timed out
+23378645423,curl/curl,100562364,2026-03-21T11:25:30Z,200,7,AM openssl,other,none,
+23378645409,curl/curl,34788117,2026-03-21T11:25:30Z,200,45,CM mbedtls gss valgrind 2,test,job_name,valgrind
+23376111505,denoland/deno,2970,2026-03-21T08:51:19Z,200,2,build debug macos-x86_64,build,job_name,build
+23372943630,curl/curl,214388298,2026-03-21T05:28:02Z,200,1,linkcheck,lint,job_name,linkcheck
+23371279209,opencv/opencv,212509883,2026-03-21T03:43:07Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+23367498991,facebook/react,94341022,2026-03-21T00:06:36Z,200,3,Run DevTools tests for versions (17.0),test,job_name,test
+23291405620,prometheus/prometheus,176196490,2026-03-19T10:51:28Z,200,1,check,lint,job_name,check
+22954330758,duckdb/duckdb,155859120,2026-03-11T13:13:27Z,200,2,"External Extensions / Build / Linux (linux_amd64, ubuntu-24.04, x64-linux-release, x64-linux-release, true, false)",build,job_name,Build
+22905125141,tensorflow/tensorflow,10066984,2026-03-10T13:35:45Z,200,1,PyLint,lint,job_name,PyLint
+22438610027,strapi/strapi,2959688,2026-02-26T10:43:54Z,200,2,[EE] e2e (browser: chromium) (shard: 4/4),test,job_name,e2e
+22276003062,duckdb/duckdb,14913382,2026-02-22T11:11:41Z,200,1,Windows (64 Bit),other,none,
+22173543018,duckdb/duckdb,14913380,2026-02-19T08:06:05Z,404,0,,,unavailable,
+22037327305,rust-lang/rust,817415,2026-02-15T14:27:12Z,404,0,,,unavailable,
+21949819979,duckdb/duckdb,22088527,2026-02-12T14:05:51Z,404,0,,,unavailable,
+21899507112,bitcoin/bitcoin,66331447,2026-02-11T09:25:44Z,404,0,,,unavailable,
+21740029827,duckdb/duckdb,16764607,2026-02-06T05:35:56Z,404,0,,,unavailable,
+21353742215,docker/cli,13745641,2026-01-26T10:06:19Z,404,0,,,unavailable,
+21279792876,opencv/opencv,26504002,2026-01-23T08:33:20Z,404,0,,,unavailable,
+20943341280,django/django,21767459,2026-01-13T03:16:28Z,404,0,,,unavailable,
+19907235366,tailwindlabs/tailwindcss,13027961,2025-12-03T20:06:28Z,404,0,,,unavailable,
+19877652675,helm/helm,116594022,2025-12-03T00:08:00Z,404,0,,,unavailable,
+19543789669,docker/cli,92398885,2025-11-20T16:23:53Z,404,0,,,unavailable,
+24562193430,tensorflow/tensorflow,248743471,2026-04-17T11:12:51Z,200,1,build-linux-x86-cpu / build-and-test,infrastructure,annotation,custom container implementation failed
+24415758235,duckdb/duckdb,14913383,2026-04-14T18:21:27Z,200,2,prepare,dependency,job_name,prepare
+24397875758,systemd/systemd,3936677,2026-04-14T12:04:18Z,200,2,"ci (arch, rolling, ubuntu-24.04, 0, -O2 -D_FORTIFY_SOURCE=3, no, 1, 0, 0, 0)",other,none,
+24300465688,microsoft/vscode,244367662,2026-04-12T06:27:18Z,200,0,,infrastructure,no_jobs_started,
+24272933396,home-assistant/core,1777664,2026-04-11T02:48:38Z,200,1,Run mariadb:10.10.3 tests Python 3.14.2,test,annotation,test_rename_entity_collision
+24248026009,strapi/strapi,39957485,2026-04-10T14:30:40Z,200,0,,infrastructure,no_jobs_started,
+24139924985,denoland/deno,254549617,2026-04-08T14:10:20Z,200,2,test node_compat release windows-x86_64,test,job_name,test
+24115985559,flutter/flutter,257103151,2026-04-08T03:24:59Z,200,0,,infrastructure,no_jobs_started,
+24115985461,flutter/flutter,36669197,2026-04-08T03:24:58Z,200,1,coverage,test,job_name,coverage
+23900960793,prometheus/prometheus,34174364,2026-04-02T12:43:39Z,200,5,golangci-lint,build,annotation,assignment mismatch
+23840239506,curl/curl,97710324,2026-04-01T08:49:38Z,200,1,"mingw, CM clang-x86_64 gnutls libssh",other,none,
+23826816611,duckdb/duckdb,61151043,2026-04-01T01:03:16Z,200,5,Regression Tests between safe and unsafe builds,test,annotation,Regression
+23698174866,duckdb/duckdb,89573949,2026-03-29T01:00:05Z,200,0,,other,no_failed_job,
+23672605678,python/cpython,6676,2026-03-28T00:01:04Z,200,1,Android (x86_64),other,none,
+23638079976,curl/curl,804123,2026-03-27T08:39:10Z,200,1,CM clang LibreSSL !ldap +examples,other,none,
+23378296026,curl/curl,34788117,2026-03-21T11:05:06Z,200,45,AM wolfssl-opensslextra valgrind 2,test,job_name,valgrind
+23378295999,curl/curl,100562364,2026-03-21T11:05:06Z,200,7,CM awslc,other,none,
+23338684516,denoland/deno,2970,2026-03-20T10:23:50Z,200,3,deno_core test linux-x86_64,test,job_name,test
+23330473655,curl/curl,214388298,2026-03-20T05:31:51Z,200,1,linkcheck,lint,job_name,linkcheck
+23328184436,opencv/opencv,212509883,2026-03-20T03:46:52Z,200,1,CodeQL / Analyze,infrastructure,annotation,commit not found
+23322971851,facebook/react,94341022,2026-03-20T00:07:09Z,200,3,Run DevTools tests for versions (18.0),test,job_name,test
+23273293435,prometheus/prometheus,176196490,2026-03-19T00:08:42Z,200,1,check,lint,job_name,check
+23250117867,strapi/strapi,19537185,2026-03-18T14:36:30Z,200,1,check-pr-status,lint,annotation,The PR must
+22953098199,duckdb/duckdb,155859120,2026-03-11T12:42:12Z,200,1,"Main Extensions / Build / Linux (linux_amd64, ubuntu-24.04, x64-linux-release, x64-linux-release, true, false)",build,job_name,Build
+22905123137,tensorflow/tensorflow,10066984,2026-03-10T13:35:43Z,200,1,PyLint,lint,job_name,PyLint
+22346386985,strapi/strapi,2959688,2026-02-24T10:15:42Z,200,4,unit_front (node: 20),test,job_name,unit
+22275430532,duckdb/duckdb,14913382,2026-02-22T10:32:12Z,200,1,Windows (64 Bit),test,annotation,Query unexpectedly
+22069330320,duckdb/duckdb,14913380,2026-02-16T15:51:53Z,404,0,,,unavailable,
+22037189538,rust-lang/rust,817415,2026-02-15T14:17:20Z,404,0,,,unavailable,
+21948406816,duckdb/duckdb,22088527,2026-02-12T13:24:34Z,404,0,,,unavailable,
+21711956067,duckdb/duckdb,16764607,2026-02-05T12:44:24Z,404,0,,,unavailable,
+21440664175,bitcoin/bitcoin,66331447,2026-01-28T13:45:34Z,404,0,,,unavailable,
+21248419860,opencv/opencv,26504002,2026-01-22T12:27:16Z,404,0,,,unavailable,
+21136672233,docker/cli,13745641,2026-01-19T12:00:29Z,404,0,,,unavailable,
+19841845111,helm/helm,116594022,2025-12-02T00:08:16Z,404,0,,,unavailable,
+19827105890,tailwindlabs/tailwindcss,13027961,2025-12-01T15:01:27Z,404,0,,,unavailable,
