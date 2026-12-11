@@ -92,3 +92,12 @@ def test_predict_gives_verdict_and_reasons(client, sample_run):
 def test_catalog_lists_known_workflows(client, sample_run):
     repos = client.get("/catalog").json()["repos"]
     assert repos and all({"id", "recent_runs", "recent_failures"} <= set(w) for wfs in repos.values() for w in wfs)
+
+
+def test_feedback_batch_and_infra(client, sample_run):
+    ids = [p["prediction_id"] for p in client.post("/predict/batch", json=[sample_run, sample_run]).json()]
+    r = client.post("/feedback/batch", json=[{"prediction_id": i, "failed": False} for i in ids])
+    assert r.json() == {"updated": 2}
+    assert client.post("/feedback/batch", json=[]).status_code == 422
+    infra = client.get("/monitoring/infra").json()
+    assert infra["memory_rss_mb"] > 0 and infra["uptime_minutes"] >= 0
