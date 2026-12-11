@@ -23,6 +23,7 @@ from pydantic import BaseModel, Field
 
 from cicd_predictor import causes
 from cicd_predictor.api import insight
+from cicd_predictor.api.pipeline_routes import router as pipeline_router
 from cicd_predictor.config import PREDICTION_LOG, PRODUCTION_DIR
 from cicd_predictor.data.file_types import count_categories
 from cicd_predictor.features import FEATURES, HistoryStore, commit_features
@@ -123,6 +124,7 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(title="AI CI/CD Failure Predictor", version="1.0.0", lifespan=lifespan,
               description="Predicts whether a CI/CD pipeline run will fail, and the likely cause.")
+app.include_router(pipeline_router)
 
 
 @app.exception_handler(Exception)

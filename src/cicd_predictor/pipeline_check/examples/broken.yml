@@ -1,0 +1,22 @@
+# Will not run at all: should come out WILL FAIL.
+name: Tests
+on: push
+
+jobs:
+  test:
+    runs-on: ubuntu-20.04
+    steps:
+      - run: pip install -r requirements.txt
+      - uses: actions/setup-python@v4
+        with:
+          python-version: 3.10
+      - run: pytest
+      - uses: actions/upload-artifact@v3
+        with:
+          name: report
+          path: report.xml
+  deploy:
+    needs: tests
+    runs_on: ubuntu-latest
+    steps:
+      - run: echo "::set-env name=STAGE::prod"

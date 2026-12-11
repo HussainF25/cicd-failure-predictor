@@ -523,6 +523,16 @@ def _bold(text: str) -> str:
     return "".join(f"<b>{p}</b>" if i % 2 else p for i, p in enumerate(parts))
 
 
+def _newer_model_note(scored_version) -> str:
+    """If the retrain loop has since promoted a model trained on these runs, say so: re-scoring it here would leak."""
+    p = ROOT / "models" / "production" / "metadata.json"
+    cur = json.loads(p.read_text()).get("registry_version") if p.exists() else None
+    if cur is None or scored_version is None or cur == scored_version:
+        return ""
+    return (f"Production is now <b>v{cur}</b>, retrained with these fresh runs, so it is not re-scored on them "
+            "(that would be testing on training data); this tab shows how the model it replaced held up. ")
+
+
 def render_unseen():
     st.markdown(CSS, unsafe_allow_html=True)
     rep = load_external()
@@ -536,6 +546,7 @@ def render_unseen():
         f"<b>{rep['n_collected']:,}</b> real GitHub Actions runs from <b>{w0}</b> to <b>{w1}</b>, collected from the "
         "GitHub API months after the training data ends, scored by the unchanged production model "
         f"(v{rep['model'].get('registry_version')}, threshold {rep['threshold']:.2f}). "
+        f"{_newer_model_note(rep['model'].get('registry_version'))}"
         f"{len([r for r in rep['by_repo'] if r['group'] == 'seen'])} repos it was trained on (drift over time) and "
         f"{len([r for r in rep['by_repo'] if r['group'] == 'unseen'])} repos it has never seen (generalisation).")
     k = st.columns(4)

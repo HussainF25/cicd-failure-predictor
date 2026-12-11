@@ -14,6 +14,7 @@ import requests
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pipeline_tab  # noqa: E402
 import showcase_tabs  # noqa: E402
 
 ROOT = Path(os.environ.get("CICD_ROOT", Path(__file__).resolve().parents[1]))
@@ -119,9 +120,9 @@ tested on the next {DATA['test']:,}, which it had never seen. The newest {DATA['
 back as "new data" for the feedback-loop demo.</div></div>""",
             unsafe_allow_html=True)
 
-tab_how, tab_pred, tab_data, tab_model, tab_unseen, tab_mon, tab_loop = st.tabs(
-    ["🧭 How it works", "🔮 Predict", "🗂️ Data pipeline", "📊 Models & experiments", "🆕 Unseen data", "📈 Monitoring",
-     "🔁 Feedback loop"])
+tab_how, tab_pipe, tab_pred, tab_data, tab_model, tab_unseen, tab_mon, tab_loop = st.tabs(
+    ["🧭 How it works", "🧪 Check a new pipeline", "🔮 Predict", "🗂️ Data pipeline", "📊 Models & experiments",
+     "🆕 Unseen data", "📈 Monitoring", "🔁 Feedback loop"])
 
 # One-click demo scenarios. Each uses a real repository/workflow from the training data; the scores were
 # checked against the production model for every hour of the week, so the verdict does not depend on
@@ -344,6 +345,8 @@ with tab_pred:
 
 with tab_how:
     showcase_tabs.render_how(api, health, model, API)
+with tab_pipe:
+    pipeline_tab.render(api)
 with tab_data:
     showcase_tabs.render_data()
 with tab_model:
