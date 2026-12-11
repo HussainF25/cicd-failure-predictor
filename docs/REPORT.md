@@ -87,7 +87,7 @@ Screenshots: **[TODO: add screenshots of the dashboard tabs, MLflow runs and reg
 
 ## 10. Limitations and future work
 - The public dataset lacks per-file paths and failure causes. The GitHub collector provides both, enabling the cause classifier.
-- Two of the loop scenarios are simulated from real data. The scheduled `retrain.yml` is written but inactive until a DVC remote (DagsHub) is configured; the loop is demonstrated locally.
-- `dvc.lock` records the data and model hashes; the data itself is not yet pushed to a DVC remote.
+- Two of the loop scenarios are simulated from real data. The scheduled `retrain.yml` runs the same loop automatically in GitHub Actions, with a GitHub Release as the DVC remote and MLflow registry store (README, "Automated retraining").
+- `dvc.lock` records the data and model hashes; the data itself is pushed to the DVC remote (release `mlops-store`) by the retrain workflow.
 - `/admin/reload` has no authentication (acceptable for a demo).
 - Next steps: a PR bot that comments the risk score, per-repo calibration, and SHAP explanations per prediction.
