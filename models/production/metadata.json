@@ -1,8 +1,8 @@
 {
   "model_name": "random_forest",
-  "mlflow_run_id": "1201672cfdf049dcb17cabdf66193a82",
-  "parent_run_id": "6518b87a93f24b9b8357d73e26148394",
-  "trained_at": "2026-12-09T17:50:49.548403+00:00",
+  "mlflow_run_id": "fb838d11a345430980a09370b003fdef",
+  "parent_run_id": "8b883c20a38e4367af7b7cde626b9e79",
+  "trained_at": "2026-12-10T21:38:25.262879+00:00",
   "data_version": "6bddc150c233",
   "threshold": 0.71,
   "metrics": {
@@ -14,7 +14,7 @@
     "precision": 0.621859296482412,
     "recall": 0.45040946314831665,
     "base_rate": 0.10206166419019316,
-    "latency_p95_ms": 19.74925059998327
+    "latency_p95_ms": 14.445564150094015
   },
   "cause_metrics": {},
   "features": [
@@ -52,7 +52,7 @@
   ],
   "selected_on": "validation pr_auc",
   "n_train": 43070,
-  "trigger": "manual",
+  "trigger": "initial",
   "test_window": [
     "2026-01-30T12:23:36Z",
     "2026-02-28T23:22:21Z"

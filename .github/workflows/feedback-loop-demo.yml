@@ -1,0 +1,41 @@
+name: Feedback loop (live demo)
+# One real MLOps feedback-loop cycle, started by hand from the Actions tab ("Run workflow").
+# It starts from the deployed state (production model v1, its training history and MLflow registry,
+# all in the repo) and runs: validate -> score -> detect drift/performance drop -> retrain -> promotion gate
+# -> new registry version -> promote or reject. The result is shown in the run summary; the promoted or
+# rejected model is attached as an artifact. The repo and the deployed API are not changed, so it can be repeated.
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: "New data batch"
+        type: choice
+        default: drifted_2026-05
+        options:
+          - batch_2026-03          # real March 2026 runs -> no drift, model kept
+          - corrupt_batch          # broken rows -> stopped at validation
+          - drifted_2026-05        # drift + label shift -> retrain -> promoted
+          - noisy_labels_2026-06   # broken labels -> retrain -> rejected by the gate
+
+permissions:
+  contents: read
+
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt && pip install --no-deps -e .
+      - name: Run the feedback loop
+        run: python scripts/run_feedback_demo.py ${{ inputs.batch }} --out loop-result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: feedback-loop-${{ inputs.batch }}
+          path: loop-result/
