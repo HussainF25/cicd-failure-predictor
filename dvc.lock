@@ -16,13 +16,13 @@ stages:
     outs:
     - path: data/incoming
       hash: md5
-      md5: 30e00ecf6bfe39bd2dbdd45b1148d5eb.dir
-      size: 12782342
-      nfiles: 2
+      md5: 601c6db1606bc3778b409c2299b0959f.dir
+      size: 12839208
+      nfiles: 3
     - path: data/raw/runs.csv
       hash: md5
-      md5: a26d6eae7f8c1d372df373bf20565003
-      size: 16160278
+      md5: a8bc50b6f165a16535e6f363edb6041c
+      size: 16216906
   validate:
     cmd: python -m cicd_predictor.data.validate data/raw/runs.csv 
       reports/validation.json
@@ -118,3 +118,107 @@ stages:
           min_f1: 0.45
           min_improvement: 0.0
           max_p95_latency_ms: 50
+  collect_causes:
+    cmd: python scripts/collect_failure_causes.py 
+      data/causes/failed_runs_to_fetch.csv --out 
+      data/causes/failure_evidence.jsonl && gzip -9 -c 
+      data/causes/failure_evidence.jsonl > data/causes/failure_evidence.jsonl.gz
+    deps:
+    - path: data/causes/failed_runs_to_fetch.csv
+      hash: md5
+      md5: 6e2a208c2d0540af36a18756f7037d9f
+      size: 112861
+    - path: scripts/collect_failure_causes.py
+      hash: md5
+      md5: e50a5de1b653f8ba7ea199be68d532c1
+      size: 7032
+    outs:
+    - path: data/causes/failure_evidence.jsonl.gz
+      hash: md5
+      md5: b06329d8967f256ad02d41ecc8ea5f2d
+      size: 266828
+  classify_causes:
+    cmd: python -m cicd_predictor.causes data/causes/failure_evidence.jsonl.gz 
+      --profiles src/cicd_predictor/api/cause_profiles.json --labels 
+      data/causes/run_causes.csv --metrics reports/cause_metrics.json
+    deps:
+    - path: data/causes/failure_evidence.jsonl.gz
+      hash: md5
+      md5: b06329d8967f256ad02d41ecc8ea5f2d
+      size: 266828
+    - path: src/cicd_predictor/cause_eval.py
+      hash: md5
+      md5: bf7d17f4bcf50b8ac02d0f432c8b7773
+      size: 6860
+    - path: src/cicd_predictor/causes.py
+      hash: md5
+      md5: dc5e2ba9520f0010c76077bd827ca637
+      size: 19410
+    outs:
+    - path: data/causes/run_causes.csv
+      hash: md5
+      md5: b12c9768c0928a593b3b0ee84c53b66e
+      size: 197914
+    - path: reports/cause_metrics.json
+      hash: md5
+      md5: 83fffdc940e2ea99d5ec8ad4638d15ae
+      size: 459
+    - path: src/cicd_predictor/api/cause_profiles.json
+      hash: md5
+      md5: 61dd0862f90c6bcfc395e777b662ae3f
+      size: 33581
+  validate_causes:
+    cmd: python -m cicd_predictor.data.validate_causes 
+      data/causes/failure_evidence.jsonl.gz data/causes/run_causes.csv 
+      src/cicd_predictor/api/cause_profiles.json reports/cause_validation.json
+    deps:
+    - path: data/causes/failure_evidence.jsonl.gz
+      hash: md5
+      md5: b06329d8967f256ad02d41ecc8ea5f2d
+      size: 266828
+    - path: data/causes/run_causes.csv
+      hash: md5
+      md5: b12c9768c0928a593b3b0ee84c53b66e
+      size: 197914
+    - path: src/cicd_predictor/api/cause_profiles.json
+      hash: md5
+      md5: 61dd0862f90c6bcfc395e777b662ae3f
+      size: 33581
+    - path: src/cicd_predictor/data/validate_causes.py
+      hash: md5
+      md5: 11fe54a0c08f14b38c4f18c3df7b0edd
+      size: 4901
+    outs:
+    - path: reports/cause_validation.json
+      hash: md5
+      md5: 17781b6efc420955b12a25ef63d73c52
+      size: 426
+  evaluate_causes:
+    cmd: python -m cicd_predictor.cause_eval 
+      data/causes/failure_evidence.jsonl.gz data/causes/hand_labels.csv
+    deps:
+    - path: data/causes/failure_evidence.jsonl.gz
+      hash: md5
+      md5: b06329d8967f256ad02d41ecc8ea5f2d
+      size: 266828
+    - path: data/causes/hand_labels.csv
+      hash: md5
+      md5: 127ec0f56a74e07d0ca08a458f0a4892
+      size: 5241
+    - path: reports/cause_validation.json
+      hash: md5
+      md5: 17781b6efc420955b12a25ef63d73c52
+      size: 426
+    - path: src/cicd_predictor/cause_eval.py
+      hash: md5
+      md5: bf7d17f4bcf50b8ac02d0f432c8b7773
+      size: 6860
+    - path: src/cicd_predictor/causes.py
+      hash: md5
+      md5: dc5e2ba9520f0010c76077bd827ca637
+      size: 19410
+    outs:
+    - path: reports/cause_eval.json
+      hash: md5
+      md5: 0899e489e311cda78834550640ec31fc
+      size: 5535

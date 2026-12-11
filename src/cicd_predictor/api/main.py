@@ -21,6 +21,7 @@ from fastapi.responses import JSONResponse, PlainTextResponse
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Gauge, Histogram, generate_latest
 from pydantic import BaseModel, Field
 
+from cicd_predictor import causes
 from cicd_predictor.api import insight
 from cicd_predictor.api.pipeline_routes import router as pipeline_router
 from cicd_predictor.config import PREDICTION_LOG, PRODUCTION_DIR
@@ -76,6 +77,7 @@ class State:
     store: PredictionStore | None = None
     model_dir: Path = PRODUCTION_DIR
     baseline: dict | None = None      # "typical run" for the what-if reasons
+    cause_profiles: dict | None = None  # share of each failure cause in each pipeline's past failures
 
 
 state = State()
@@ -86,6 +88,14 @@ def _wf(w):
     otherwise the history lookup misses and the model silently gets default history."""
     s = str(w).strip()
     return int(s) if s.isdigit() else s
+
+
+CAUSE_PROFILES = Path(__file__).with_name("cause_profiles.json")
+
+
+def load_cause_profiles(path: Path | None = None):
+    p = Path(path or os.environ.get("CAUSE_PROFILES", CAUSE_PROFILES))
+    state.cause_profiles = json.loads(p.read_text()) if p.exists() else None
 
 
 def load_model(model_dir: Path | None = None):
@@ -104,6 +114,7 @@ def load_model(model_dir: Path | None = None):
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     state.store = PredictionStore(Path(os.environ.get("PREDICTION_DB", PREDICTION_LOG)))
+    load_cause_profiles()
     try:
         load_model()
     except FileNotFoundError:
@@ -172,6 +183,7 @@ def _predict(reqs: list[RunRequest]) -> list[dict]:
         p.update(insight.explain(x.to_dict(), state.history.wf.get((r.repo, _wf(r.workflow))), prob,
                                  p["alert"], p.get("risk_level", ""), contrib, thr, r.sensitivity))
         p["cost_estimate"] = insight.estimate(prob)
+        p["likely_cause"] = causes.likely_cause(state.cause_profiles, r.repo, _wf(r.workflow))
     return preds
 
 
@@ -201,6 +213,16 @@ def catalog():
     for wfs in repos.values():
         wfs.sort(key=lambda w: (w["name"] is None, -w["recent_runs"], w["id"]))
     return {"repos": dict(sorted(repos.items()))}
+
+
+@app.get("/causes")
+def cause_profile(repo: str, workflow: str = "ci"):
+    """If this pipeline fails, what usually breaks: share of each cause among its past failures
+    (classified from GitHub job names and error annotations, see cicd_predictor.causes)."""
+    lc = causes.likely_cause(state.cause_profiles, repo, _wf(workflow))
+    if lc is None:
+        raise HTTPException(404, "no cause profile available")
+    return lc
 
 
 @app.post("/predict")

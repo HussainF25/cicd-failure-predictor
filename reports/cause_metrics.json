@@ -1,0 +1,25 @@
+{
+ "runs_requested": 1892,
+ "runs_with_data": 1408,
+ "runs_unavailable": 484,
+ "cause_counts": {
+  "test": 449,
+  "lint": 297,
+  "infrastructure": 240,
+  "other": 221,
+  "build": 143,
+  "timeout": 33,
+  "dependency": 25
+ },
+ "evidence_source": {
+  "job_name": 747,
+  "annotation": 333,
+  "none": 201,
+  "no_jobs_started": 100,
+  "no_failed_job": 18,
+  "conclusion": 7,
+  "aggregator_only": 2
+ },
+ "pipelines_profiled": 129,
+ "pipelines_with_own_profile": 66
+}

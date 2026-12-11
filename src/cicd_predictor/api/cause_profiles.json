@@ -1,0 +1,1939 @@
+{
+ "categories": [
+  "test",
+  "build",
+  "dependency",
+  "lint",
+  "timeout",
+  "infrastructure",
+  "other"
+ ],
+ "labels": {
+  "test": "Test failure",
+  "build": "Build / compile error",
+  "dependency": "Dependency / install problem",
+  "lint": "Lint / static or PR-policy check",
+  "timeout": "Timeout or cancelled",
+  "infrastructure": "Infrastructure / runner / workflow setup",
+  "other": "Other"
+ },
+ "min_runs_pipeline": 5,
+ "n_runs": 1408,
+ "period": [
+  "2026-02-21T00:11:10Z",
+  "2026-04-18T12:47:14Z"
+ ],
+ "global": {
+  "n": 1408,
+  "share": {
+   "test": 0.3189,
+   "build": 0.1016,
+   "dependency": 0.0178,
+   "lint": 0.2109,
+   "timeout": 0.0234,
+   "infrastructure": 0.1705,
+   "other": 0.157
+  }
+ },
+ "repos": {
+  "actions/cache": {
+   "n": 2,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 1.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "actions/runner": {
+   "n": 11,
+   "share": {
+    "test": 0.0,
+    "build": 0.0909,
+    "dependency": 0.0909,
+    "lint": 0.7273,
+    "timeout": 0.0,
+    "infrastructure": 0.0909,
+    "other": 0.0
+   }
+  },
+  "actions/setup-node": {
+   "n": 4,
+   "share": {
+    "test": 1.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "actions/setup-python": {
+   "n": 9,
+   "share": {
+    "test": 0.1111,
+    "build": 0.0,
+    "dependency": 0.1111,
+    "lint": 0.2222,
+    "timeout": 0.0,
+    "infrastructure": 0.5556,
+    "other": 0.0
+   }
+  },
+  "bitcoin/bitcoin": {
+   "n": 22,
+   "share": {
+    "test": 0.3636,
+    "build": 0.0455,
+    "dependency": 0.0,
+    "lint": 0.0455,
+    "timeout": 0.0,
+    "infrastructure": 0.0455,
+    "other": 0.5
+   }
+  },
+  "curl/curl": {
+   "n": 185,
+   "share": {
+    "test": 0.1784,
+    "build": 0.0216,
+    "dependency": 0.0,
+    "lint": 0.2054,
+    "timeout": 0.0919,
+    "infrastructure": 0.1189,
+    "other": 0.3838
+   }
+  },
+  "denoland/deno": {
+   "n": 63,
+   "share": {
+    "test": 0.6349,
+    "build": 0.2222,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.1111,
+    "other": 0.0317
+   }
+  },
+  "django/django": {
+   "n": 17,
+   "share": {
+    "test": 0.4118,
+    "build": 0.5882,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "docker/cli": {
+   "n": 35,
+   "share": {
+    "test": 0.4571,
+    "build": 0.0286,
+    "dependency": 0.0,
+    "lint": 0.4571,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0571
+   }
+  },
+  "duckdb/duckdb": {
+   "n": 238,
+   "share": {
+    "test": 0.416,
+    "build": 0.105,
+    "dependency": 0.0882,
+    "lint": 0.1303,
+    "timeout": 0.0,
+    "infrastructure": 0.021,
+    "other": 0.2395
+   }
+  },
+  "elastic/elasticsearch": {
+   "n": 7,
+   "share": {
+    "test": 0.0,
+    "build": 0.4286,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.4286,
+    "infrastructure": 0.1429,
+    "other": 0.0
+   }
+  },
+  "facebook/react": {
+   "n": 69,
+   "share": {
+    "test": 0.4638,
+    "build": 0.1449,
+    "dependency": 0.0,
+    "lint": 0.3623,
+    "timeout": 0.029,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "flutter/flutter": {
+   "n": 62,
+   "share": {
+    "test": 0.4839,
+    "build": 0.0323,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.4839,
+    "other": 0.0
+   }
+  },
+  "hashicorp/terraform": {
+   "n": 20,
+   "share": {
+    "test": 0.1,
+    "build": 0.05,
+    "dependency": 0.0,
+    "lint": 0.7,
+    "timeout": 0.0,
+    "infrastructure": 0.1,
+    "other": 0.05
+   }
+  },
+  "helm/helm": {
+   "n": 37,
+   "share": {
+    "test": 0.0,
+    "build": 0.4324,
+    "dependency": 0.0,
+    "lint": 0.5676,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "home-assistant/core": {
+   "n": 54,
+   "share": {
+    "test": 0.2222,
+    "build": 0.3704,
+    "dependency": 0.0,
+    "lint": 0.1852,
+    "timeout": 0.1481,
+    "infrastructure": 0.0741,
+    "other": 0.0
+   }
+  },
+  "microsoft/vscode": {
+   "n": 82,
+   "share": {
+    "test": 0.2439,
+    "build": 0.1463,
+    "dependency": 0.0,
+    "lint": 0.0854,
+    "timeout": 0.0,
+    "infrastructure": 0.4634,
+    "other": 0.061
+   }
+  },
+  "numpy/numpy": {
+   "n": 40,
+   "share": {
+    "test": 0.375,
+    "build": 0.1,
+    "dependency": 0.05,
+    "lint": 0.05,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.425
+   }
+  },
+  "opencv/opencv": {
+   "n": 52,
+   "share": {
+    "test": 0.4038,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0192,
+    "infrastructure": 0.5769,
+    "other": 0.0
+   }
+  },
+  "pallets/flask": {
+   "n": 10,
+   "share": {
+    "test": 1.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "prometheus/prometheus": {
+   "n": 62,
+   "share": {
+    "test": 0.3226,
+    "build": 0.0806,
+    "dependency": 0.0,
+    "lint": 0.5806,
+    "timeout": 0.0,
+    "infrastructure": 0.0161,
+    "other": 0.0
+   }
+  },
+  "python/cpython": {
+   "n": 43,
+   "share": {
+    "test": 0.5116,
+    "build": 0.0698,
+    "dependency": 0.0,
+    "lint": 0.1163,
+    "timeout": 0.0,
+    "infrastructure": 0.2093,
+    "other": 0.093
+   }
+  },
+  "rust-lang/rust": {
+   "n": 31,
+   "share": {
+    "test": 0.0323,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.3226,
+    "timeout": 0.0323,
+    "infrastructure": 0.0323,
+    "other": 0.5806
+   }
+  },
+  "scikit-learn/scikit-learn": {
+   "n": 23,
+   "share": {
+    "test": 0.4348,
+    "build": 0.3913,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.087,
+    "other": 0.087
+   }
+  },
+  "strapi/strapi": {
+   "n": 100,
+   "share": {
+    "test": 0.27,
+    "build": 0.01,
+    "dependency": 0.0,
+    "lint": 0.37,
+    "timeout": 0.0,
+    "infrastructure": 0.35,
+    "other": 0.0
+   }
+  },
+  "systemd/systemd": {
+   "n": 50,
+   "share": {
+    "test": 0.38,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.02,
+    "timeout": 0.0,
+    "infrastructure": 0.18,
+    "other": 0.42
+   }
+  },
+  "tailwindlabs/tailwindcss": {
+   "n": 5,
+   "share": {
+    "test": 0.0,
+    "build": 0.2,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.8
+   }
+  },
+  "tensorflow/tensorflow": {
+   "n": 75,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.4133,
+    "timeout": 0.0133,
+    "infrastructure": 0.4933,
+    "other": 0.08
+   }
+  }
+ },
+ "pipelines": {
+  "actions/cache|2505148": {
+   "n": 2,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 1.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "actions/runner|188491372": {
+   "n": 8,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 1.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "actions/runner|190112419": {
+   "n": 1,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 1.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "actions/runner|3200": {
+   "n": 2,
+   "share": {
+    "test": 0.0,
+    "build": 0.5,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.5,
+    "other": 0.0
+   }
+  },
+  "actions/setup-node|43571586": {
+   "n": 4,
+   "share": {
+    "test": 1.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "actions/setup-python|150707913": {
+   "n": 4,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.25,
+    "timeout": 0.0,
+    "infrastructure": 0.75,
+    "other": 0.0
+   }
+  },
+  "actions/setup-python|15128615": {
+   "n": 1,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 1.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "actions/setup-python|4274180": {
+   "n": 2,
+   "share": {
+    "test": 0.5,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.5,
+    "other": 0.0
+   }
+  },
+  "actions/setup-python|4274181": {
+   "n": 2,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.5,
+    "timeout": 0.0,
+    "infrastructure": 0.5,
+    "other": 0.0
+   }
+  },
+  "bitcoin/bitcoin|66331447": {
+   "n": 22,
+   "share": {
+    "test": 0.3636,
+    "build": 0.0455,
+    "dependency": 0.0,
+    "lint": 0.0455,
+    "timeout": 0.0,
+    "infrastructure": 0.0455,
+    "other": 0.5
+   }
+  },
+  "curl/curl|100562364": {
+   "n": 30,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 1.0
+   }
+  },
+  "curl/curl|113382645": {
+   "n": 4,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 1.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "curl/curl|214388298": {
+   "n": 30,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 1.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "curl/curl|34788117": {
+   "n": 30,
+   "share": {
+    "test": 0.4333,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.1333,
+    "timeout": 0.0667,
+    "infrastructure": 0.0667,
+    "other": 0.3
+   }
+  },
+  "curl/curl|35145584": {
+   "n": 4,
+   "share": {
+    "test": 0.0,
+    "build": 0.5,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.5
+   }
+  },
+  "curl/curl|605135": {
+   "n": 1,
+   "share": {
+    "test": 1.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "curl/curl|804123": {
+   "n": 30,
+   "share": {
+    "test": 0.3,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.4,
+    "infrastructure": 0.0,
+    "other": 0.3
+   }
+  },
+  "curl/curl|88098614": {
+   "n": 4,
+   "share": {
+    "test": 0.0,
+    "build": 0.5,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.5,
+    "other": 0.0
+   }
+  },
+  "curl/curl|93145073": {
+   "n": 3,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 1.0
+   }
+  },
+  "curl/curl|95877741": {
+   "n": 2,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 1.0
+   }
+  },
+  "curl/curl|97588317": {
+   "n": 17,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 1.0,
+    "other": 0.0
+   }
+  },
+  "curl/curl|97710324": {
+   "n": 30,
+   "share": {
+    "test": 0.3333,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.1,
+    "infrastructure": 0.0333,
+    "other": 0.5333
+   }
+  },
+  "denoland/deno|241862554": {
+   "n": 2,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 1.0
+   }
+  },
+  "denoland/deno|254549617": {
+   "n": 30,
+   "share": {
+    "test": 0.7667,
+    "build": 0.1667,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0667,
+    "other": 0.0
+   }
+  },
+  "denoland/deno|254705908": {
+   "n": 1,
+   "share": {
+    "test": 0.0,
+    "build": 1.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "denoland/deno|2970": {
+   "n": 30,
+   "share": {
+    "test": 0.5667,
+    "build": 0.2667,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.1667,
+    "other": 0.0
+   }
+  },
+  "django/django|21767459": {
+   "n": 17,
+   "share": {
+    "test": 0.4118,
+    "build": 0.5882,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "docker/cli|13745641": {
+   "n": 16,
+   "share": {
+    "test": 1.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "docker/cli|15373816": {
+   "n": 3,
+   "share": {
+    "test": 0.0,
+    "build": 0.3333,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.6667
+   }
+  },
+  "docker/cli|92398885": {
+   "n": 16,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 1.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "duckdb/duckdb|14633360": {
+   "n": 1,
+   "share": {
+    "test": 1.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "duckdb/duckdb|14913380": {
+   "n": 24,
+   "share": {
+    "test": 0.4583,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0417,
+    "other": 0.5
+   }
+  },
+  "duckdb/duckdb|14913382": {
+   "n": 30,
+   "share": {
+    "test": 0.5,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.5
+   }
+  },
+  "duckdb/duckdb|14913383": {
+   "n": 30,
+   "share": {
+    "test": 0.1333,
+    "build": 0.0,
+    "dependency": 0.6333,
+    "lint": 0.1,
+    "timeout": 0.0,
+    "infrastructure": 0.0667,
+    "other": 0.0667
+   }
+  },
+  "duckdb/duckdb|155859120": {
+   "n": 30,
+   "share": {
+    "test": 0.1333,
+    "build": 0.7,
+    "dependency": 0.0333,
+    "lint": 0.1,
+    "timeout": 0.0,
+    "infrastructure": 0.0333,
+    "other": 0.0
+   }
+  },
+  "duckdb/duckdb|16764607": {
+   "n": 19,
+   "share": {
+    "test": 1.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "duckdb/duckdb|210365407": {
+   "n": 2,
+   "share": {
+    "test": 0.0,
+    "build": 1.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "duckdb/duckdb|22052453": {
+   "n": 7,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 1.0
+   }
+  },
+  "duckdb/duckdb|22088527": {
+   "n": 22,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 1.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "duckdb/duckdb|241572578": {
+   "n": 5,
+   "share": {
+    "test": 1.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "duckdb/duckdb|48681891": {
+   "n": 8,
+   "share": {
+    "test": 1.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "duckdb/duckdb|61151043": {
+   "n": 30,
+   "share": {
+    "test": 0.9333,
+    "build": 0.0667,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "duckdb/duckdb|89573949": {
+   "n": 30,
+   "share": {
+    "test": 0.1333,
+    "build": 0.0,
+    "dependency": 0.0333,
+    "lint": 0.1,
+    "timeout": 0.0,
+    "infrastructure": 0.0333,
+    "other": 0.7
+   }
+  },
+  "elastic/elasticsearch|146525436": {
+   "n": 5,
+   "share": {
+    "test": 0.0,
+    "build": 0.6,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.2,
+    "infrastructure": 0.2,
+    "other": 0.0
+   }
+  },
+  "elastic/elasticsearch|648178": {
+   "n": 2,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 1.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "facebook/react|103880090": {
+   "n": 1,
+   "share": {
+    "test": 1.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "facebook/react|103880092": {
+   "n": 3,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 1.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "facebook/react|103956432": {
+   "n": 1,
+   "share": {
+    "test": 1.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "facebook/react|106946368": {
+   "n": 4,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 1.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "facebook/react|109747446": {
+   "n": 1,
+   "share": {
+    "test": 0.0,
+    "build": 1.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "facebook/react|109747447": {
+   "n": 8,
+   "share": {
+    "test": 0.0,
+    "build": 0.875,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.125,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "facebook/react|111191405": {
+   "n": 1,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 1.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "facebook/react|144504025": {
+   "n": 18,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 1.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "facebook/react|146781699": {
+   "n": 2,
+   "share": {
+    "test": 0.0,
+    "build": 1.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "facebook/react|94341022": {
+   "n": 30,
+   "share": {
+    "test": 1.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "flutter/flutter|242267982": {
+   "n": 2,
+   "share": {
+    "test": 0.0,
+    "build": 1.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "flutter/flutter|257103151": {
+   "n": 30,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 1.0,
+    "other": 0.0
+   }
+  },
+  "flutter/flutter|36669197": {
+   "n": 30,
+   "share": {
+    "test": 1.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "hashicorp/terraform|138445617": {
+   "n": 13,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 1.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "hashicorp/terraform|16773206": {
+   "n": 2,
+   "share": {
+    "test": 0.0,
+    "build": 0.5,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.5,
+    "other": 0.0
+   }
+  },
+  "hashicorp/terraform|179246365": {
+   "n": 1,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 1.0
+   }
+  },
+  "hashicorp/terraform|23102955": {
+   "n": 3,
+   "share": {
+    "test": 0.6667,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.3333,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "hashicorp/terraform|9061687": {
+   "n": 1,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 1.0,
+    "other": 0.0
+   }
+  },
+  "helm/helm|116594022": {
+   "n": 20,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 1.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "helm/helm|50018658": {
+   "n": 11,
+   "share": {
+    "test": 0.0,
+    "build": 1.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "helm/helm|50024049": {
+   "n": 5,
+   "share": {
+    "test": 0.0,
+    "build": 1.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "helm/helm|81644392": {
+   "n": 1,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 1.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "home-assistant/core|1777664": {
+   "n": 30,
+   "share": {
+    "test": 0.4,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.3333,
+    "timeout": 0.2667,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "home-assistant/core|3472817": {
+   "n": 1,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 1.0,
+    "other": 0.0
+   }
+  },
+  "home-assistant/core|47565721": {
+   "n": 1,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 1.0,
+    "other": 0.0
+   }
+  },
+  "home-assistant/core|8538855": {
+   "n": 10,
+   "share": {
+    "test": 0.0,
+    "build": 0.8,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.2,
+    "other": 0.0
+   }
+  },
+  "home-assistant/core|8953128": {
+   "n": 12,
+   "share": {
+    "test": 0.0,
+    "build": 1.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "microsoft/vscode|172517798": {
+   "n": 6,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 1.0,
+    "other": 0.0
+   }
+  },
+  "microsoft/vscode|211787236": {
+   "n": 1,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 1.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "microsoft/vscode|21497327": {
+   "n": 3,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 1.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "microsoft/vscode|244367662": {
+   "n": 30,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 1.0,
+    "other": 0.0
+   }
+  },
+  "microsoft/vscode|254760557": {
+   "n": 14,
+   "share": {
+    "test": 1.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "microsoft/vscode|258342321": {
+   "n": 5,
+   "share": {
+    "test": 0.6,
+    "build": 0.4,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "microsoft/vscode|260899206": {
+   "n": 2,
+   "share": {
+    "test": 1.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "microsoft/vscode|4196599": {
+   "n": 21,
+   "share": {
+    "test": 0.0476,
+    "build": 0.4762,
+    "dependency": 0.0,
+    "lint": 0.1429,
+    "timeout": 0.0,
+    "infrastructure": 0.0952,
+    "other": 0.2381
+   }
+  },
+  "numpy/numpy|14074893": {
+   "n": 7,
+   "share": {
+    "test": 0.4286,
+    "build": 0.5714,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "numpy/numpy|142112472": {
+   "n": 2,
+   "share": {
+    "test": 1.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "numpy/numpy|168847527": {
+   "n": 3,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 1.0
+   }
+  },
+  "numpy/numpy|227241331": {
+   "n": 1,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 1.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "numpy/numpy|29381267": {
+   "n": 2,
+   "share": {
+    "test": 1.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "numpy/numpy|39655806": {
+   "n": 1,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 1.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "numpy/numpy|66948013": {
+   "n": 3,
+   "share": {
+    "test": 1.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "numpy/numpy|66948014": {
+   "n": 7,
+   "share": {
+    "test": 0.7143,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.2857
+   }
+  },
+  "numpy/numpy|66948015": {
+   "n": 3,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 1.0
+   }
+  },
+  "numpy/numpy|66948016": {
+   "n": 7,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 1.0
+   }
+  },
+  "numpy/numpy|67311712": {
+   "n": 4,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.5,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.5
+   }
+  },
+  "opencv/opencv|212509883": {
+   "n": 30,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 1.0,
+    "other": 0.0
+   }
+  },
+  "opencv/opencv|26504002": {
+   "n": 22,
+   "share": {
+    "test": 0.9545,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0455,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "pallets/flask|1367898": {
+   "n": 10,
+   "share": {
+    "test": 1.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "prometheus/prometheus|17367646": {
+   "n": 1,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 1.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "prometheus/prometheus|176196490": {
+   "n": 30,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 1.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "prometheus/prometheus|34112164": {
+   "n": 1,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 1.0,
+    "other": 0.0
+   }
+  },
+  "prometheus/prometheus|34174364": {
+   "n": 30,
+   "share": {
+    "test": 0.6667,
+    "build": 0.1667,
+    "dependency": 0.0,
+    "lint": 0.1667,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "python/cpython|137471957": {
+   "n": 3,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.3333,
+    "other": 0.6667
+   }
+  },
+  "python/cpython|56536102": {
+   "n": 3,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 1.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "python/cpython|6676": {
+   "n": 30,
+   "share": {
+    "test": 0.7333,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0667,
+    "timeout": 0.0,
+    "infrastructure": 0.1667,
+    "other": 0.0333
+   }
+  },
+  "python/cpython|80381540": {
+   "n": 7,
+   "share": {
+    "test": 0.0,
+    "build": 0.4286,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.4286,
+    "other": 0.1429
+   }
+  },
+  "rust-lang/rust|148453141": {
+   "n": 2,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 1.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "rust-lang/rust|60578591": {
+   "n": 4,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 1.0
+   }
+  },
+  "rust-lang/rust|817415": {
+   "n": 25,
+   "share": {
+    "test": 0.04,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.32,
+    "timeout": 0.04,
+    "infrastructure": 0.04,
+    "other": 0.56
+   }
+  },
+  "scikit-learn/scikit-learn|116048067": {
+   "n": 1,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 1.0,
+    "other": 0.0
+   }
+  },
+  "scikit-learn/scikit-learn|176496170": {
+   "n": 11,
+   "share": {
+    "test": 0.8182,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.1818
+   }
+  },
+  "scikit-learn/scikit-learn|1878380": {
+   "n": 11,
+   "share": {
+    "test": 0.0909,
+    "build": 0.8182,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0909,
+    "other": 0.0
+   }
+  },
+  "strapi/strapi|118142211": {
+   "n": 4,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 1.0,
+    "other": 0.0
+   }
+  },
+  "strapi/strapi|19537185": {
+   "n": 30,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 1.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "strapi/strapi|2959688": {
+   "n": 30,
+   "share": {
+    "test": 0.9,
+    "build": 0.0333,
+    "dependency": 0.0,
+    "lint": 0.0333,
+    "timeout": 0.0,
+    "infrastructure": 0.0333,
+    "other": 0.0
+   }
+  },
+  "strapi/strapi|39957485": {
+   "n": 30,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 1.0,
+    "other": 0.0
+   }
+  },
+  "strapi/strapi|72292849": {
+   "n": 5,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 1.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "strapi/strapi|74652128": {
+   "n": 1,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 1.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "systemd/systemd|130447919": {
+   "n": 6,
+   "share": {
+    "test": 1.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "systemd/systemd|13685905": {
+   "n": 1,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 1.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "systemd/systemd|1523793": {
+   "n": 5,
+   "share": {
+    "test": 1.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "systemd/systemd|174332307": {
+   "n": 4,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 1.0,
+    "other": 0.0
+   }
+  },
+  "systemd/systemd|174332308": {
+   "n": 3,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 1.0,
+    "other": 0.0
+   }
+  },
+  "systemd/systemd|242529338": {
+   "n": 1,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 1.0,
+    "other": 0.0
+   }
+  },
+  "systemd/systemd|3936677": {
+   "n": 29,
+   "share": {
+    "test": 0.2759,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.7241
+   }
+  },
+  "systemd/systemd|4234526": {
+   "n": 1,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 1.0,
+    "other": 0.0
+   }
+  },
+  "tailwindlabs/tailwindcss|12914688": {
+   "n": 1,
+   "share": {
+    "test": 0.0,
+    "build": 1.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "tailwindlabs/tailwindcss|45824905": {
+   "n": 4,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 1.0
+   }
+  },
+  "tensorflow/tensorflow|10066984": {
+   "n": 30,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 1.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 0.0
+   }
+  },
+  "tensorflow/tensorflow|14324835": {
+   "n": 6,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 0.0,
+    "other": 1.0
+   }
+  },
+  "tensorflow/tensorflow|17982076": {
+   "n": 3,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.3333,
+    "timeout": 0.3333,
+    "infrastructure": 0.3333,
+    "other": 0.0
+   }
+  },
+  "tensorflow/tensorflow|248743471": {
+   "n": 30,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 1.0,
+    "other": 0.0
+   }
+  },
+  "tensorflow/tensorflow|73991497": {
+   "n": 6,
+   "share": {
+    "test": 0.0,
+    "build": 0.0,
+    "dependency": 0.0,
+    "lint": 0.0,
+    "timeout": 0.0,
+    "infrastructure": 1.0,
+    "other": 0.0
+   }
+  }
+ },
+ "reliability": {
+  "all_pipelines": {
+   "n": 532,
+   "hit_rate": 0.3477
+  },
+  "pipeline": {
+   "n": 260,
+   "hit_rate": 0.8115
+  },
+  "cutoff": "2026-04-01",
+  "n_future": 792,
+  "overall": 0.5
+ }
+}
