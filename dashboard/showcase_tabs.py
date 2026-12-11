@@ -371,10 +371,16 @@ def render_monitoring(api):
         live = {"n": len(lab), "pr_auc": average_precision_score(y, lab["probability"]), "f1": f1_score(y, pr),
                 "precision": precision_score(y, pr, zero_division=0), "recall": recall_score(y, pr),
                 "fail_rate": float(y.mean())}
-    m = st.columns(6)
+    m = st.columns(7)
     m[0].metric("Predictions logged", f"{summ.get('n_predictions', 0):,}")
     m[1].metric("Latency p95", f"{summ.get('latency_p95_ms', 0):.1f} ms", help="Per prediction, measured inside the API")
-    m[2].metric("Error rate", f"{summ.get('error_rate', 0):.2%}")
+    m[2].metric("API error rate", f"{summ.get('error_rate', 0):.2%}",
+                help="Share of requests where the API itself crashed (HTTP 500), e.g. a bug or a missing model. "
+                     "It is about the service's health, not about pipelines: a run predicted to FAIL is still a "
+                     "successful request, so this should stay at 0%.")
+    pfr = summ.get("predicted_failure_rate")
+    m[6].metric("Predicted to fail", f"{pfr:.1%}" if pfr is not None else "n/a",
+                help="Share of logged pipeline runs the model predicted would fail (last 5,000 predictions).")
     m[3].metric("Mean confidence", f"{conf:.0%}" if conf is not None else "n/a",
                 help="Average of max(p, 1 - p) over the last 3,000 predictions: how sure the model is")
     m[4].metric("Live F1", f"{live['f1']:.2f}" if live else "n/a",
