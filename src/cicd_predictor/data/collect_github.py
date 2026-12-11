@@ -84,7 +84,7 @@ def collect_repo(gh: GitHub, repo: str, max_runs: int, workflow: str | None = No
             started = pd.Timestamp(run.get("run_started_at") or run["created_at"])
             ended = pd.Timestamp(run["updated_at"])
             rows.append({
-                "run_id": run["id"], "repo": repo, "workflow": run["name"], "event": run["event"],
+                "run_id": run["id"], "repo": repo, "workflow": run["workflow_id"], "event": run["event"],
                 "branch": run["head_branch"], "is_default_branch": int(run["head_branch"] == default_branch),
                 "head_sha": run["head_sha"], "actor": (run.get("actor") or {}).get("login", "unknown"),
                 "created_at": run["created_at"], "run_attempt": run.get("run_attempt", 1),

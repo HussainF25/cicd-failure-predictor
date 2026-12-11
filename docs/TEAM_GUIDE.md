@@ -20,7 +20,7 @@ for the questions listed under them. Everyone should be able to give the one-min
   (push, pull_request, schedule, workflow_dispatch), with a final success or failure outcome. That leaves 96,258 runs, 30 repos, 8% failures.
 - Why other rows are dropped: about 114k have no timestamp or workflow (older sources), and skipped or cancelled runs have no outcome.
 - The data contract (`schema.py`) and pandera checks: types, ranges, allowed values, row-level consistency, minimum rows, failure-rate range.
-- DVC: `dvc.lock` (committed) records the hash of every data and model artifact per stage. Every model in MLflow is tagged with the `data_version` it was trained on. A remote (DagsHub) is optional; steps in the README.
+- DVC: `dvc.lock` (committed) records the hash of every data and model artifact per stage. Every model in MLflow is tagged with the `data_version` it was trained on. The DVC remote is a GitHub Release (`mlops-store`) that the retrain workflow reads and writes; see README "Automated retraining".
 **Likely questions:** How do you know the data is good? What happens with a bad batch? How would you collect new data? (GitHub collector)
 
 ## 2. Features and models

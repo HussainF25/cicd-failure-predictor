@@ -15,6 +15,8 @@ COPY showcase ./showcase
 COPY scripts ./scripts
 # models/ and data/ are mounted as volumes (docker-compose) or baked in by the CD pipeline
 COPY models ./models
+# offline evaluation results (e.g. reports/external_eval.json) shown by the dashboard
+COPY reports ./reports
 EXPOSE 8000 8501
 # PORT is set by hosting platforms such as Render; it defaults to 8000 locally / in docker-compose.
 ENV PORT=8000

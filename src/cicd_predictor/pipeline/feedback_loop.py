@@ -35,16 +35,20 @@ def run(batch_path: str, force_retrain: bool = False) -> dict:
     p = params()
     mon = p["monitoring"]
     raw_path = ROOT / p["data"]["raw_path"]
-    batch_name = Path(batch_path).stem
+    batch_name = Path(batch_path).name.split(".")[0]
     report = {"batch": batch_name, "started_at": datetime.now(timezone.utc).isoformat()}
 
     # 1. ingest + validate the new data; a batch that breaks the data contract stops here
+    incoming = pd.read_csv(batch_path)
+    n_dupes = int(incoming.duplicated("run_id").sum())  # e.g. API pagination overlap: same run fetched twice
+    incoming = incoming.drop_duplicates("run_id", keep="last")
     try:
-        batch, vrep = validate(pd.read_csv(batch_path), min_rows=50)
+        batch, vrep = validate(incoming, min_rows=50)
     except ValueError as e:
         report |= {"validation_failed": True, "validation_error": str(e), "retrain_triggered": False,
                    "action": "rejected at data validation; nothing ingested, production model kept"}
         return _save(report)
+    vrep["duplicate_run_ids_dropped"] = n_dupes
     history = pd.read_csv(raw_path)
     batch = batch[~batch["run_id"].isin(history["run_id"])]
     report["validation"] = vrep | {"new_rows": len(batch)}
