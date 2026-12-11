@@ -1,36 +1,36 @@
 {
-  "generated_at": "2026-12-10T21:37:33.437164+00:00",
+  "generated_at": "2026-12-11T05:32:39.469861+00:00",
   "model": {
     "name": "random_forest",
-    "registry_version": 1,
-    "trained_at": "2026-12-09T17:50:49.548403+00:00"
+    "registry_version": 3,
+    "trained_at": "2026-12-11T03:53:31.675040+00:00"
   },
   "warmup": 0.2,
   "source": "collected from the GitHub Actions REST API",
   "original_test": {
-    "n_runs": 10768,
+    "n_runs": 10808,
     "window": [
-      "2026-01-30T12:23:36Z",
-      "2026-02-28T23:22:21Z"
+      "2026-01-30T21:59:28Z",
+      "2026-12-11T03:15:37Z"
     ],
-    "base_rate": 0.1021,
-    "roc_auc": 0.8661,
-    "pr_auc": 0.5621,
-    "precision": 0.6219,
-    "recall": 0.4504,
-    "f1": 0.5224,
-    "baseline_pr_auc": 0.5151
+    "base_rate": 0.1013,
+    "roc_auc": 0.8673,
+    "pr_auc": 0.5614,
+    "precision": 0.5215,
+    "recall": 0.5416,
+    "f1": 0.5314,
+    "baseline_pr_auc": 0.5134
   },
-  "threshold": 0.71,
+  "threshold": 0.6,
   "overall": {
     "n_runs": 4418,
     "n_failed": 850,
     "base_rate": 0.1924,
-    "pr_auc": 0.6539,
-    "roc_auc": 0.8524,
-    "f1": 0.5794,
-    "precision": 0.7449,
-    "recall": 0.4741,
+    "pr_auc": 0.6509,
+    "roc_auc": 0.8521,
+    "f1": 0.5989,
+    "precision": 0.6245,
+    "recall": 0.5753,
     "baseline_pr_auc": 0.6875
   },
   "by_group": {
@@ -38,22 +38,22 @@
       "n_runs": 2107,
       "n_failed": 569,
       "base_rate": 0.2701,
-      "pr_auc": 0.6877,
-      "roc_auc": 0.8436,
-      "f1": 0.6131,
-      "precision": 0.7538,
-      "recall": 0.5167,
+      "pr_auc": 0.6867,
+      "roc_auc": 0.8404,
+      "f1": 0.6221,
+      "precision": 0.6406,
+      "recall": 0.6046,
       "baseline_pr_auc": 0.7315
     },
     "unseen": {
       "n_runs": 2311,
       "n_failed": 281,
       "base_rate": 0.1216,
-      "pr_auc": 0.5844,
-      "roc_auc": 0.8372,
-      "f1": 0.5046,
-      "precision": 0.7219,
-      "recall": 0.3879,
+      "pr_auc": 0.5879,
+      "roc_auc": 0.8412,
+      "f1": 0.5503,
+      "precision": 0.5894,
+      "recall": 0.516,
       "baseline_pr_auc": 0.6066
     }
   },
@@ -61,11 +61,11 @@
     "n_runs": 2888,
     "n_failed": 322,
     "base_rate": 0.1115,
-    "pr_auc": 0.5395,
-    "roc_auc": 0.8146,
-    "f1": 0.4703,
-    "precision": 0.6886,
-    "recall": 0.3571,
+    "pr_auc": 0.5433,
+    "roc_auc": 0.8207,
+    "f1": 0.5143,
+    "precision": 0.5604,
+    "recall": 0.4752,
     "baseline_pr_auc": 0.5556
   },
   "by_repo": [
@@ -77,11 +77,11 @@
       "n_runs": 212,
       "n_failed": 62,
       "base_rate": 0.2925,
-      "pr_auc": 0.4731,
-      "roc_auc": 0.6134,
-      "f1": 0.4808,
-      "precision": 0.5952,
-      "recall": 0.4032,
+      "pr_auc": 0.4717,
+      "roc_auc": 0.6054,
+      "f1": 0.4196,
+      "precision": 0.3704,
+      "recall": 0.4839,
       "baseline_pr_auc": 0.432
     },
     {
@@ -92,8 +92,8 @@
       "n_runs": 320,
       "n_failed": 5,
       "base_rate": 0.0156,
-      "pr_auc": 0.0254,
-      "roc_auc": 0.4225,
+      "pr_auc": 0.0275,
+      "roc_auc": 0.4092,
       "f1": 0.0,
       "precision": 0.0,
       "recall": 0.0,
@@ -107,11 +107,11 @@
       "n_runs": 264,
       "n_failed": 87,
       "base_rate": 0.3295,
-      "pr_auc": 0.4729,
-      "roc_auc": 0.6835,
-      "f1": 0.4596,
-      "precision": 0.5,
-      "recall": 0.4253,
+      "pr_auc": 0.4581,
+      "roc_auc": 0.6651,
+      "f1": 0.5517,
+      "precision": 0.4828,
+      "recall": 0.6437,
       "baseline_pr_auc": 0.4121
     },
     {
@@ -122,11 +122,11 @@
       "n_runs": 320,
       "n_failed": 36,
       "base_rate": 0.1125,
-      "pr_auc": 0.4054,
-      "roc_auc": 0.7959,
-      "f1": 0.2273,
-      "precision": 0.625,
-      "recall": 0.1389,
+      "pr_auc": 0.4092,
+      "roc_auc": 0.8002,
+      "f1": 0.28,
+      "precision": 0.5,
+      "recall": 0.1944,
       "baseline_pr_auc": 0.2228
     },
     {
@@ -137,11 +137,11 @@
       "n_runs": 320,
       "n_failed": 73,
       "base_rate": 0.2281,
-      "pr_auc": 0.7871,
-      "roc_auc": 0.8964,
-      "f1": 0.7385,
-      "precision": 0.8421,
-      "recall": 0.6575,
+      "pr_auc": 0.7773,
+      "roc_auc": 0.8978,
+      "f1": 0.7297,
+      "precision": 0.72,
+      "recall": 0.7397,
       "baseline_pr_auc": 0.8233
     },
     {
@@ -152,11 +152,11 @@
       "n_runs": 320,
       "n_failed": 70,
       "base_rate": 0.2188,
-      "pr_auc": 0.2965,
-      "roc_auc": 0.6735,
-      "f1": 0.1064,
-      "precision": 0.2083,
-      "recall": 0.0714,
+      "pr_auc": 0.2927,
+      "roc_auc": 0.67,
+      "f1": 0.1217,
+      "precision": 0.1556,
+      "recall": 0.1,
       "baseline_pr_auc": 0.2223
     },
     {
@@ -167,11 +167,11 @@
       "n_runs": 320,
       "n_failed": 84,
       "base_rate": 0.2625,
-      "pr_auc": 0.9496,
-      "roc_auc": 0.9607,
-      "f1": 0.7714,
-      "precision": 0.9643,
-      "recall": 0.6429,
+      "pr_auc": 0.951,
+      "roc_auc": 0.963,
+      "f1": 0.7887,
+      "precision": 0.9655,
+      "recall": 0.6667,
       "baseline_pr_auc": 0.9565
     },
     {
@@ -182,10 +182,10 @@
       "n_runs": 320,
       "n_failed": 14,
       "base_rate": 0.0437,
-      "pr_auc": 0.1628,
-      "roc_auc": 0.6717,
-      "f1": 0.125,
-      "precision": 0.5,
+      "pr_auc": 0.1582,
+      "roc_auc": 0.656,
+      "f1": 0.1176,
+      "precision": 0.3333,
       "recall": 0.0714,
       "baseline_pr_auc": 0.1323
     },
@@ -207,11 +207,11 @@
       "n_runs": 320,
       "n_failed": 19,
       "base_rate": 0.0594,
-      "pr_auc": 0.1352,
-      "roc_auc": 0.5566,
-      "f1": 0.1333,
-      "precision": 0.1818,
-      "recall": 0.1053,
+      "pr_auc": 0.1376,
+      "roc_auc": 0.5606,
+      "f1": 0.1538,
+      "precision": 0.15,
+      "recall": 0.1579,
       "baseline_pr_auc": 0.1391
     },
     {
@@ -223,10 +223,10 @@
       "n_failed": 26,
       "base_rate": 0.0813,
       "pr_auc": 0.1777,
-      "roc_auc": 0.6997,
-      "f1": 0.0,
-      "precision": 0.0,
-      "recall": 0.0,
+      "roc_auc": 0.7108,
+      "f1": 0.0976,
+      "precision": 0.1333,
+      "recall": 0.0769,
       "baseline_pr_auc": 0.225
     },
     {
@@ -237,11 +237,11 @@
       "n_runs": 71,
       "n_failed": 13,
       "base_rate": 0.1831,
-      "pr_auc": 0.5218,
-      "roc_auc": 0.8594,
-      "f1": 0.0,
-      "precision": 0.0,
-      "recall": 0.0,
+      "pr_auc": 0.5628,
+      "roc_auc": 0.8886,
+      "f1": 0.3529,
+      "precision": 0.75,
+      "recall": 0.2308,
       "baseline_pr_auc": 0.4034
     },
     {
@@ -252,11 +252,11 @@
       "n_runs": 320,
       "n_failed": 87,
       "base_rate": 0.2719,
-      "pr_auc": 0.7698,
-      "roc_auc": 0.856,
-      "f1": 0.6212,
-      "precision": 0.9111,
-      "recall": 0.4713,
+      "pr_auc": 0.7748,
+      "roc_auc": 0.8604,
+      "f1": 0.6623,
+      "precision": 0.7812,
+      "recall": 0.5747,
       "baseline_pr_auc": 0.769
     },
     {
@@ -267,11 +267,11 @@
       "n_runs": 320,
       "n_failed": 20,
       "base_rate": 0.0625,
-      "pr_auc": 0.202,
-      "roc_auc": 0.5785,
-      "f1": 0.1667,
-      "precision": 0.5,
-      "recall": 0.1,
+      "pr_auc": 0.2054,
+      "roc_auc": 0.5803,
+      "f1": 0.1818,
+      "precision": 0.2308,
+      "recall": 0.15,
       "baseline_pr_auc": 0.1625
     },
     {
@@ -282,11 +282,11 @@
       "n_runs": 319,
       "n_failed": 204,
       "base_rate": 0.6395,
-      "pr_auc": 0.9459,
-      "roc_auc": 0.9323,
-      "f1": 0.8796,
-      "precision": 0.9438,
-      "recall": 0.8235,
+      "pr_auc": 0.94,
+      "roc_auc": 0.9246,
+      "f1": 0.9029,
+      "precision": 0.8942,
+      "recall": 0.9118,
       "baseline_pr_auc": 0.9561
     },
     {
@@ -297,11 +297,11 @@
       "n_runs": 320,
       "n_failed": 50,
       "base_rate": 0.1562,
-      "pr_auc": 0.4895,
-      "roc_auc": 0.8884,
-      "f1": 0.3704,
-      "precision": 0.4839,
-      "recall": 0.3,
+      "pr_auc": 0.4671,
+      "roc_auc": 0.8891,
+      "f1": 0.5439,
+      "precision": 0.4844,
+      "recall": 0.62,
       "baseline_pr_auc": 0.419
     }
   ],
@@ -325,7 +325,7 @@
       "deletions": 11,
       "url": "https://github.com/psf/requests/actions/runs/41505615633",
       "actual_failed": 1,
-      "failure_probability": 0.1154
+      "failure_probability": 0.1707
     },
     {
       "repo": "psf/requests",
@@ -340,7 +340,7 @@
       "deletions": 11,
       "url": "https://github.com/psf/requests/actions/runs/41505615242",
       "actual_failed": 1,
-      "failure_probability": 0.1154
+      "failure_probability": 0.1707
     },
     {
       "repo": "actions/setup-node",
@@ -355,7 +355,7 @@
       "deletions": 20,
       "url": "https://github.com/actions/setup-node/actions/runs/42059739526",
       "actual_failed": 1,
-      "failure_probability": 0.1645
+      "failure_probability": 0.1559
     },
     {
       "repo": "actions/setup-node",
@@ -370,7 +370,7 @@
       "deletions": 17,
       "url": "https://github.com/actions/setup-node/actions/runs/42062723196",
       "actual_failed": 1,
-      "failure_probability": 0.606
+      "failure_probability": 0.6036
     },
     {
       "repo": "actions/setup-node",
@@ -385,7 +385,7 @@
       "deletions": 7,
       "url": "https://github.com/actions/setup-node/actions/runs/42270353406",
       "actual_failed": 1,
-      "failure_probability": 0.8629
+      "failure_probability": 0.8793
     },
     {
       "repo": "actions/setup-node",
@@ -400,7 +400,7 @@
       "deletions": 0,
       "url": "https://github.com/actions/setup-node/actions/runs/42572844652",
       "actual_failed": 1,
-      "failure_probability": 0.9375
+      "failure_probability": 0.9444
     },
     {
       "repo": "denoland/deno",
@@ -415,7 +415,7 @@
       "deletions": 2,
       "url": "https://github.com/denoland/deno/actions/runs/42631711682",
       "actual_failed": 1,
-      "failure_probability": 0.227
+      "failure_probability": 0.2119
     },
     {
       "repo": "actions/setup-node",
@@ -430,7 +430,7 @@
       "deletions": 3,
       "url": "https://github.com/actions/setup-node/actions/runs/42999211552",
       "actual_failed": 0,
-      "failure_probability": 0.3736
+      "failure_probability": 0.3662
     },
     {
       "repo": "actions/setup-node",
@@ -445,7 +445,7 @@
       "deletions": 25,
       "url": "https://github.com/actions/setup-node/actions/runs/43122173791",
       "actual_failed": 0,
-      "failure_probability": 0.0941
+      "failure_probability": 0.0802
     },
     {
       "repo": "actions/setup-node",
@@ -460,7 +460,7 @@
       "deletions": 5,
       "url": "https://github.com/actions/setup-node/actions/runs/43234433872",
       "actual_failed": 1,
-      "failure_probability": 0.9124
+      "failure_probability": 0.9158
     },
     {
       "repo": "actions/setup-node",
@@ -475,7 +475,7 @@
       "deletions": 5,
       "url": "https://github.com/actions/setup-node/actions/runs/43234433310",
       "actual_failed": 0,
-      "failure_probability": 0.9124
+      "failure_probability": 0.9158
     },
     {
       "repo": "denoland/deno",
@@ -490,7 +490,7 @@
       "deletions": 2,
       "url": "https://github.com/denoland/deno/actions/runs/43742667873",
       "actual_failed": 1,
-      "failure_probability": 0.5097
+      "failure_probability": 0.4939
     },
     {
       "repo": "denoland/deno",
@@ -505,7 +505,7 @@
       "deletions": 894,
       "url": "https://github.com/denoland/deno/actions/runs/44099837459",
       "actual_failed": 0,
-      "failure_probability": 0.2638
+      "failure_probability": 0.2726
     },
     {
       "repo": "denoland/deno",
@@ -520,7 +520,7 @@
       "deletions": 894,
       "url": "https://github.com/denoland/deno/actions/runs/44099844430",
       "actual_failed": 0,
-      "failure_probability": 0.5128
+      "failure_probability": 0.5238
     },
     {
       "repo": "denoland/deno",
@@ -535,7 +535,7 @@
       "deletions": 361,
       "url": "https://github.com/denoland/deno/actions/runs/44119921797",
       "actual_failed": 0,
-      "failure_probability": 0.1969
+      "failure_probability": 0.1825
     },
     {
       "repo": "actions/setup-node",
@@ -550,7 +550,7 @@
       "deletions": 5,
       "url": "https://github.com/actions/setup-node/actions/runs/44122470090",
       "actual_failed": 1,
-      "failure_probability": 0.9912
+      "failure_probability": 0.9932
     },
     {
       "repo": "actions/setup-node",
@@ -565,7 +565,7 @@
       "deletions": 3,
       "url": "https://github.com/actions/setup-node/actions/runs/44623996411",
       "actual_failed": 1,
-      "failure_probability": 0.1067
+      "failure_probability": 0.112
     },
     {
       "repo": "denoland/deno",
@@ -580,7 +580,7 @@
       "deletions": 4406,
       "url": "https://github.com/denoland/deno/actions/runs/44892574118",
       "actual_failed": 1,
-      "failure_probability": 0.2786
+      "failure_probability": 0.2529
     },
     {
       "repo": "pallets/flask",
@@ -595,7 +595,7 @@
       "deletions": 11,
       "url": "https://github.com/pallets/flask/actions/runs/45294550393",
       "actual_failed": 0,
-      "failure_probability": 0.0256
+      "failure_probability": 0.0265
     },
     {
       "repo": "denoland/deno",
@@ -610,7 +610,7 @@
       "deletions": 4406,
       "url": "https://github.com/denoland/deno/actions/runs/45371312038",
       "actual_failed": 1,
-      "failure_probability": 0.8022
+      "failure_probability": 0.7617
     },
     {
       "repo": "pytest-dev/pytest",
@@ -625,7 +625,7 @@
       "deletions": 1,
       "url": "https://github.com/pytest-dev/pytest/actions/runs/45641499077",
       "actual_failed": 0,
-      "failure_probability": 0.1588
+      "failure_probability": 0.13
     },
     {
       "repo": "hashicorp/terraform",
@@ -640,7 +640,7 @@
       "deletions": 48,
       "url": "https://github.com/hashicorp/terraform/actions/runs/45677012936",
       "actual_failed": 0,
-      "failure_probability": 0.299
+      "failure_probability": 0.2969
     },
     {
       "repo": "hashicorp/terraform",
@@ -655,7 +655,7 @@
       "deletions": 0,
       "url": "https://github.com/hashicorp/terraform/actions/runs/45822950290",
       "actual_failed": 0,
-      "failure_probability": 0.1149
+      "failure_probability": 0.1028
     },
     {
       "repo": "hashicorp/terraform",
@@ -670,7 +670,7 @@
       "deletions": 0,
       "url": "https://github.com/hashicorp/terraform/actions/runs/45822950224",
       "actual_failed": 0,
-      "failure_probability": 0.058
+      "failure_probability": 0.0648
     },
     {
       "repo": "hashicorp/terraform",
@@ -685,7 +685,7 @@
       "deletions": 65,
       "url": "https://github.com/hashicorp/terraform/actions/runs/45858876699",
       "actual_failed": 1,
-      "failure_probability": 0.3048
+      "failure_probability": 0.2903
     },
     {
       "repo": "hashicorp/terraform",
@@ -700,7 +700,7 @@
       "deletions": 60,
       "url": "https://github.com/hashicorp/terraform/actions/runs/45858949713",
       "actual_failed": 1,
-      "failure_probability": 0.4301
+      "failure_probability": 0.3951
     },
     {
       "repo": "hashicorp/terraform",
@@ -715,7 +715,7 @@
       "deletions": 60,
       "url": "https://github.com/hashicorp/terraform/actions/runs/45859256811",
       "actual_failed": 0,
-      "failure_probability": 0.3705
+      "failure_probability": 0.2948
     },
     {
       "repo": "hashicorp/terraform",
@@ -730,7 +730,7 @@
       "deletions": 5,
       "url": "https://github.com/hashicorp/terraform/actions/runs/45860155043",
       "actual_failed": 0,
-      "failure_probability": 0.0902
+      "failure_probability": 0.1001
     },
     {
       "repo": "pytest-dev/pytest",
@@ -745,7 +745,7 @@
       "deletions": 4,
       "url": "https://github.com/pytest-dev/pytest/actions/runs/45920595422",
       "actual_failed": 0,
-      "failure_probability": 0.3577
+      "failure_probability": 0.3458
     },
     {
       "repo": "denoland/deno",
@@ -760,7 +760,7 @@
       "deletions": 2020,
       "url": "https://github.com/denoland/deno/actions/runs/45981223886",
       "actual_failed": 1,
-      "failure_probability": 0.5207
+      "failure_probability": 0.4659
     },
     {
       "repo": "denoland/deno",
@@ -775,7 +775,7 @@
       "deletions": 7,
       "url": "https://github.com/denoland/deno/actions/runs/46143676028",
       "actual_failed": 0,
-      "failure_probability": 0.7742
+      "failure_probability": 0.7792
     },
     {
       "repo": "pytest-dev/pytest",
@@ -790,7 +790,7 @@
       "deletions": 0,
       "url": "https://github.com/pytest-dev/pytest/actions/runs/46160244190",
       "actual_failed": 0,
-      "failure_probability": 0.2498
+      "failure_probability": 0.207
     },
     {
       "repo": "pytest-dev/pytest",
@@ -805,7 +805,7 @@
       "deletions": 122,
       "url": "https://github.com/pytest-dev/pytest/actions/runs/46235207410",
       "actual_failed": 0,
-      "failure_probability": 0.628
+      "failure_probability": 0.6424
     },
     {
       "repo": "hashicorp/terraform",
@@ -820,7 +820,7 @@
       "deletions": 2,
       "url": "https://github.com/hashicorp/terraform/actions/runs/46235816439",
       "actual_failed": 1,
-      "failure_probability": 0.2709
+      "failure_probability": 0.205
     },
     {
       "repo": "hashicorp/terraform",
@@ -835,7 +835,7 @@
       "deletions": 0,
       "url": "https://github.com/hashicorp/terraform/actions/runs/46235871445",
       "actual_failed": 1,
-      "failure_probability": 0.3107
+      "failure_probability": 0.2998
     },
     {
       "repo": "hashicorp/terraform",
@@ -850,7 +850,7 @@
       "deletions": 0,
       "url": "https://github.com/hashicorp/terraform/actions/runs/46235871474",
       "actual_failed": 1,
-      "failure_probability": 0.3107
+      "failure_probability": 0.2998
     },
     {
       "repo": "hashicorp/terraform",
@@ -865,7 +865,7 @@
       "deletions": 1,
       "url": "https://github.com/hashicorp/terraform/actions/runs/46236511308",
       "actual_failed": 1,
-      "failure_probability": 0.4726
+      "failure_probability": 0.4526
     },
     {
       "repo": "hashicorp/terraform",
@@ -880,7 +880,7 @@
       "deletions": 1,
       "url": "https://github.com/hashicorp/terraform/actions/runs/46236511338",
       "actual_failed": 1,
-      "failure_probability": 0.3072
+      "failure_probability": 0.2834
     },
     {
       "repo": "hashicorp/terraform",
@@ -895,7 +895,7 @@
       "deletions": 0,
       "url": "https://github.com/hashicorp/terraform/actions/runs/46237401714",
       "actual_failed": 1,
-      "failure_probability": 0.2908
+      "failure_probability": 0.3024
     },
     {
       "repo": "pytest-dev/pytest",
@@ -910,7 +910,7 @@
       "deletions": 16,
       "url": "https://github.com/pytest-dev/pytest/actions/runs/46241244802",
       "actual_failed": 0,
-      "failure_probability": 0.266
+      "failure_probability": 0.2704
     },
     {
       "repo": "pytest-dev/pytest",
@@ -925,7 +925,7 @@
       "deletions": 7,
       "url": "https://github.com/pytest-dev/pytest/actions/runs/46272855773",
       "actual_failed": 0,
-      "failure_probability": 0.3501
+      "failure_probability": 0.3283
     },
     {
       "repo": "hashicorp/terraform",
@@ -940,7 +940,7 @@
       "deletions": 24,
       "url": "https://github.com/hashicorp/terraform/actions/runs/46295751730",
       "actual_failed": 1,
-      "failure_probability": 0.3785
+      "failure_probability": 0.3419
     },
     {
       "repo": "hashicorp/terraform",
@@ -955,7 +955,7 @@
       "deletions": 2,
       "url": "https://github.com/hashicorp/terraform/actions/runs/46320922811",
       "actual_failed": 1,
-      "failure_probability": 0.3603
+      "failure_probability": 0.3786
     },
     {
       "repo": "pydantic/pydantic",
@@ -970,7 +970,7 @@
       "deletions": 80,
       "url": "https://github.com/pydantic/pydantic/actions/runs/46361333787",
       "actual_failed": 0,
-      "failure_probability": 0.0896
+      "failure_probability": 0.1013
     },
     {
       "repo": "pytest-dev/pytest",
@@ -985,7 +985,7 @@
       "deletions": 4,
       "url": "https://github.com/pytest-dev/pytest/actions/runs/46367614514",
       "actual_failed": 0,
-      "failure_probability": 0.094
+      "failure_probability": 0.1121
     },
     {
       "repo": "denoland/deno",
@@ -1000,7 +1000,7 @@
       "deletions": 127,
       "url": "https://github.com/denoland/deno/actions/runs/46415952005",
       "actual_failed": 0,
-      "failure_probability": 0.2607
+      "failure_probability": 0.2265
     },
     {
       "repo": "hashicorp/terraform",
@@ -1015,7 +1015,7 @@
       "deletions": 1,
       "url": "https://github.com/hashicorp/terraform/actions/runs/46422750266",
       "actual_failed": 0,
-      "failure_probability": 0.598
+      "failure_probability": 0.6109
     },
     {
       "repo": "hashicorp/terraform",
@@ -1030,7 +1030,7 @@
       "deletions": 1,
       "url": "https://github.com/hashicorp/terraform/actions/runs/46425826173",
       "actual_failed": 0,
-      "failure_probability": 0.242
+      "failure_probability": 0.2183
     },
     {
       "repo": "denoland/deno",
@@ -1045,7 +1045,7 @@
       "deletions": 3,
       "url": "https://github.com/denoland/deno/actions/runs/46452659532",
       "actual_failed": 1,
-      "failure_probability": 0.5192
+      "failure_probability": 0.5713
     },
     {
       "repo": "denoland/deno",
@@ -1060,7 +1060,7 @@
       "deletions": 17,
       "url": "https://github.com/denoland/deno/actions/runs/46452949039",
       "actual_failed": 1,
-      "failure_probability": 0.6392
+      "failure_probability": 0.6362
     },
     {
       "repo": "hashicorp/terraform",
@@ -1075,7 +1075,7 @@
       "deletions": 0,
       "url": "https://github.com/hashicorp/terraform/actions/runs/46497013924",
       "actual_failed": 0,
-      "failure_probability": 0.2642
+      "failure_probability": 0.2249
     },
     {
       "repo": "pytest-dev/pytest",
@@ -1090,7 +1090,7 @@
       "deletions": 1,
       "url": "https://github.com/pytest-dev/pytest/actions/runs/46517828872",
       "actual_failed": 0,
-      "failure_probability": 0.13
+      "failure_probability": 0.1297
     },
     {
       "repo": "hashicorp/terraform",
@@ -1105,7 +1105,7 @@
       "deletions": 0,
       "url": "https://github.com/hashicorp/terraform/actions/runs/46523810037",
       "actual_failed": 0,
-      "failure_probability": 0.1893
+      "failure_probability": 0.1638
     },
     {
       "repo": "hashicorp/terraform",
@@ -1120,7 +1120,7 @@
       "deletions": 11,
       "url": "https://github.com/hashicorp/terraform/actions/runs/46607649162",
       "actual_failed": 0,
-      "failure_probability": 0.5108
+      "failure_probability": 0.4881
     },
     {
       "repo": "hashicorp/terraform",
@@ -1135,7 +1135,7 @@
       "deletions": 0,
       "url": "https://github.com/hashicorp/terraform/actions/runs/46642703503",
       "actual_failed": 0,
-      "failure_probability": 0.3418
+      "failure_probability": 0.3445
     },
     {
       "repo": "hashicorp/terraform",
@@ -1150,7 +1150,7 @@
       "deletions": 0,
       "url": "https://github.com/hashicorp/terraform/actions/runs/46660403592",
       "actual_failed": 1,
-      "failure_probability": 0.6051
+      "failure_probability": 0.5838
     },
     {
       "repo": "pydantic/pydantic",
@@ -1165,7 +1165,7 @@
       "deletions": 80,
       "url": "https://github.com/pydantic/pydantic/actions/runs/46669125299",
       "actual_failed": 0,
-      "failure_probability": 0.209
+      "failure_probability": 0.1949
     },
     {
       "repo": "pydantic/pydantic",
@@ -1180,7 +1180,7 @@
       "deletions": 57,
       "url": "https://github.com/pydantic/pydantic/actions/runs/46673320355",
       "actual_failed": 1,
-      "failure_probability": 0.0794
+      "failure_probability": 0.0834
     },
     {
       "repo": "pydantic/pydantic",
@@ -1195,7 +1195,7 @@
       "deletions": 9,
       "url": "https://github.com/pydantic/pydantic/actions/runs/46754794440",
       "actual_failed": 0,
-      "failure_probability": 0.0454
+      "failure_probability": 0.0577
     },
     {
       "repo": "pydantic/pydantic",
@@ -1210,7 +1210,7 @@
       "deletions": 3,
       "url": "https://github.com/pydantic/pydantic/actions/runs/46754832234",
       "actual_failed": 0,
-      "failure_probability": 0.0901
+      "failure_probability": 0.0722
     },
     {
       "repo": "actions/setup-node",
@@ -1225,7 +1225,7 @@
       "deletions": 25,
       "url": "https://github.com/actions/setup-node/actions/runs/46799720745",
       "actual_failed": 1,
-      "failure_probability": 0.1153
+      "failure_probability": 0.1059
     },
     {
       "repo": "actions/setup-node",
@@ -1240,7 +1240,7 @@
       "deletions": 25,
       "url": "https://github.com/actions/setup-node/actions/runs/46799721149",
       "actual_failed": 0,
-      "failure_probability": 0.1039
+      "failure_probability": 0.0965
     },
     {
       "repo": "actions/setup-node",
@@ -1255,7 +1255,7 @@
       "deletions": 3,
       "url": "https://github.com/actions/setup-node/actions/runs/46799730187",
       "actual_failed": 0,
-      "failure_probability": 0.0699
+      "failure_probability": 0.0514
     },
     {
       "repo": "pydantic/pydantic",
@@ -1270,7 +1270,7 @@
       "deletions": 1,
       "url": "https://github.com/pydantic/pydantic/actions/runs/46851752205",
       "actual_failed": 0,
-      "failure_probability": 0.3013
+      "failure_probability": 0.3015
     },
     {
       "repo": "pydantic/pydantic",
@@ -1285,7 +1285,7 @@
       "deletions": 1,
       "url": "https://github.com/pydantic/pydantic/actions/runs/46851810400",
       "actual_failed": 0,
-      "failure_probability": 0.2983
+      "failure_probability": 0.2975
     },
     {
       "repo": "pydantic/pydantic",
@@ -1300,7 +1300,7 @@
       "deletions": 2,
       "url": "https://github.com/pydantic/pydantic/actions/runs/46851889480",
       "actual_failed": 0,
-      "failure_probability": 0.5027
+      "failure_probability": 0.4766
     },
     {
       "repo": "pydantic/pydantic",
@@ -1315,7 +1315,7 @@
       "deletions": 2,
       "url": "https://github.com/pydantic/pydantic/actions/runs/46852283827",
       "actual_failed": 1,
-      "failure_probability": 0.2415
+      "failure_probability": 0.2323
     },
     {
       "repo": "denoland/deno",
@@ -1330,7 +1330,7 @@
       "deletions": 2,
       "url": "https://github.com/denoland/deno/actions/runs/46902945514",
       "actual_failed": 0,
-      "failure_probability": 0.4315
+      "failure_probability": 0.4421
     },
     {
       "repo": "pytest-dev/pytest",
@@ -1345,7 +1345,7 @@
       "deletions": 16,
       "url": "https://github.com/pytest-dev/pytest/actions/runs/46914930360",
       "actual_failed": 1,
-      "failure_probability": 0.2475
+      "failure_probability": 0.2452
     },
     {
       "repo": "pydantic/pydantic",
@@ -1360,7 +1360,7 @@
       "deletions": 0,
       "url": "https://github.com/pydantic/pydantic/actions/runs/46991943877",
       "actual_failed": 1,
-      "failure_probability": 0.3973
+      "failure_probability": 0.3856
     },
     {
       "repo": "pydantic/pydantic",
@@ -1375,7 +1375,7 @@
       "deletions": 0,
       "url": "https://github.com/pydantic/pydantic/actions/runs/46998073162",
       "actual_failed": 1,
-      "failure_probability": 0.6208
+      "failure_probability": 0.5967
     },
     {
       "repo": "hashicorp/terraform",
@@ -1390,7 +1390,7 @@
       "deletions": 11,
       "url": "https://github.com/hashicorp/terraform/actions/runs/47016106208",
       "actual_failed": 0,
-      "failure_probability": 0.0186
+      "failure_probability": 0.0182
     },
     {
       "repo": "pydantic/pydantic",
@@ -1405,7 +1405,7 @@
       "deletions": 0,
       "url": "https://github.com/pydantic/pydantic/actions/runs/47093333229",
       "actual_failed": 1,
-      "failure_probability": 0.8609
+      "failure_probability": 0.8723
     },
     {
       "repo": "fastapi/fastapi",
@@ -1420,7 +1420,7 @@
       "deletions": 1,
       "url": "https://github.com/fastapi/fastapi/actions/runs/47110785269",
       "actual_failed": 1,
-      "failure_probability": 0.871
+      "failure_probability": 0.8771
     },
     {
       "repo": "pydantic/pydantic",
@@ -1435,7 +1435,7 @@
       "deletions": 2,
       "url": "https://github.com/pydantic/pydantic/actions/runs/47139609838",
       "actual_failed": 1,
-      "failure_probability": 0.6988
+      "failure_probability": 0.6938
     },
     {
       "repo": "pydantic/pydantic",
@@ -1450,7 +1450,7 @@
       "deletions": 2,
       "url": "https://github.com/pydantic/pydantic/actions/runs/47139623159",
       "actual_failed": 0,
-      "failure_probability": 0.088
+      "failure_probability": 0.1054
     },
     {
       "repo": "pydantic/pydantic",
@@ -1465,7 +1465,7 @@
       "deletions": 58,
       "url": "https://github.com/pydantic/pydantic/actions/runs/47139694891",
       "actual_failed": 1,
-      "failure_probability": 0.0978
+      "failure_probability": 0.0995
     },
     {
       "repo": "pydantic/pydantic",
@@ -1480,7 +1480,7 @@
       "deletions": 58,
       "url": "https://github.com/pydantic/pydantic/actions/runs/47139705264",
       "actual_failed": 1,
-      "failure_probability": 0.577
+      "failure_probability": 0.5706
     },
     {
       "repo": "fastapi/fastapi",
@@ -1495,7 +1495,7 @@
       "deletions": 3,
       "url": "https://github.com/fastapi/fastapi/actions/runs/47150514990",
       "actual_failed": 1,
-      "failure_probability": 0.7271
+      "failure_probability": 0.7086
     },
     {
       "repo": "fastapi/fastapi",
@@ -1510,7 +1510,7 @@
       "deletions": 2,
       "url": "https://github.com/fastapi/fastapi/actions/runs/47150639014",
       "actual_failed": 1,
-      "failure_probability": 0.8893
+      "failure_probability": 0.8938
     },
     {
       "repo": "fastapi/fastapi",
@@ -1525,7 +1525,7 @@
       "deletions": 16,
       "url": "https://github.com/fastapi/fastapi/actions/runs/47154388570",
       "actual_failed": 1,
-      "failure_probability": 0.8804
+      "failure_probability": 0.89
     },
     {
       "repo": "pydantic/pydantic",
@@ -1540,7 +1540,7 @@
       "deletions": 6,
       "url": "https://github.com/pydantic/pydantic/actions/runs/47155164839",
       "actual_failed": 0,
-      "failure_probability": 0.6128
+      "failure_probability": 0.6232
     },
     {
       "repo": "psf/requests",
@@ -1555,7 +1555,7 @@
       "deletions": 7,
       "url": "https://github.com/psf/requests/actions/runs/47222490167",
       "actual_failed": 1,
-      "failure_probability": 0.5458
+      "failure_probability": 0.5399
     },
     {
       "repo": "pydantic/pydantic",
@@ -1570,7 +1570,7 @@
       "deletions": 3,
       "url": "https://github.com/pydantic/pydantic/actions/runs/47285593724",
       "actual_failed": 0,
-      "failure_probability": 0.2427
+      "failure_probability": 0.2657
     },
     {
       "repo": "actions/setup-node",
@@ -1585,7 +1585,7 @@
       "deletions": 8,
       "url": "https://github.com/actions/setup-node/actions/runs/47391588673",
       "actual_failed": 1,
-      "failure_probability": 0.5791
+      "failure_probability": 0.5644
     },
     {
       "repo": "actions/setup-node",
@@ -1600,7 +1600,7 @@
       "deletions": 8,
       "url": "https://github.com/actions/setup-node/actions/runs/47391588137",
       "actual_failed": 0,
-      "failure_probability": 0.2887
+      "failure_probability": 0.225
     },
     {
       "repo": "fastapi/fastapi",
@@ -1615,7 +1615,7 @@
       "deletions": 13,
       "url": "https://github.com/fastapi/fastapi/actions/runs/47424889845",
       "actual_failed": 1,
-      "failure_probability": 0.9052
+      "failure_probability": 0.9172
     },
     {
       "repo": "fastapi/fastapi",
@@ -1630,7 +1630,7 @@
       "deletions": 4,
       "url": "https://github.com/fastapi/fastapi/actions/runs/47443289468",
       "actual_failed": 0,
-      "failure_probability": 0.1165
+      "failure_probability": 0.1301
     },
     {
       "repo": "fastapi/fastapi",
@@ -1645,7 +1645,7 @@
       "deletions": 1,
       "url": "https://github.com/fastapi/fastapi/actions/runs/47445358951",
       "actual_failed": 1,
-      "failure_probability": 0.7325
+      "failure_probability": 0.7534
     },
     {
       "repo": "fastapi/fastapi",
@@ -1660,7 +1660,7 @@
       "deletions": 1,
       "url": "https://github.com/fastapi/fastapi/actions/runs/47448327483",
       "actual_failed": 1,
-      "failure_probability": 0.8405
+      "failure_probability": 0.8508
     },
     {
       "repo": "fastapi/fastapi",
@@ -1675,7 +1675,7 @@
       "deletions": 1,
       "url": "https://github.com/fastapi/fastapi/actions/runs/47448330411",
       "actual_failed": 0,
-      "failure_probability": 0.154
+      "failure_probability": 0.1703
     },
     {
       "repo": "fastapi/fastapi",
@@ -1690,7 +1690,7 @@
       "deletions": 99,
       "url": "https://github.com/fastapi/fastapi/actions/runs/47456340674",
       "actual_failed": 0,
-      "failure_probability": 0.1845
+      "failure_probability": 0.1913
     },
     {
       "repo": "pytest-dev/pytest",
@@ -1705,7 +1705,7 @@
       "deletions": 19,
       "url": "https://github.com/pytest-dev/pytest/actions/runs/47462592649",
       "actual_failed": 0,
-      "failure_probability": 0.0314
+      "failure_probability": 0.0228
     },
     {
       "repo": "pytest-dev/pytest",
@@ -1720,7 +1720,7 @@
       "deletions": 2,
       "url": "https://github.com/pytest-dev/pytest/actions/runs/47496221990",
       "actual_failed": 0,
-      "failure_probability": 0.4395
+      "failure_probability": 0.4453
     },
     {
       "repo": "denoland/deno",
@@ -1735,7 +1735,7 @@
       "deletions": 14,
       "url": "https://github.com/denoland/deno/actions/runs/47507498198",
       "actual_failed": 1,
-      "failure_probability": 0.8919
+      "failure_probability": 0.9036
     },
     {
       "repo": "fastapi/fastapi",
@@ -1750,7 +1750,7 @@
       "deletions": 31,
       "url": "https://github.com/fastapi/fastapi/actions/runs/47515535882",
       "actual_failed": 1,
-      "failure_probability": 0.8599
+      "failure_probability": 0.8737
     },
     {
       "repo": "pydantic/pydantic",
@@ -1765,7 +1765,7 @@
       "deletions": 45,
       "url": "https://github.com/pydantic/pydantic/actions/runs/47519045787",
       "actual_failed": 1,
-      "failure_probability": 0.7586
+      "failure_probability": 0.7297
     },
     {
       "repo": "fastapi/fastapi",
@@ -1780,7 +1780,7 @@
       "deletions": 1,
       "url": "https://github.com/fastapi/fastapi/actions/runs/47519442368",
       "actual_failed": 0,
-      "failure_probability": 0.427
+      "failure_probability": 0.4618
     },
     {
       "repo": "pydantic/pydantic",
@@ -1795,7 +1795,7 @@
       "deletions": 6,
       "url": "https://github.com/pydantic/pydantic/actions/runs/47650987766",
       "actual_failed": 1,
-      "failure_probability": 0.8821
+      "failure_probability": 0.886
     },
     {
       "repo": "pydantic/pydantic",
@@ -1810,7 +1810,7 @@
       "deletions": 2,
       "url": "https://github.com/pydantic/pydantic/actions/runs/47651932034",
       "actual_failed": 1,
-      "failure_probability": 0.8754
+      "failure_probability": 0.8765
     },
     {
       "repo": "fastapi/fastapi",
@@ -1825,7 +1825,7 @@
       "deletions": 14,
       "url": "https://github.com/fastapi/fastapi/actions/runs/47741392433",
       "actual_failed": 0,
-      "failure_probability": 0.1712
+      "failure_probability": 0.1724
     },
     {
       "repo": "fastapi/fastapi",
@@ -1840,7 +1840,7 @@
       "deletions": 14,
       "url": "https://github.com/fastapi/fastapi/actions/runs/47741392421",
       "actual_failed": 0,
-      "failure_probability": 0.1712
+      "failure_probability": 0.1724
     },
     {
       "repo": "fastapi/fastapi",
@@ -1855,7 +1855,7 @@
       "deletions": 1,
       "url": "https://github.com/fastapi/fastapi/actions/runs/47743904275",
       "actual_failed": 1,
-      "failure_probability": 0.9315
+      "failure_probability": 0.9437
     },
     {
       "repo": "fastapi/fastapi",
@@ -1870,7 +1870,7 @@
       "deletions": 1,
       "url": "https://github.com/fastapi/fastapi/actions/runs/47743905791",
       "actual_failed": 1,
-      "failure_probability": 0.4552
+      "failure_probability": 0.4487
     },
     {
       "repo": "pydantic/pydantic",
@@ -1885,7 +1885,7 @@
       "deletions": 1,
       "url": "https://github.com/pydantic/pydantic/actions/runs/47794133645",
       "actual_failed": 1,
-      "failure_probability": 0.9026
+      "failure_probability": 0.9033
     },
     {
       "repo": "pydantic/pydantic",
@@ -1900,7 +1900,7 @@
       "deletions": 1,
       "url": "https://github.com/pydantic/pydantic/actions/runs/47794133024",
       "actual_failed": 1,
-      "failure_probability": 0.9026
+      "failure_probability": 0.9033
     },
     {
       "repo": "pydantic/pydantic",
@@ -1915,7 +1915,7 @@
       "deletions": 6,
       "url": "https://github.com/pydantic/pydantic/actions/runs/47832242623",
       "actual_failed": 0,
-      "failure_probability": 0.4629
+      "failure_probability": 0.4435
     },
     {
       "repo": "pydantic/pydantic",
@@ -1930,7 +1930,7 @@
       "deletions": 15,
       "url": "https://github.com/pydantic/pydantic/actions/runs/47833231498",
       "actual_failed": 1,
-      "failure_probability": 0.2522
+      "failure_probability": 0.2361
     },
     {
       "repo": "pydantic/pydantic",
@@ -1945,7 +1945,7 @@
       "deletions": 60,
       "url": "https://github.com/pydantic/pydantic/actions/runs/47834119826",
       "actual_failed": 1,
-      "failure_probability": 0.1483
+      "failure_probability": 0.1877
     },
     {
       "repo": "psf/requests",
@@ -1960,7 +1960,7 @@
       "deletions": 1,
       "url": "https://github.com/psf/requests/actions/runs/47871778475",
       "actual_failed": 1,
-      "failure_probability": 0.6043
+      "failure_probability": 0.6179
     },
     {
       "repo": "psf/requests",
@@ -1975,7 +1975,7 @@
       "deletions": 1,
       "url": "https://github.com/psf/requests/actions/runs/47871792871",
       "actual_failed": 1,
-      "failure_probability": 0.479
+      "failure_probability": 0.4324
     },
     {
       "repo": "helm/helm",
@@ -1990,7 +1990,7 @@
       "deletions": 15,
       "url": "https://github.com/helm/helm/actions/runs/47924162229",
       "actual_failed": 0,
-      "failure_probability": 0.0789
+      "failure_probability": 0.1112
     },
     {
       "repo": "helm/helm",
@@ -2005,7 +2005,7 @@
       "deletions": 24,
       "url": "https://github.com/helm/helm/actions/runs/47924280880",
       "actual_failed": 1,
-      "failure_probability": 0.5212
+      "failure_probability": 0.4956
     },
     {
       "repo": "helm/helm",
@@ -2020,7 +2020,7 @@
       "deletions": 24,
       "url": "https://github.com/helm/helm/actions/runs/47924286594",
       "actual_failed": 0,
-      "failure_probability": 0.384
+      "failure_probability": 0.3859
     },
     {
       "repo": "fastapi/fastapi",
@@ -2035,7 +2035,7 @@
       "deletions": 0,
       "url": "https://github.com/fastapi/fastapi/actions/runs/47996445742",
       "actual_failed": 1,
-      "failure_probability": 0.4007
+      "failure_probability": 0.3632
     },
     {
       "repo": "helm/helm",
@@ -2050,7 +2050,7 @@
       "deletions": 172,
       "url": "https://github.com/helm/helm/actions/runs/48014153217",
       "actual_failed": 1,
-      "failure_probability": 0.8525
+      "failure_probability": 0.9003
     },
     {
       "repo": "vitejs/vite",
@@ -2065,7 +2065,7 @@
       "deletions": 217,
       "url": "https://github.com/vitejs/vite/actions/runs/48076328561",
       "actual_failed": 1,
-      "failure_probability": 0.485
+      "failure_probability": 0.4842
     },
     {
       "repo": "vitejs/vite",
@@ -2080,7 +2080,7 @@
       "deletions": 223,
       "url": "https://github.com/vitejs/vite/actions/runs/48077607686",
       "actual_failed": 0,
-      "failure_probability": 0.1934
+      "failure_probability": 0.2131
     },
     {
       "repo": "vitejs/vite",
@@ -2095,7 +2095,7 @@
       "deletions": 2,
       "url": "https://github.com/vitejs/vite/actions/runs/48077819506",
       "actual_failed": 0,
-      "failure_probability": 0.2617
+      "failure_probability": 0.2663
     },
     {
       "repo": "vitejs/vite",
@@ -2110,7 +2110,7 @@
       "deletions": 2,
       "url": "https://github.com/vitejs/vite/actions/runs/48077819245",
       "actual_failed": 0,
-      "failure_probability": 0.2617
+      "failure_probability": 0.2663
     },
     {
       "repo": "helm/helm",
@@ -2125,7 +2125,7 @@
       "deletions": 46,
       "url": "https://github.com/helm/helm/actions/runs/48078590804",
       "actual_failed": 1,
-      "failure_probability": 0.8879
+      "failure_probability": 0.8812
     },
     {
       "repo": "vitejs/vite",
@@ -2140,7 +2140,7 @@
       "deletions": 1,
       "url": "https://github.com/vitejs/vite/actions/runs/48089403480",
       "actual_failed": 0,
-      "failure_probability": 0.0966
+      "failure_probability": 0.0784
     },
     {
       "repo": "vitejs/vite",
@@ -2155,7 +2155,7 @@
       "deletions": 2,
       "url": "https://github.com/vitejs/vite/actions/runs/48102485418",
       "actual_failed": 0,
-      "failure_probability": 0.1084
+      "failure_probability": 0.1044
     },
     {
       "repo": "helm/helm",
@@ -2170,7 +2170,7 @@
       "deletions": 33,
       "url": "https://github.com/helm/helm/actions/runs/48104222406",
       "actual_failed": 1,
-      "failure_probability": 0.5595
+      "failure_probability": 0.5185
     },
     {
       "repo": "helm/helm",
@@ -2185,7 +2185,7 @@
       "deletions": 8,
       "url": "https://github.com/helm/helm/actions/runs/48106469033",
       "actual_failed": 1,
-      "failure_probability": 0.8964
+      "failure_probability": 0.9002
     },
     {
       "repo": "helm/helm",
@@ -2200,7 +2200,7 @@
       "deletions": 9,
       "url": "https://github.com/helm/helm/actions/runs/48109088145",
       "actual_failed": 0,
-      "failure_probability": 0.3215
+      "failure_probability": 0.3349
     },
     {
       "repo": "helm/helm",
@@ -2215,7 +2215,7 @@
       "deletions": 47,
       "url": "https://github.com/helm/helm/actions/runs/48114432260",
       "actual_failed": 1,
-      "failure_probability": 0.9006
+      "failure_probability": 0.8803
     },
     {
       "repo": "vitejs/vite",
@@ -2230,7 +2230,7 @@
       "deletions": 31,
       "url": "https://github.com/vitejs/vite/actions/runs/48116992554",
       "actual_failed": 0,
-      "failure_probability": 0.2317
+      "failure_probability": 0.2244
     },
     {
       "repo": "actions/setup-node",
@@ -2245,7 +2245,7 @@
       "deletions": 662,
       "url": "https://github.com/actions/setup-node/actions/runs/48138780675",
       "actual_failed": 0,
-      "failure_probability": 0.6523
+      "failure_probability": 0.6286
     },
     {
       "repo": "actions/setup-node",
@@ -2260,7 +2260,7 @@
       "deletions": 1262,
       "url": "https://github.com/actions/setup-node/actions/runs/48140108277",
       "actual_failed": 0,
-      "failure_probability": 0.5558
+      "failure_probability": 0.535
     },
     {
       "repo": "actions/setup-node",
@@ -2275,7 +2275,7 @@
       "deletions": 1262,
       "url": "https://github.com/actions/setup-node/actions/runs/48140108880",
       "actual_failed": 0,
-      "failure_probability": 0.5602
+      "failure_probability": 0.5319
     },
     {
       "repo": "helm/helm",
@@ -2290,7 +2290,7 @@
       "deletions": 24,
       "url": "https://github.com/helm/helm/actions/runs/48166466163",
       "actual_failed": 1,
-      "failure_probability": 0.5123
+      "failure_probability": 0.4887
     },
     {
       "repo": "fastapi/fastapi",
@@ -2305,7 +2305,7 @@
       "deletions": 193,
       "url": "https://github.com/fastapi/fastapi/actions/runs/48187634581",
       "actual_failed": 0,
-      "failure_probability": 0.478
+      "failure_probability": 0.534
     },
     {
       "repo": "matplotlib/matplotlib",
@@ -2320,7 +2320,7 @@
       "deletions": 1,
       "url": "https://github.com/matplotlib/matplotlib/actions/runs/48189706808",
       "actual_failed": 0,
-      "failure_probability": 0.5718
+      "failure_probability": 0.5521
     },
     {
       "repo": "matplotlib/matplotlib",
@@ -2335,7 +2335,7 @@
       "deletions": 1,
       "url": "https://github.com/matplotlib/matplotlib/actions/runs/48204806779",
       "actual_failed": 1,
-      "failure_probability": 0.3898
+      "failure_probability": 0.3605
     },
     {
       "repo": "pydantic/pydantic",
@@ -2350,7 +2350,7 @@
       "deletions": 1,
       "url": "https://github.com/pydantic/pydantic/actions/runs/48221409376",
       "actual_failed": 0,
-      "failure_probability": 0.0458
+      "failure_probability": 0.0409
     },
     {
       "repo": "vitejs/vite",
@@ -2365,7 +2365,7 @@
       "deletions": 83,
       "url": "https://github.com/vitejs/vite/actions/runs/48224277300",
       "actual_failed": 1,
-      "failure_probability": 0.4401
+      "failure_probability": 0.4106
     },
     {
       "repo": "vitejs/vite",
@@ -2380,7 +2380,7 @@
       "deletions": 83,
       "url": "https://github.com/vitejs/vite/actions/runs/48224277383",
       "actual_failed": 0,
-      "failure_probability": 0.116
+      "failure_probability": 0.0914
     },
     {
       "repo": "vitejs/vite",
@@ -2395,7 +2395,7 @@
       "deletions": 23,
       "url": "https://github.com/vitejs/vite/actions/runs/48224989540",
       "actual_failed": 1,
-      "failure_probability": 0.613
+      "failure_probability": 0.6309
     },
     {
       "repo": "vitejs/vite",
@@ -2410,7 +2410,7 @@
       "deletions": 1101,
       "url": "https://github.com/vitejs/vite/actions/runs/48226979425",
       "actual_failed": 1,
-      "failure_probability": 0.8349
+      "failure_probability": 0.813
     },
     {
       "repo": "vitejs/vite",
@@ -2425,7 +2425,7 @@
       "deletions": 95,
       "url": "https://github.com/vitejs/vite/actions/runs/48234758248",
       "actual_failed": 0,
-      "failure_probability": 0.5013
+      "failure_probability": 0.5114
     },
     {
       "repo": "helm/helm",
@@ -2440,7 +2440,7 @@
       "deletions": 0,
       "url": "https://github.com/helm/helm/actions/runs/48237946248",
       "actual_failed": 0,
-      "failure_probability": 0.3133
+      "failure_probability": 0.2787
     },
     {
       "repo": "helm/helm",
@@ -2455,7 +2455,7 @@
       "deletions": 1,
       "url": "https://github.com/helm/helm/actions/runs/48245596600",
       "actual_failed": 0,
-      "failure_probability": 0.4006
+      "failure_probability": 0.3977
     },
     {
       "repo": "helm/helm",
@@ -2470,7 +2470,7 @@
       "deletions": 8,
       "url": "https://github.com/helm/helm/actions/runs/48247225652",
       "actual_failed": 1,
-      "failure_probability": 0.9072
+      "failure_probability": 0.9077
     },
     {
       "repo": "vitejs/vite",
@@ -2485,7 +2485,7 @@
       "deletions": 102,
       "url": "https://github.com/vitejs/vite/actions/runs/48271206303",
       "actual_failed": 1,
-      "failure_probability": 0.5286
+      "failure_probability": 0.5338
     },
     {
       "repo": "prometheus/prometheus",
@@ -2500,7 +2500,7 @@
       "deletions": 22,
       "url": "https://github.com/prometheus/prometheus/actions/runs/48281746306",
       "actual_failed": 0,
-      "failure_probability": 0.4288
+      "failure_probability": 0.4572
     },
     {
       "repo": "denoland/deno",
@@ -2515,7 +2515,7 @@
       "deletions": 1,
       "url": "https://github.com/denoland/deno/actions/runs/48283589156",
       "actual_failed": 1,
-      "failure_probability": 0.7241
+      "failure_probability": 0.6974
     },
     {
       "repo": "prometheus/prometheus",
@@ -2530,7 +2530,7 @@
       "deletions": 89,
       "url": "https://github.com/prometheus/prometheus/actions/runs/48284179198",
       "actual_failed": 1,
-      "failure_probability": 0.2744
+      "failure_probability": 0.2536
     },
     {
       "repo": "fastapi/fastapi",
@@ -2545,7 +2545,7 @@
       "deletions": 199,
       "url": "https://github.com/fastapi/fastapi/actions/runs/48285867923",
       "actual_failed": 1,
-      "failure_probability": 0.7897
+      "failure_probability": 0.8031
     },
     {
       "repo": "prometheus/prometheus",
@@ -2560,7 +2560,7 @@
       "deletions": 1,
       "url": "https://github.com/prometheus/prometheus/actions/runs/48286407136",
       "actual_failed": 0,
-      "failure_probability": 0.088
+      "failure_probability": 0.1101
     },
     {
       "repo": "prometheus/prometheus",
@@ -2575,7 +2575,7 @@
       "deletions": 0,
       "url": "https://github.com/prometheus/prometheus/actions/runs/48298158713",
       "actual_failed": 0,
-      "failure_probability": 0.1975
+      "failure_probability": 0.1914
     },
     {
       "repo": "prometheus/prometheus",
@@ -2590,7 +2590,7 @@
       "deletions": 4,
       "url": "https://github.com/prometheus/prometheus/actions/runs/48303568546",
       "actual_failed": 0,
-      "failure_probability": 0.1588
+      "failure_probability": 0.1562
     },
     {
       "repo": "docker/cli",
@@ -2605,7 +2605,7 @@
       "deletions": 1,
       "url": "https://github.com/docker/cli/actions/runs/48310050605",
       "actual_failed": 0,
-      "failure_probability": 0.3872
+      "failure_probability": 0.3553
     },
     {
       "repo": "fastapi/fastapi",
@@ -2620,7 +2620,7 @@
       "deletions": 28,
       "url": "https://github.com/fastapi/fastapi/actions/runs/48310798894",
       "actual_failed": 0,
-      "failure_probability": 0.5154
+      "failure_probability": 0.5798
     },
     {
       "repo": "docker/cli",
@@ -2635,7 +2635,7 @@
       "deletions": 1,
       "url": "https://github.com/docker/cli/actions/runs/48318457405",
       "actual_failed": 1,
-      "failure_probability": 0.2834
+      "failure_probability": 0.2378
     },
     {
       "repo": "prometheus/prometheus",
@@ -2650,7 +2650,7 @@
       "deletions": 9,
       "url": "https://github.com/prometheus/prometheus/actions/runs/48323314517",
       "actual_failed": 0,
-      "failure_probability": 0.1412
+      "failure_probability": 0.1896
     },
     {
       "repo": "docker/cli",
@@ -2665,7 +2665,7 @@
       "deletions": 12,
       "url": "https://github.com/docker/cli/actions/runs/48328262187",
       "actual_failed": 0,
-      "failure_probability": 0.0945
+      "failure_probability": 0.0882
     },
     {
       "repo": "docker/cli",
@@ -2680,7 +2680,7 @@
       "deletions": 1,
       "url": "https://github.com/docker/cli/actions/runs/48328272213",
       "actual_failed": 1,
-      "failure_probability": 0.269
+      "failure_probability": 0.2201
     },
     {
       "repo": "docker/cli",
@@ -2695,7 +2695,7 @@
       "deletions": 33,
       "url": "https://github.com/docker/cli/actions/runs/48331362181",
       "actual_failed": 0,
-      "failure_probability": 0.1745
+      "failure_probability": 0.1569
     },
     {
       "repo": "vitejs/vite",
@@ -2710,7 +2710,7 @@
       "deletions": 5,
       "url": "https://github.com/vitejs/vite/actions/runs/48334780219",
       "actual_failed": 0,
-      "failure_probability": 0.1864
+      "failure_probability": 0.1848
     },
     {
       "repo": "docker/cli",
@@ -2725,7 +2725,7 @@
       "deletions": 411,
       "url": "https://github.com/docker/cli/actions/runs/48336545376",
       "actual_failed": 1,
-      "failure_probability": 0.3112
+      "failure_probability": 0.3238
     },
     {
       "repo": "prometheus/prometheus",
@@ -2740,7 +2740,7 @@
       "deletions": 6,
       "url": "https://github.com/prometheus/prometheus/actions/runs/48346807013",
       "actual_failed": 0,
-      "failure_probability": 0.2435
+      "failure_probability": 0.2248
     },
     {
       "repo": "prometheus/prometheus",
@@ -2755,7 +2755,7 @@
       "deletions": 6,
       "url": "https://github.com/prometheus/prometheus/actions/runs/48347602066",
       "actual_failed": 1,
-      "failure_probability": 0.4102
+      "failure_probability": 0.4079
     },
     {
       "repo": "prometheus/prometheus",
@@ -2770,7 +2770,7 @@
       "deletions": 26,
       "url": "https://github.com/prometheus/prometheus/actions/runs/48347649645",
       "actual_failed": 0,
-      "failure_probability": 0.2516
+      "failure_probability": 0.211
     },
     {
       "repo": "prometheus/prometheus",
@@ -2785,7 +2785,7 @@
       "deletions": 54,
       "url": "https://github.com/prometheus/prometheus/actions/runs/48363777362",
       "actual_failed": 0,
-      "failure_probability": 0.1646
+      "failure_probability": 0.1699
     },
     {
       "repo": "pandas-dev/pandas",
@@ -2800,7 +2800,7 @@
       "deletions": 4,
       "url": "https://github.com/pandas-dev/pandas/actions/runs/48367762801",
       "actual_failed": 0,
-      "failure_probability": 0.1026
+      "failure_probability": 0.1045
     },
     {
       "repo": "fastapi/fastapi",
@@ -2815,7 +2815,7 @@
       "deletions": 2,
       "url": "https://github.com/fastapi/fastapi/actions/runs/48371458200",
       "actual_failed": 1,
-      "failure_probability": 0.8797
+      "failure_probability": 0.9009
     },
     {
       "repo": "docker/cli",
@@ -2830,7 +2830,7 @@
       "deletions": 0,
       "url": "https://github.com/docker/cli/actions/runs/48371490712",
       "actual_failed": 0,
-      "failure_probability": 0.703
+      "failure_probability": 0.7148
     },
     {
       "repo": "vitejs/vite",
@@ -2845,7 +2845,7 @@
       "deletions": 0,
       "url": "https://github.com/vitejs/vite/actions/runs/48382029289",
       "actual_failed": 0,
-      "failure_probability": 0.227
+      "failure_probability": 0.2635
     },
     {
       "repo": "pandas-dev/pandas",
@@ -2860,7 +2860,7 @@
       "deletions": 66,
       "url": "https://github.com/pandas-dev/pandas/actions/runs/48389628925",
       "actual_failed": 1,
-      "failure_probability": 0.1855
+      "failure_probability": 0.1645
     },
     {
       "repo": "vitejs/vite",
@@ -2875,7 +2875,7 @@
       "deletions": 3,
       "url": "https://github.com/vitejs/vite/actions/runs/48393544018",
       "actual_failed": 0,
-      "failure_probability": 0.1479
+      "failure_probability": 0.1664
     },
     {
       "repo": "pandas-dev/pandas",
@@ -2890,7 +2890,7 @@
       "deletions": 273,
       "url": "https://github.com/pandas-dev/pandas/actions/runs/48401403735",
       "actual_failed": 0,
-      "failure_probability": 0.0836
+      "failure_probability": 0.1032
     },
     {
       "repo": "helm/helm",
@@ -2905,7 +2905,7 @@
       "deletions": 24,
       "url": "https://github.com/helm/helm/actions/runs/48410151069",
       "actual_failed": 1,
-      "failure_probability": 0.546
+      "failure_probability": 0.5137
     },
     {
       "repo": "matplotlib/matplotlib",
@@ -2920,7 +2920,7 @@
       "deletions": 2,
       "url": "https://github.com/matplotlib/matplotlib/actions/runs/48411188787",
       "actual_failed": 1,
-      "failure_probability": 0.2182
+      "failure_probability": 0.213
     },
     {
       "repo": "pandas-dev/pandas",
@@ -2935,7 +2935,7 @@
       "deletions": 39170,
       "url": "https://github.com/pandas-dev/pandas/actions/runs/48411613447",
       "actual_failed": 0,
-      "failure_probability": 0.2376
+      "failure_probability": 0.2436
     },
     {
       "repo": "helm/helm",
@@ -2950,7 +2950,7 @@
       "deletions": 487,
       "url": "https://github.com/helm/helm/actions/runs/48412967742",
       "actual_failed": 1,
-      "failure_probability": 0.8989
+      "failure_probability": 0.8962
     },
     {
       "repo": "matplotlib/matplotlib",
@@ -2965,7 +2965,7 @@
       "deletions": 2,
       "url": "https://github.com/matplotlib/matplotlib/actions/runs/48413839028",
       "actual_failed": 0,
-      "failure_probability": 0.0624
+      "failure_probability": 0.0786
     },
     {
       "repo": "pandas-dev/pandas",
@@ -2980,7 +2980,7 @@
       "deletions": 11482,
       "url": "https://github.com/pandas-dev/pandas/actions/runs/48429532515",
       "actual_failed": 1,
-      "failure_probability": 0.2457
+      "failure_probability": 0.2697
     },
     {
       "repo": "pandas-dev/pandas",
@@ -2995,7 +2995,7 @@
       "deletions": 1,
       "url": "https://github.com/pandas-dev/pandas/actions/runs/48441292920",
       "actual_failed": 1,
-      "failure_probability": 0.0805
+      "failure_probability": 0.0895
     },
     {
       "repo": "vitejs/vite",
@@ -3010,7 +3010,7 @@
       "deletions": 2,
       "url": "https://github.com/vitejs/vite/actions/runs/48450404435",
       "actual_failed": 0,
-      "failure_probability": 0.0859
+      "failure_probability": 0.0641
     },
     {
       "repo": "helm/helm",
@@ -3025,7 +3025,7 @@
       "deletions": 6,
       "url": "https://github.com/helm/helm/actions/runs/48477967793",
       "actual_failed": 1,
-      "failure_probability": 0.0674
+      "failure_probability": 0.0563
     },
     {
       "repo": "helm/helm",
@@ -3040,7 +3040,7 @@
       "deletions": 33,
       "url": "https://github.com/helm/helm/actions/runs/48478072834",
       "actual_failed": 1,
-      "failure_probability": 0.6114
+      "failure_probability": 0.5828
     },
     {
       "repo": "helm/helm",
@@ -3055,7 +3055,7 @@
       "deletions": 30,
       "url": "https://github.com/helm/helm/actions/runs/48478195756",
       "actual_failed": 1,
-      "failure_probability": 0.6054
+      "failure_probability": 0.5868
     },
     {
       "repo": "helm/helm",
@@ -3070,7 +3070,7 @@
       "deletions": 24,
       "url": "https://github.com/helm/helm/actions/runs/48478282371",
       "actual_failed": 1,
-      "failure_probability": 0.6119
+      "failure_probability": 0.5858
     },
     {
       "repo": "helm/helm",
@@ -3085,7 +3085,7 @@
       "deletions": 482,
       "url": "https://github.com/helm/helm/actions/runs/48478771402",
       "actual_failed": 1,
-      "failure_probability": 0.6836
+      "failure_probability": 0.666
     },
     {
       "repo": "vitejs/vite",
@@ -3100,7 +3100,7 @@
       "deletions": 1,
       "url": "https://github.com/vitejs/vite/actions/runs/48498200353",
       "actual_failed": 1,
-      "failure_probability": 0.5094
+      "failure_probability": 0.4921
     },
     {
       "repo": "pydantic/pydantic",
@@ -3115,7 +3115,7 @@
       "deletions": 1,
       "url": "https://github.com/pydantic/pydantic/actions/runs/48500479106",
       "actual_failed": 1,
-      "failure_probability": 0.1292
+      "failure_probability": 0.1436
     },
     {
       "repo": "pandas-dev/pandas",
@@ -3130,7 +3130,7 @@
       "deletions": 6,
       "url": "https://github.com/pandas-dev/pandas/actions/runs/48501758183",
       "actual_failed": 0,
-      "failure_probability": 0.2154
+      "failure_probability": 0.2203
     },
     {
       "repo": "vitejs/vite",
@@ -3145,7 +3145,7 @@
       "deletions": 204,
       "url": "https://github.com/vitejs/vite/actions/runs/48502687328",
       "actual_failed": 0,
-      "failure_probability": 0.1875
+      "failure_probability": 0.1839
     },
     {
       "repo": "fastapi/fastapi",
@@ -3160,7 +3160,7 @@
       "deletions": 0,
       "url": "https://github.com/fastapi/fastapi/actions/runs/48506486011",
       "actual_failed": 1,
-      "failure_probability": 0.4472
+      "failure_probability": 0.4104
     },
     {
       "repo": "fastapi/fastapi",
@@ -3175,7 +3175,7 @@
       "deletions": 30,
       "url": "https://github.com/fastapi/fastapi/actions/runs/48506704967",
       "actual_failed": 1,
-      "failure_probability": 0.8906
+      "failure_probability": 0.9237
     },
     {
       "repo": "vitejs/vite",
@@ -3190,7 +3190,7 @@
       "deletions": 24,
       "url": "https://github.com/vitejs/vite/actions/runs/48510454126",
       "actual_failed": 0,
-      "failure_probability": 0.1931
+      "failure_probability": 0.2116
     },
     {
       "repo": "docker/cli",
@@ -3205,7 +3205,7 @@
       "deletions": 0,
       "url": "https://github.com/docker/cli/actions/runs/48512277476",
       "actual_failed": 0,
-      "failure_probability": 0.0942
+      "failure_probability": 0.0489
     },
     {
       "repo": "vitejs/vite",
@@ -3220,7 +3220,7 @@
       "deletions": 24,
       "url": "https://github.com/vitejs/vite/actions/runs/48513326188",
       "actual_failed": 1,
-      "failure_probability": 0.7056
+      "failure_probability": 0.7299
     },
     {
       "repo": "vitejs/vite",
@@ -3235,7 +3235,7 @@
       "deletions": 2,
       "url": "https://github.com/vitejs/vite/actions/runs/48516390693",
       "actual_failed": 0,
-      "failure_probability": 0.162
+      "failure_probability": 0.1475
     },
     {
       "repo": "fastapi/fastapi",
@@ -3250,7 +3250,7 @@
       "deletions": 13657,
       "url": "https://github.com/fastapi/fastapi/actions/runs/48517620405",
       "actual_failed": 1,
-      "failure_probability": 0.8566
+      "failure_probability": 0.8989
     },
     {
       "repo": "fastapi/fastapi",
@@ -3265,7 +3265,7 @@
       "deletions": 13657,
       "url": "https://github.com/fastapi/fastapi/actions/runs/48517626314",
       "actual_failed": 0,
-      "failure_probability": 0.5034
+      "failure_probability": 0.4836
     },
     {
       "repo": "prometheus/prometheus",
@@ -3280,7 +3280,7 @@
       "deletions": 220,
       "url": "https://github.com/prometheus/prometheus/actions/runs/48522260590",
       "actual_failed": 0,
-      "failure_probability": 0.1264
+      "failure_probability": 0.1347
     },
     {
       "repo": "vitejs/vite",
@@ -3295,7 +3295,7 @@
       "deletions": 27,
       "url": "https://github.com/vitejs/vite/actions/runs/48524621494",
       "actual_failed": 0,
-      "failure_probability": 0.1901
+      "failure_probability": 0.171
     },
     {
       "repo": "vitejs/vite",
@@ -3310,7 +3310,7 @@
       "deletions": 27,
       "url": "https://github.com/vitejs/vite/actions/runs/48524626670",
       "actual_failed": 0,
-      "failure_probability": 0.19
+      "failure_probability": 0.1723
     },
     {
       "repo": "vitejs/vite",
@@ -3325,7 +3325,7 @@
       "deletions": 13,
       "url": "https://github.com/vitejs/vite/actions/runs/48530179780",
       "actual_failed": 1,
-      "failure_probability": 0.6458
+      "failure_probability": 0.637
     },
     {
       "repo": "matplotlib/matplotlib",
@@ -3340,7 +3340,7 @@
       "deletions": 3,
       "url": "https://github.com/matplotlib/matplotlib/actions/runs/48533374107",
       "actual_failed": 0,
-      "failure_probability": 0.1548
+      "failure_probability": 0.1834
     },
     {
       "repo": "prometheus/prometheus",
@@ -3355,7 +3355,7 @@
       "deletions": 19,
       "url": "https://github.com/prometheus/prometheus/actions/runs/48534311354",
       "actual_failed": 1,
-      "failure_probability": 0.1915
+      "failure_probability": 0.1524
     },
     {
       "repo": "prometheus/prometheus",
@@ -3370,7 +3370,7 @@
       "deletions": 21,
       "url": "https://github.com/prometheus/prometheus/actions/runs/48534319238",
       "actual_failed": 0,
-      "failure_probability": 0.1679
+      "failure_probability": 0.1693
     },
     {
       "repo": "vitejs/vite",
@@ -3385,7 +3385,7 @@
       "deletions": 5888,
       "url": "https://github.com/vitejs/vite/actions/runs/48537737767",
       "actual_failed": 0,
-      "failure_probability": 0.3098
+      "failure_probability": 0.3022
     },
     {
       "repo": "vitejs/vite",
@@ -3400,7 +3400,7 @@
       "deletions": 5888,
       "url": "https://github.com/vitejs/vite/actions/runs/48537744403",
       "actual_failed": 0,
-      "failure_probability": 0.2987
+      "failure_probability": 0.2944
     },
     {
       "repo": "helm/helm",
@@ -3415,7 +3415,7 @@
       "deletions": 30,
       "url": "https://github.com/helm/helm/actions/runs/48538916281",
       "actual_failed": 0,
-      "failure_probability": 0.3422
+      "failure_probability": 0.2942
     },
     {
       "repo": "prometheus/prometheus",
@@ -3430,7 +3430,7 @@
       "deletions": 2,
       "url": "https://github.com/prometheus/prometheus/actions/runs/48540301492",
       "actual_failed": 0,
-      "failure_probability": 0.3345
+      "failure_probability": 0.2813
     },
     {
       "repo": "prometheus/prometheus",
@@ -3445,7 +3445,7 @@
       "deletions": 2,
       "url": "https://github.com/prometheus/prometheus/actions/runs/48540301692",
       "actual_failed": 0,
-      "failure_probability": 0.5705
+      "failure_probability": 0.6309
     },
     {
       "repo": "helm/helm",
@@ -3460,7 +3460,7 @@
       "deletions": 1,
       "url": "https://github.com/helm/helm/actions/runs/48544283598",
       "actual_failed": 1,
-      "failure_probability": 0.9275
+      "failure_probability": 0.9289
     },
     {
       "repo": "helm/helm",
@@ -3475,7 +3475,7 @@
       "deletions": 0,
       "url": "https://github.com/helm/helm/actions/runs/48544288241",
       "actual_failed": 0,
-      "failure_probability": 0.2415
+      "failure_probability": 0.2269
     },
     {
       "repo": "helm/helm",
@@ -3490,7 +3490,7 @@
       "deletions": 8,
       "url": "https://github.com/helm/helm/actions/runs/48544287511",
       "actual_failed": 0,
-      "failure_probability": 0.2281
+      "failure_probability": 0.2134
     },
     {
       "repo": "helm/helm",
@@ -3505,7 +3505,7 @@
       "deletions": 3,
       "url": "https://github.com/helm/helm/actions/runs/48544291542",
       "actual_failed": 0,
-      "failure_probability": 0.2289
+      "failure_probability": 0.2112
     },
     {
       "repo": "helm/helm",
@@ -3520,7 +3520,7 @@
       "deletions": 5,
       "url": "https://github.com/helm/helm/actions/runs/48544291838",
       "actual_failed": 0,
-      "failure_probability": 0.2481
+      "failure_probability": 0.2209
     },
     {
       "repo": "vitejs/vite",
@@ -3535,7 +3535,7 @@
       "deletions": 1,
       "url": "https://github.com/vitejs/vite/actions/runs/48549744636",
       "actual_failed": 0,
-      "failure_probability": 0.0392
+      "failure_probability": 0.0273
     },
     {
       "repo": "matplotlib/matplotlib",
@@ -3550,7 +3550,7 @@
       "deletions": 14,
       "url": "https://github.com/matplotlib/matplotlib/actions/runs/48553794459",
       "actual_failed": 0,
-      "failure_probability": 0.1041
+      "failure_probability": 0.0887
     },
     {
       "repo": "helm/helm",
@@ -3565,7 +3565,7 @@
       "deletions": 0,
       "url": "https://github.com/helm/helm/actions/runs/48560096509",
       "actual_failed": 1,
-      "failure_probability": 0.9074
+      "failure_probability": 0.9131
     },
     {
       "repo": "pandas-dev/pandas",
@@ -3580,7 +3580,7 @@
       "deletions": 7,
       "url": "https://github.com/pandas-dev/pandas/actions/runs/48560278176",
       "actual_failed": 0,
-      "failure_probability": 0.2118
+      "failure_probability": 0.2006
     },
     {
       "repo": "astral-sh/ruff",
@@ -3595,7 +3595,7 @@
       "deletions": 73,
       "url": "https://github.com/astral-sh/ruff/actions/runs/48567818521",
       "actual_failed": 0,
-      "failure_probability": 0.4355
+      "failure_probability": 0.3861
     },
     {
       "repo": "astral-sh/ruff",
@@ -3610,7 +3610,7 @@
       "deletions": 7,
       "url": "https://github.com/astral-sh/ruff/actions/runs/48570841224",
       "actual_failed": 0,
-      "failure_probability": 0.3319
+      "failure_probability": 0.2736
     },
     {
       "repo": "prometheus/prometheus",
@@ -3625,7 +3625,7 @@
       "deletions": 2,
       "url": "https://github.com/prometheus/prometheus/actions/runs/48574364560",
       "actual_failed": 0,
-      "failure_probability": 0.247
+      "failure_probability": 0.1944
     },
     {
       "repo": "strapi/strapi",
@@ -3640,7 +3640,7 @@
       "deletions": 19,
       "url": "https://github.com/strapi/strapi/actions/runs/48574662837",
       "actual_failed": 1,
-      "failure_probability": 0.9018
+      "failure_probability": 0.8954
     },
     {
       "repo": "strapi/strapi",
@@ -3655,7 +3655,7 @@
       "deletions": 19,
       "url": "https://github.com/strapi/strapi/actions/runs/48574663737",
       "actual_failed": 1,
-      "failure_probability": 0.9023
+      "failure_probability": 0.8953
     },
     {
       "repo": "strapi/strapi",
@@ -3670,7 +3670,7 @@
       "deletions": 36,
       "url": "https://github.com/strapi/strapi/actions/runs/48574666431",
       "actual_failed": 1,
-      "failure_probability": 0.8932
+      "failure_probability": 0.9054
     },
     {
       "repo": "strapi/strapi",
@@ -3685,7 +3685,7 @@
       "deletions": 19,
       "url": "https://github.com/strapi/strapi/actions/runs/48574664581",
       "actual_failed": 1,
-      "failure_probability": 0.9023
+      "failure_probability": 0.8953
     },
     {
       "repo": "strapi/strapi",
@@ -3700,7 +3700,7 @@
       "deletions": 16,
       "url": "https://github.com/strapi/strapi/actions/runs/48574836084",
       "actual_failed": 1,
-      "failure_probability": 0.9148
+      "failure_probability": 0.895
     },
     {
       "repo": "astral-sh/ruff",
@@ -3715,7 +3715,7 @@
       "deletions": 7,
       "url": "https://github.com/astral-sh/ruff/actions/runs/48576215745",
       "actual_failed": 0,
-      "failure_probability": 0.1662
+      "failure_probability": 0.1725
     },
     {
       "repo": "strapi/strapi",
@@ -3730,7 +3730,7 @@
       "deletions": 8,
       "url": "https://github.com/strapi/strapi/actions/runs/48576421487",
       "actual_failed": 1,
-      "failure_probability": 0.9185
+      "failure_probability": 0.9186
     },
     {
       "repo": "strapi/strapi",
@@ -3745,7 +3745,7 @@
       "deletions": 8,
       "url": "https://github.com/strapi/strapi/actions/runs/48576424268",
       "actual_failed": 1,
-      "failure_probability": 0.9178
+      "failure_probability": 0.9174
     },
     {
       "repo": "strapi/strapi",
@@ -3760,7 +3760,7 @@
       "deletions": 205,
       "url": "https://github.com/strapi/strapi/actions/runs/48577289928",
       "actual_failed": 1,
-      "failure_probability": 0.5245
+      "failure_probability": 0.5243
     },
     {
       "repo": "astral-sh/ruff",
@@ -3775,7 +3775,7 @@
       "deletions": 198,
       "url": "https://github.com/astral-sh/ruff/actions/runs/48577535250",
       "actual_failed": 0,
-      "failure_probability": 0.143
+      "failure_probability": 0.1084
     },
     {
       "repo": "strapi/strapi",
@@ -3790,7 +3790,7 @@
       "deletions": 21,
       "url": "https://github.com/strapi/strapi/actions/runs/48577553459",
       "actual_failed": 1,
-      "failure_probability": 0.8732
+      "failure_probability": 0.8783
     },
     {
       "repo": "strapi/strapi",
@@ -3805,7 +3805,7 @@
       "deletions": 21,
       "url": "https://github.com/strapi/strapi/actions/runs/48577556619",
       "actual_failed": 1,
-      "failure_probability": 0.9008
+      "failure_probability": 0.9087
     },
     {
       "repo": "pandas-dev/pandas",
@@ -3820,7 +3820,7 @@
       "deletions": 37,
       "url": "https://github.com/pandas-dev/pandas/actions/runs/48578308729",
       "actual_failed": 0,
-      "failure_probability": 0.2999
+      "failure_probability": 0.2505
     },
     {
       "repo": "strapi/strapi",
@@ -3835,7 +3835,7 @@
       "deletions": 2,
       "url": "https://github.com/strapi/strapi/actions/runs/48578383535",
       "actual_failed": 0,
-      "failure_probability": 0.2051
+      "failure_probability": 0.1698
     },
     {
       "repo": "strapi/strapi",
@@ -3850,7 +3850,7 @@
       "deletions": 1,
       "url": "https://github.com/strapi/strapi/actions/runs/48580593174",
       "actual_failed": 1,
-      "failure_probability": 0.9125
+      "failure_probability": 0.9011
     },
     {
       "repo": "strapi/strapi",
@@ -3865,7 +3865,7 @@
       "deletions": 7,
       "url": "https://github.com/strapi/strapi/actions/runs/48580716813",
       "actual_failed": 1,
-      "failure_probability": 0.5104
+      "failure_probability": 0.5465
     },
     {
       "repo": "astral-sh/ruff",
@@ -3880,7 +3880,7 @@
       "deletions": 1,
       "url": "https://github.com/astral-sh/ruff/actions/runs/48581576522",
       "actual_failed": 0,
-      "failure_probability": 0.0796
+      "failure_probability": 0.0645
     },
     {
       "repo": "strapi/strapi",
@@ -3895,7 +3895,7 @@
       "deletions": 3,
       "url": "https://github.com/strapi/strapi/actions/runs/48581805428",
       "actual_failed": 0,
-      "failure_probability": 0.1482
+      "failure_probability": 0.1519
     },
     {
       "repo": "vitejs/vite",
@@ -3910,7 +3910,7 @@
       "deletions": 1,
       "url": "https://github.com/vitejs/vite/actions/runs/48582512344",
       "actual_failed": 1,
-      "failure_probability": 0.6306
+      "failure_probability": 0.6517
     },
     {
       "repo": "astral-sh/ruff",
@@ -3925,7 +3925,7 @@
       "deletions": 5,
       "url": "https://github.com/astral-sh/ruff/actions/runs/48582956892",
       "actual_failed": 0,
-      "failure_probability": 0.1409
+      "failure_probability": 0.1417
     },
     {
       "repo": "strapi/strapi",
@@ -3940,7 +3940,7 @@
       "deletions": 2,
       "url": "https://github.com/strapi/strapi/actions/runs/48583581740",
       "actual_failed": 1,
-      "failure_probability": 0.7129
+      "failure_probability": 0.7437
     },
     {
       "repo": "astral-sh/ruff",
@@ -3955,7 +3955,7 @@
       "deletions": 5,
       "url": "https://github.com/astral-sh/ruff/actions/runs/48584535524",
       "actual_failed": 0,
-      "failure_probability": 0.032
+      "failure_probability": 0.0337
     },
     {
       "repo": "vitejs/vite",
@@ -3970,7 +3970,7 @@
       "deletions": 18,
       "url": "https://github.com/vitejs/vite/actions/runs/48585622453",
       "actual_failed": 1,
-      "failure_probability": 0.6932
+      "failure_probability": 0.7341
     },
     {
       "repo": "vitejs/vite",
@@ -3985,7 +3985,7 @@
       "deletions": 18,
       "url": "https://github.com/vitejs/vite/actions/runs/48585902596",
       "actual_failed": 0,
-      "failure_probability": 0.6776
+      "failure_probability": 0.7277
     },
     {
       "repo": "strapi/strapi",
@@ -4000,7 +4000,7 @@
       "deletions": 13,
       "url": "https://github.com/strapi/strapi/actions/runs/48586407589",
       "actual_failed": 1,
-      "failure_probability": 0.1751
+      "failure_probability": 0.1466
     },
     {
       "repo": "strapi/strapi",
@@ -4015,7 +4015,7 @@
       "deletions": 28,
       "url": "https://github.com/strapi/strapi/actions/runs/48589665616",
       "actual_failed": 1,
-      "failure_probability": 0.9047
+      "failure_probability": 0.8969
     },
     {
       "repo": "strapi/strapi",
@@ -4030,7 +4030,7 @@
       "deletions": 28,
       "url": "https://github.com/strapi/strapi/actions/runs/48589665612",
       "actual_failed": 0,
-      "failure_probability": 0.5695
+      "failure_probability": 0.5628
     },
     {
       "repo": "strapi/strapi",
@@ -4045,7 +4045,7 @@
       "deletions": 28,
       "url": "https://github.com/strapi/strapi/actions/runs/48589781425",
       "actual_failed": 1,
-      "failure_probability": 0.887
+      "failure_probability": 0.8851
     },
     {
       "repo": "strapi/strapi",
@@ -4060,7 +4060,7 @@
       "deletions": 28,
       "url": "https://github.com/strapi/strapi/actions/runs/48589847732",
       "actual_failed": 1,
-      "failure_probability": 0.914
+      "failure_probability": 0.9112
     },
     {
       "repo": "strapi/strapi",
@@ -4075,7 +4075,7 @@
       "deletions": 28,
       "url": "https://github.com/strapi/strapi/actions/runs/48589848229",
       "actual_failed": 1,
-      "failure_probability": 0.8878
+      "failure_probability": 0.8824
     },
     {
       "repo": "strapi/strapi",
@@ -4090,7 +4090,7 @@
       "deletions": 28,
       "url": "https://github.com/strapi/strapi/actions/runs/48589852684",
       "actual_failed": 1,
-      "failure_probability": 0.8969
+      "failure_probability": 0.8982
     },
     {
       "repo": "astral-sh/ruff",
@@ -4105,7 +4105,7 @@
       "deletions": 72,
       "url": "https://github.com/astral-sh/ruff/actions/runs/48589874946",
       "actual_failed": 0,
-      "failure_probability": 0.0727
+      "failure_probability": 0.1018
     },
     {
       "repo": "strapi/strapi",
@@ -4120,7 +4120,7 @@
       "deletions": 2,
       "url": "https://github.com/strapi/strapi/actions/runs/48592521325",
       "actual_failed": 1,
-      "failure_probability": 0.8985
+      "failure_probability": 0.9043
     },
     {
       "repo": "strapi/strapi",
@@ -4135,7 +4135,7 @@
       "deletions": 110,
       "url": "https://github.com/strapi/strapi/actions/runs/48592553323",
       "actual_failed": 1,
-      "failure_probability": 0.9105
+      "failure_probability": 0.9025
     },
     {
       "repo": "strapi/strapi",
@@ -4150,7 +4150,7 @@
       "deletions": 6,
       "url": "https://github.com/strapi/strapi/actions/runs/48592564884",
       "actual_failed": 1,
-      "failure_probability": 0.9081
+      "failure_probability": 0.9079
     },
     {
       "repo": "strapi/strapi",
@@ -4165,7 +4165,7 @@
       "deletions": 6,
       "url": "https://github.com/strapi/strapi/actions/runs/48592568710",
       "actual_failed": 1,
-      "failure_probability": 0.9081
+      "failure_probability": 0.9079
     },
     {
       "repo": "strapi/strapi",
@@ -4180,7 +4180,7 @@
       "deletions": 6,
       "url": "https://github.com/strapi/strapi/actions/runs/48592571357",
       "actual_failed": 1,
-      "failure_probability": 0.9081
+      "failure_probability": 0.9079
     },
     {
       "repo": "strapi/strapi",
@@ -4195,7 +4195,7 @@
       "deletions": 6,
       "url": "https://github.com/strapi/strapi/actions/runs/48592569987",
       "actual_failed": 1,
-      "failure_probability": 0.9081
+      "failure_probability": 0.9079
     },
     {
       "repo": "docker/cli",
@@ -4210,7 +4210,7 @@
       "deletions": 13,
       "url": "https://github.com/docker/cli/actions/runs/48593339963",
       "actual_failed": 0,
-      "failure_probability": 0.1412
+      "failure_probability": 0.1276
     },
     {
       "repo": "vitejs/vite",
@@ -4225,7 +4225,7 @@
       "deletions": 2156,
       "url": "https://github.com/vitejs/vite/actions/runs/48595344163",
       "actual_failed": 0,
-      "failure_probability": 0.4087
+      "failure_probability": 0.4599
     },
     {
       "repo": "prometheus/prometheus",
@@ -4240,7 +4240,7 @@
       "deletions": 10,
       "url": "https://github.com/prometheus/prometheus/actions/runs/48595975097",
       "actual_failed": 0,
-      "failure_probability": 0.2344
+      "failure_probability": 0.2244
     },
     {
       "repo": "prometheus/prometheus",
@@ -4255,7 +4255,7 @@
       "deletions": 351,
       "url": "https://github.com/prometheus/prometheus/actions/runs/48596334433",
       "actual_failed": 0,
-      "failure_probability": 0.1722
+      "failure_probability": 0.1688
     },
     {
       "repo": "strapi/strapi",
@@ -4270,7 +4270,7 @@
       "deletions": 110,
       "url": "https://github.com/strapi/strapi/actions/runs/48596831111",
       "actual_failed": 1,
-      "failure_probability": 0.9214
+      "failure_probability": 0.9026
     },
     {
       "repo": "strapi/strapi",
@@ -4285,7 +4285,7 @@
       "deletions": 110,
       "url": "https://github.com/strapi/strapi/actions/runs/48596834298",
       "actual_failed": 1,
-      "failure_probability": 0.9212
+      "failure_probability": 0.9026
     },
     {
       "repo": "strapi/strapi",
@@ -4300,7 +4300,7 @@
       "deletions": 6,
       "url": "https://github.com/strapi/strapi/actions/runs/48597978317",
       "actual_failed": 1,
-      "failure_probability": 0.8994
+      "failure_probability": 0.9022
     },
     {
       "repo": "strapi/strapi",
@@ -4315,7 +4315,7 @@
       "deletions": 114,
       "url": "https://github.com/strapi/strapi/actions/runs/48599140559",
       "actual_failed": 1,
-      "failure_probability": 0.9017
+      "failure_probability": 0.8967
     },
     {
       "repo": "strapi/strapi",
@@ -4330,7 +4330,7 @@
       "deletions": 114,
       "url": "https://github.com/strapi/strapi/actions/runs/48599209462",
       "actual_failed": 1,
-      "failure_probability": 0.891
+      "failure_probability": 0.8817
     },
     {
       "repo": "strapi/strapi",
@@ -4345,7 +4345,7 @@
       "deletions": 114,
       "url": "https://github.com/strapi/strapi/actions/runs/48599215051",
       "actual_failed": 1,
-      "failure_probability": 0.8882
+      "failure_probability": 0.8835
     },
     {
       "repo": "strapi/strapi",
@@ -4360,7 +4360,7 @@
       "deletions": 13,
       "url": "https://github.com/strapi/strapi/actions/runs/48599911265",
       "actual_failed": 1,
-      "failure_probability": 0.7045
+      "failure_probability": 0.6742
     },
     {
       "repo": "astral-sh/ruff",
@@ -4375,7 +4375,7 @@
       "deletions": 30,
       "url": "https://github.com/astral-sh/ruff/actions/runs/48600511710",
       "actual_failed": 0,
-      "failure_probability": 0.1367
+      "failure_probability": 0.0901
     },
     {
       "repo": "strapi/strapi",
@@ -4390,7 +4390,7 @@
       "deletions": 0,
       "url": "https://github.com/strapi/strapi/actions/runs/48601122071",
       "actual_failed": 1,
-      "failure_probability": 0.4498
+      "failure_probability": 0.4062
     },
     {
       "repo": "strapi/strapi",
@@ -4405,7 +4405,7 @@
       "deletions": 0,
       "url": "https://github.com/strapi/strapi/actions/runs/48601122123",
       "actual_failed": 0,
-      "failure_probability": 0.1962
+      "failure_probability": 0.1876
     },
     {
       "repo": "strapi/strapi",
@@ -4420,7 +4420,7 @@
       "deletions": 0,
       "url": "https://github.com/strapi/strapi/actions/runs/48601720469",
       "actual_failed": 1,
-      "failure_probability": 0.719
+      "failure_probability": 0.6924
     },
     {
       "repo": "astral-sh/ruff",
@@ -4435,7 +4435,7 @@
       "deletions": 72,
       "url": "https://github.com/astral-sh/ruff/actions/runs/48608520960",
       "actual_failed": 0,
-      "failure_probability": 0.0549
+      "failure_probability": 0.0543
     },
     {
       "repo": "fastapi/fastapi",
@@ -4450,7 +4450,7 @@
       "deletions": 1,
       "url": "https://github.com/fastapi/fastapi/actions/runs/48608971425",
       "actual_failed": 1,
-      "failure_probability": 0.9126
+      "failure_probability": 0.9206
     },
     {
       "repo": "astral-sh/ruff",
@@ -4465,7 +4465,7 @@
       "deletions": 63,
       "url": "https://github.com/astral-sh/ruff/actions/runs/48611479628",
       "actual_failed": 0,
-      "failure_probability": 0.0252
+      "failure_probability": 0.0166
     },
     {
       "repo": "strapi/strapi",
@@ -4480,7 +4480,7 @@
       "deletions": 0,
       "url": "https://github.com/strapi/strapi/actions/runs/48612649833",
       "actual_failed": 1,
-      "failure_probability": 0.8836
+      "failure_probability": 0.8952
     },
     {
       "repo": "strapi/strapi",
@@ -4495,7 +4495,7 @@
       "deletions": 0,
       "url": "https://github.com/strapi/strapi/actions/runs/48612772100",
       "actual_failed": 1,
-      "failure_probability": 0.8229
+      "failure_probability": 0.8342
     },
     {
       "repo": "astral-sh/ruff",
@@ -4510,7 +4510,7 @@
       "deletions": 63,
       "url": "https://github.com/astral-sh/ruff/actions/runs/48614120414",
       "actual_failed": 0,
-      "failure_probability": 0.1904
+      "failure_probability": 0.1954
     },
     {
       "repo": "pandas-dev/pandas",
@@ -4525,7 +4525,7 @@
       "deletions": 10,
       "url": "https://github.com/pandas-dev/pandas/actions/runs/48614865406",
       "actual_failed": 1,
-      "failure_probability": 0.0691
+      "failure_probability": 0.0644
     },
     {
       "repo": "pandas-dev/pandas",
@@ -4540,7 +4540,7 @@
       "deletions": 3,
       "url": "https://github.com/pandas-dev/pandas/actions/runs/48616177267",
       "actual_failed": 0,
-      "failure_probability": 0.1463
+      "failure_probability": 0.1638
     },
     {
       "repo": "strapi/strapi",
@@ -4555,7 +4555,7 @@
       "deletions": 132908,
       "url": "https://github.com/strapi/strapi/actions/runs/48620273339",
       "actual_failed": 1,
-      "failure_probability": 0.679
+      "failure_probability": 0.6618
     },
     {
       "repo": "matplotlib/matplotlib",
@@ -4570,7 +4570,7 @@
       "deletions": 0,
       "url": "https://github.com/matplotlib/matplotlib/actions/runs/48624330114",
       "actual_failed": 0,
-      "failure_probability": 0.3491
+      "failure_probability": 0.3712
     },
     {
       "repo": "strapi/strapi",
@@ -4585,7 +4585,7 @@
       "deletions": 3,
       "url": "https://github.com/strapi/strapi/actions/runs/48626387748",
       "actual_failed": 1,
-      "failure_probability": 0.6734
+      "failure_probability": 0.6933
     },
     {
       "repo": "strapi/strapi",
@@ -4600,7 +4600,7 @@
       "deletions": 3,
       "url": "https://github.com/strapi/strapi/actions/runs/48626427607",
       "actual_failed": 1,
-      "failure_probability": 0.7008
+      "failure_probability": 0.6716
     },
     {
       "repo": "strapi/strapi",
@@ -4615,7 +4615,7 @@
       "deletions": 0,
       "url": "https://github.com/strapi/strapi/actions/runs/48630646528",
       "actual_failed": 1,
-      "failure_probability": 0.6848
+      "failure_probability": 0.6781
     },
     {
       "repo": "matplotlib/matplotlib",
@@ -4630,7 +4630,7 @@
       "deletions": 1,
       "url": "https://github.com/matplotlib/matplotlib/actions/runs/48630766453",
       "actual_failed": 0,
-      "failure_probability": 0.0672
+      "failure_probability": 0.0744
     },
     {
       "repo": "matplotlib/matplotlib",
@@ -4645,7 +4645,7 @@
       "deletions": 1,
       "url": "https://github.com/matplotlib/matplotlib/actions/runs/48630769829",
       "actual_failed": 0,
-      "failure_probability": 0.0553
+      "failure_probability": 0.0615
     },
     {
       "repo": "astral-sh/ruff",
@@ -4660,7 +4660,7 @@
       "deletions": 1,
       "url": "https://github.com/astral-sh/ruff/actions/runs/48634074297",
       "actual_failed": 0,
-      "failure_probability": 0.1122
+      "failure_probability": 0.0801
     },
     {
       "repo": "matplotlib/matplotlib",
@@ -4675,7 +4675,7 @@
       "deletions": 5,
       "url": "https://github.com/matplotlib/matplotlib/actions/runs/48641378875",
       "actual_failed": 0,
-      "failure_probability": 0.4034
+      "failure_probability": 0.4074
     },
     {
       "repo": "matplotlib/matplotlib",
@@ -4690,7 +4690,7 @@
       "deletions": 5,
       "url": "https://github.com/matplotlib/matplotlib/actions/runs/48641378942",
       "actual_failed": 0,
-      "failure_probability": 0.1171
+      "failure_probability": 0.1526
     },
     {
       "repo": "matplotlib/matplotlib",
@@ -4705,7 +4705,7 @@
       "deletions": 4,
       "url": "https://github.com/matplotlib/matplotlib/actions/runs/48642919026",
       "actual_failed": 0,
-      "failure_probability": 0.4499
+      "failure_probability": 0.4451
     },
     {
       "repo": "strapi/strapi",
@@ -4720,7 +4720,7 @@
       "deletions": 157,
       "url": "https://github.com/strapi/strapi/actions/runs/48643082182",
       "actual_failed": 1,
-      "failure_probability": 0.7604
+      "failure_probability": 0.7387
     },
     {
       "repo": "matplotlib/matplotlib",
@@ -4735,7 +4735,7 @@
       "deletions": 101,
       "url": "https://github.com/matplotlib/matplotlib/actions/runs/48644871392",
       "actual_failed": 0,
-      "failure_probability": 0.4478
+      "failure_probability": 0.4501
     },
     {
       "repo": "matplotlib/matplotlib",
@@ -4750,7 +4750,7 @@
       "deletions": 101,
       "url": "https://github.com/matplotlib/matplotlib/actions/runs/48644876712",
       "actual_failed": 0,
-      "failure_probability": 0.4751
+      "failure_probability": 0.4803
     },
     {
       "repo": "astral-sh/ruff",
@@ -4765,7 +4765,7 @@
       "deletions": 166,
       "url": "https://github.com/astral-sh/ruff/actions/runs/48646002702",
       "actual_failed": 0,
-      "failure_probability": 0.0828
+      "failure_probability": 0.0977
     },
     {
       "repo": "matplotlib/matplotlib",
@@ -4780,7 +4780,7 @@
       "deletions": 32,
       "url": "https://github.com/matplotlib/matplotlib/actions/runs/48646179455",
       "actual_failed": 1,
-      "failure_probability": 0.1344
+      "failure_probability": 0.157
     },
     {
       "repo": "matplotlib/matplotlib",
@@ -4795,7 +4795,7 @@
       "deletions": 2,
       "url": "https://github.com/matplotlib/matplotlib/actions/runs/48646184570",
       "actual_failed": 0,
-      "failure_probability": 0.1657
+      "failure_probability": 0.1386
     },
     {
       "repo": "strapi/strapi",
@@ -4810,7 +4810,16 @@
       "deletions": 2,
       "url": "https://github.com/strapi/strapi/actions/runs/48649614184",
       "actual_failed": 1,
-      "failure_probability": 0.8239
+      "failure_probability": 0.7976
     }
+  ],
+  "findings": [
+    "- **Ranking holds up:** ROC-AUC is 0.85 on fresh runs vs 0.87 on the original test, so the model still separates failing from passing runs about as well.",
+    "- **Failure rate shifted:** 19.2% of fresh runs failed vs 10.1% in the original test. Raw PR-AUC rises with the failure rate, so compare lift: 3.4x now vs 5.5x before.",
+    "- **Alerts stay trustworthy:** at the unchanged threshold, precision is 62% (was 52%) and recall 58% (was 54%).",
+    "- **Repos it was trained on, months later:** ROC-AUC 0.84, PR-AUC 0.69 (2.5x lift), precision 64%, recall 60%.",
+    "- **Repos it has never seen:** ROC-AUC 0.84, PR-AUC 0.59 (4.8x lift), precision 59%, recall 52%.",
+    "- **Cold start:** scoring new repos from their very first run (no history yet) gives ROC-AUC 0.82 and PR-AUC 0.54; it improves once a few runs of history exist.",
+    "- **Honest caveat:** on fresh data the simple 'recent failure rate' rule (PR-AUC 0.69) matches or beats the model (0.65), while on the original test the model was ahead (0.56 vs 0.51). Most of the signal that transfers is recent workflow history; the commit-level patterns learned in early 2026 have drifted. That is the case the monitoring + retraining loop exists for; retraining on recent runs is the next thing to test."
   ]
 }

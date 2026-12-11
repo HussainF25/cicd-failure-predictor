@@ -507,3 +507,119 @@ def render_loop():
                      column_config={"link": st.column_config.LinkColumn("link", display_text="open")})
     st.caption("Locally: `python scripts/run_feedback_demo.py drifted_2026-05` (or `make demo-drift` against a running API "
                "to see the hot reload).")
+
+
+# ---------------------------------------------------------------- Unseen data (fresh GitHub runs)
+@st.cache_data(show_spinner=False)
+def load_external() -> dict | None:
+    """reports/external_eval.json, written by scripts/external_eval.py (baked into the image, no API calls)."""
+    p = ROOT / "reports" / "external_eval.json"
+    return json.loads(p.read_text()) if p.exists() else None
+
+
+def _bold(text: str) -> str:
+    """'**x** rest' -> '<b>x</b> rest', HTML-escaped."""
+    parts = html.escape(text).split("**")
+    return "".join(f"<b>{p}</b>" if i % 2 else p for i, p in enumerate(parts))
+
+
+def _newer_model_note(scored_version) -> str:
+    """If the retrain loop has since promoted a model trained on these runs, say so: re-scoring it here would leak."""
+    p = ROOT / "models" / "production" / "metadata.json"
+    cur = json.loads(p.read_text()).get("registry_version") if p.exists() else None
+    if cur is None or scored_version is None or cur == scored_version:
+        return ""
+    return (f"Production is now <b>v{cur}</b>, retrained with these fresh runs, so it is not re-scored on them "
+            "(that would be testing on training data); this tab shows how the model it replaced held up. ")
+
+
+def render_unseen():
+    st.markdown(CSS, unsafe_allow_html=True)
+    rep = load_external()
+    if not rep:
+        st.info("No external evaluation yet. Run `python scripts/external_eval.py evaluate "
+                "data/external_eval/fresh_runs_2026-11.csv.gz` to create reports/external_eval.json.")
+        return
+    o, t, g = rep["overall"], rep["original_test"], rep.get("by_group", {})
+    w0, w1 = rep["window"][0][:10], rep["window"][1][:10]
+    sec("How does the model do on data it has never seen?",
+        f"<b>{rep['n_collected']:,}</b> real GitHub Actions runs from <b>{w0}</b> to <b>{w1}</b>, collected from the "
+        "GitHub API months after the training data ends, scored by the unchanged production model "
+        f"(v{rep['model'].get('registry_version')}, threshold {rep['threshold']:.2f}). "
+        f"{_newer_model_note(rep['model'].get('registry_version'))}"
+        f"{len([r for r in rep['by_repo'] if r['group'] == 'seen'])} repos it was trained on (drift over time) and "
+        f"{len([r for r in rep['by_repo'] if r['group'] == 'unseen'])} repos it has never seen (generalisation).")
+    k = st.columns(4)
+    k[0].metric("Fresh runs scored", f"{o['n_runs']:,}", f"{o['base_rate']:.0%} failed (was {t['base_rate']:.0%})",
+                delta_color="off")
+    k[1].metric("ROC-AUC", f"{o['roc_auc']:.2f}", f"{o['roc_auc'] - t['roc_auc']:+.2f} vs original test")
+    k[2].metric("Precision (alerts that were real)", f"{o['precision']:.0%}", f"{o['precision'] - t['precision']:+.0%}")
+    k[3].metric("Recall (failures caught)", f"{o['recall']:.0%}", f"{o['recall'] - t['recall']:+.0%}")
+
+    rows = [("Original held-out test", t), ("Fresh: trained repos", g.get("seen", {})),
+            ("Fresh: never-seen repos", g.get("unseen", {})), ("Fresh: never-seen, cold start", rep["cold_start_unseen"])]
+    table = pd.DataFrame([{"data": n, "runs": m.get("n_runs"), "failure rate": m.get("base_rate"),
+                           "ROC-AUC": m.get("roc_auc"), "PR-AUC": m.get("pr_auc"),
+                           "PR-AUC lift": (m["pr_auc"] / m["base_rate"]) if m.get("pr_auc") and m.get("base_rate") else None,
+                           "precision": m.get("precision"), "recall": m.get("recall"),
+                           "baseline PR-AUC": m.get("baseline_pr_auc")} for n, m in rows if m])
+    c1, c2 = st.columns([3, 2], gap="large")
+    with c1:
+        long = table.melt(id_vars="data", value_vars=["ROC-AUC", "PR-AUC", "precision", "recall"], var_name="metric")
+        fig = px.bar(long, x="metric", y="value", color="data", barmode="group", text_auto=".2f",
+                     color_discrete_sequence=["#cbd5e1", "#4f46e5", "#10b981", "#a7f3d0"])
+        fig.update_layout(height=360, legend_title_text="", yaxis_range=[0, 1], margin=dict(l=10, r=10, t=10, b=10),
+                          legend=dict(orientation="h", y=-0.15), paper_bgcolor="rgba(0,0,0,0)",
+                          plot_bgcolor="rgba(0,0,0,0)", xaxis_title="", yaxis_title="")
+        st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+    with c2:
+        items = "".join(f"<li style='margin-bottom:6px'>{_bold(f.lstrip('- '))}</li>" for f in rep.get("findings", []))
+        st.markdown(f"<div class='note'><ul style='margin:0 0 0 18px;padding:0'>{items}</ul></div>",
+                    unsafe_allow_html=True)
+    st.dataframe(table.style.format({"failure rate": "{:.1%}", "ROC-AUC": "{:.3f}", "PR-AUC": "{:.3f}",
+                                     "PR-AUC lift": "{:.1f}x", "precision": "{:.2f}", "recall": "{:.2f}",
+                                     "baseline PR-AUC": "{:.3f}", "runs": "{:,.0f}"}, na_rep="n/a"),
+                 hide_index=True, width="stretch")
+    st.markdown("<div class='note'>PR-AUC lift = PR-AUC ÷ failure rate (random guessing = 1x); compare lift, not raw "
+                "PR-AUC, when failure rates differ. Baseline = the workflow's failure rate over its last 10 runs, no ML. "
+                "Cold start = new repos scored from their very first run, with no history yet.</div>",
+                unsafe_allow_html=True)
+
+    sec("Per repository")
+    per = pd.DataFrame(rep["by_repo"])
+    per["group"] = per["group"].map({"seen": "trained on", "unseen": "never seen"})
+    cols = [c for c in ["repo", "group", "n_runs", "base_rate", "roc_auc", "pr_auc", "precision", "recall"] if c in per]
+    st.dataframe(per[cols].sort_values(["group", "repo"]).rename(columns={"n_runs": "runs", "base_rate": "failure rate"}),
+                 hide_index=True, width="stretch",
+                 column_config={"failure rate": st.column_config.NumberColumn(format="percent"),
+                                **{c: st.column_config.NumberColumn(format="%.2f")
+                                   for c in ["roc_auc", "pr_auc", "precision", "recall"]}})
+
+    runs = pd.DataFrame(rep.get("sample_runs", []))
+    if len(runs):
+        sec("Scored runs (sample)", f"{len(runs)} of the fresh runs, half of them failures, with the model's verdict. "
+            "Click a link to open the real run on GitHub.")
+        runs["verdict"] = (runs["failure_probability"] >= rep["threshold"]).map({True: "FAIL", False: "PASS"})
+        runs["actual"] = runs["actual_failed"].map({1: "failed", 0: "passed"})
+        runs["correct"] = (runs["verdict"] == "FAIL") == (runs["actual_failed"] == 1)
+        f1, f2 = st.columns(2)
+        grp = f1.selectbox("Repos", ["all", "trained on", "never seen"], key="ext_grp")
+        out = f2.selectbox("Outcome", ["all", "failed", "passed", "model wrong"], key="ext_out")
+        view = runs
+        if grp != "all":
+            view = view[view["group"] == ("seen" if grp == "trained on" else "unseen")]
+        if out == "model wrong":
+            view = view[~view["correct"]]
+        elif out != "all":
+            view = view[view["actual"] == out]
+        show = [c for c in ["created_at", "repo", "workflow", "event", "commit_message", "failure_probability",
+                            "verdict", "actual", "url"] if c in view]
+        st.dataframe(view[show], hide_index=True, width="stretch",
+                     column_config={"failure_probability": st.column_config.ProgressColumn(
+                                        "P(fail)", min_value=0.0, max_value=1.0, format="%.2f"),
+                                    "url": st.column_config.LinkColumn("run", display_text="open")})
+    st.markdown(f"<div class='note'>Reproduce: <code>python scripts/external_eval.py evaluate "
+                f"data/external_eval/fresh_runs_2026-11.csv.gz --history data/external_eval/history_seed_2026-02.joblib</code>"
+                " · method and full numbers in "
+                f"<a href='{GH}/blob/main/reports/external_eval.md' target='_blank'>reports/external_eval.md</a>.</div>",
+                unsafe_allow_html=True)

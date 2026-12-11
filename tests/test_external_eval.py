@@ -42,3 +42,14 @@ def test_last_run_outcome_does_not_change_its_score(trained):
     b = ext.evaluate_runs(flipped, trained["bundle"], warmup=0.0)["_scored"]
     rid = fresh.loc[last, "run_id"]
     assert a.loc[a.run_id == rid, "proba"].item() == b.loc[b.run_id == rid, "proba"].item()
+
+
+def test_seed_history_newer_than_fresh_runs_is_rejected(raw):
+    import pytest
+    seed = HistoryStore.from_raw(raw)
+    fresh = _fresh()
+    ext.check_seed(seed, fresh, "seed")          # seed ends before the fresh runs: fine
+    late = fresh.copy()
+    late["created_at"] = "2020-01-01T00:00:00Z"   # fresh runs now start before the seed ends
+    with pytest.raises(SystemExit):
+        ext.check_seed(seed, late, "seed")
