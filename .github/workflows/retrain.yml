@@ -125,6 +125,12 @@ jobs:
           git config user.name "mlops-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BR"
           git add -u dvc.lock models/production reports
+          # publish the registry decisions and the latest weekly check for the dashboard (Models and Unseen data tabs)
+          mkdir -p reports/live_registry
+          cp reports/decisions.jsonl reports/feedback_loop/history.jsonl reports/live_registry/ 2>/dev/null || true
+          LATEST=$(ls -t reports/feedback_loop/*.json 2>/dev/null | head -1)
+          [ -z "$LATEST" ] || cp "$LATEST" reports/live_registry/latest_batch.json
+          git add reports/live_registry
           git commit -m "$TITLE" -m "Automated by the retrain workflow: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           git push origin "$BR"
           printf '\n---\nWorkflow run: %s\n\nMerging this PR runs CI and redeploys the API (Render) with the new model. Data is versioned by DVC (dvc.lock) in the `mlops-store` release.\n' \

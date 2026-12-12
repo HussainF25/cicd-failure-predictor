@@ -66,6 +66,42 @@ def load_jsonl(rel: str) -> list[dict]:
     return [json.loads(x) for x in p.read_text().splitlines() if x.strip()] if p.exists() else []
 
 
+LIVE = ROOT / "reports" / "live_registry"   # copied from the mlops-store by every retrain PR
+
+
+@st.cache_data(show_spinner=False)
+def production_meta() -> dict:
+    p = ROOT / "models" / "production" / "metadata.json"
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
+@st.cache_data(show_spinner=False)
+def current_comparison() -> pd.DataFrame:
+    """Model comparison of the training run that produced the production model (rewritten by every retrain PR).
+    Falls back to the recorded first run."""
+    p = ROOT / "reports" / "model_comparison.csv"
+    if p.exists():
+        return pd.read_csv(p)
+    return pd.DataFrame((load_json("lineage.json") or {}).get("stages", {}).get("model_comparison", []))
+
+
+@st.cache_data(show_spinner=False)
+def live_log(name: str) -> list[dict]:
+    p = LIVE / name
+    return [json.loads(x) for x in p.read_text().splitlines() if x.strip()] if p.exists() else []
+
+
+@st.cache_data(show_spinner=False)
+def live_json(name: str) -> dict | None:
+    p = LIVE / name
+    return json.loads(p.read_text()) if p.exists() else None
+
+
+def pretty(name: str) -> str:
+    return str(name).replace("_", " ").replace("baseline recent fail rate", "baseline (no ML)").title() \
+        .replace("Xgboost", "XGBoost").replace("Lightgbm", "LightGBM").replace("(No Ml)", "(no ML)")
+
+
 @st.cache_data(ttl=60, show_spinner=False)
 def gh_runs(workflow: str, n: int = 5) -> list[dict]:
     """Latest runs of a workflow from the public GitHub API (no token needed for a public repo)."""
@@ -111,7 +147,7 @@ def render_how(api, health: dict, model: dict | None, api_url: str):
     exp = load_json("experiments.json") or {}
     tests = load_json("tests.json") or {}
     ing = lin.get("ingest", {})
-    comp = pd.DataFrame(lin.get("stages", {}).get("model_comparison", []))
+    comp = current_comparison()
     st.markdown(flow([("Real problem", "failed CI runs waste time"), ("Data pipeline", "ingest · validate · version"),
                       ("ML model", "5 models compared"), ("Testing", f"{tests.get('total', '?')} automated tests"),
                       ("Deployment", "Docker · CI/CD · Render"), ("App + API", "this dashboard · FastAPI"),
@@ -137,8 +173,8 @@ def render_how(api, health: dict, model: dict | None, api_url: str):
          "🗂️ Data pipeline tab"),
         ("Model development",
          "A no-ML baseline rule and 4 ML models trained on the same time-based split and compared. "
-         + (f"Chosen: <b>{best['model'].replace('_', ' ')}</b>, best validation PR-AUC ({best['val_pr_auc']:.3f}) "
-            f"within the 50 ms latency budget." if best is not None else ""),
+         + (f"Live model: <b>{pretty(best['model'])}</b>, best validation PR-AUC ({best['val_pr_auc']:.3f}) "
+            f"in its latest training run, within the 50 ms latency budget." if best is not None else ""),
          "📊 Models & experiments tab"),
         ("Experiment & model tracking",
          f"MLflow tracks every run ({n_runs} runs recorded: parameters, metrics, data version) and the model registry "
@@ -257,12 +293,16 @@ def render_models(model: dict | None):
     st.markdown(CSS, unsafe_allow_html=True)
     lin = load_json("lineage.json") or {}
     exp = load_json("experiments.json") or {}
-    comp = pd.DataFrame(lin.get("stages", {}).get("model_comparison", []))
+    meta = production_meta()
+    comp = current_comparison()
     if len(comp):
-        sec("Model comparison (same data, time-based split)",
-            "Chosen on the <b>validation</b> slice; the test set (the newest 20%, never used to choose) is reported once.")
-        comp["label"] = comp["model"].str.replace("_", " ").str.replace("baseline recent fail rate",
-                                                                         "baseline (no ML)")
+        trained = str(meta.get("trained_at", ""))[:10]
+        sec("Model comparison: the training run behind the live model",
+            f"Trained {trained} on data version <code>{meta.get('data_version', '?')}</code>. Same data and time-based "
+            "split for every model; chosen on the <b>validation</b> slice, the test set (newest 20%, never used to "
+            "choose) is reported once. Updated automatically by every retrain that promotes a model.")
+        comp = comp.copy()
+        comp["label"] = comp["model"].map(pretty)
         long = comp.melt(id_vars="label", value_vars=["val_pr_auc", "pr_auc", "roc_auc", "f1"], var_name="metric")
         long["metric"] = long["metric"].map({"val_pr_auc": "PR-AUC (validation)", "pr_auc": "PR-AUC (test)",
                                              "roc_auc": "ROC-AUC (test)", "f1": "F1 (test)"})
@@ -279,13 +319,54 @@ def render_models(model: dict | None):
             f"({best['val_pr_auc']:.3f}) and answers in {best['latency_p95_ms']:.0f} ms (p95), inside the 50 ms budget. "
             f"On the unseen test set it reaches PR-AUC {best['pr_auc']:.3f} and ROC-AUC {best['roc_auc']:.3f}"
             + (f", against {base_pr:.3f} for the simple no-ML rule" if base_pr is not None else "")
-            + f" and {best['base_rate']:.2f} for random guessing. PR-AUC is the main metric because only about 1 run in "
-            "10 fails. The four ML models are close; Random Forest won narrowly on validation.</div>",
+            + f" and {best['base_rate']:.2f} for random guessing. PR-AUC is the main metric because failures are rare. "
+            "The ML models are close, so the winner can change between retrains; the promotion gate makes sure a new "
+            "winner only goes live if it beats the current model on the same latest data.</div>",
             unsafe_allow_html=True)
+        first = pd.DataFrame(lin.get("stages", {}).get("model_comparison", []))
+        if len(first):
+            f0 = first.sort_values("val_pr_auc", ascending=False).iloc[0]
+            if f0["model"] != best["model"]:
+                st.markdown(f"<div class='note'>The very first training run (data up to Feb 2026) picked "
+                            f"<b>{pretty(f0['model'])}</b> by the same rule; it is shown under "
+                            "<i>Recorded demo run</i> below.</div>", unsafe_allow_html=True)
         with st.expander("Full comparison table"):
             st.dataframe(comp.drop(columns=["label"]), hide_index=True, width="stretch")
-    sec("Model registry (MLflow)", "Every trained model gets a version; the promotion gate tags it promoted or "
-        "rejected. Recorded during the end-to-end run below (initial training, then the feedback loop).")
+
+    sec("Live model registry: every automated retrain",
+        "Each weekly retrain registers its candidate and the promotion gate decides. Copied from the MLflow "
+        "registry by every retrain pull request, so this table grows by itself.")
+    dec = live_log("decisions.jsonl")
+    if dec:
+        cur = meta.get("registry_version")
+        rows = [{"version": 1, "model": "Random Forest", "decision": "promoted", "why": "initial production model",
+                 "candidate test PR-AUC": None, "production PR-AUC (same data)": None, "date": "", "data version": ""}]
+        for d in dec:
+            rows.append({"version": d.get("candidate_version"), "model": pretty(d.get("candidate", "")),
+                         "decision": d.get("decision"), "why": d.get("reason"),
+                         "candidate test PR-AUC": d.get("candidate_metrics", {}).get("pr_auc"),
+                         "production PR-AUC (same data)": d.get("production_metrics", {}).get("pr_auc"),
+                         "date": str(d.get("timestamp", ""))[:10], "data version": d.get("data_version", "")})
+        reg = pd.DataFrame(rows)
+        reg["live now"] = reg["version"].map(lambda v: "✅" if v == cur else "")
+        st.dataframe(reg, hide_index=True, width="stretch",
+                     column_config={c: st.column_config.NumberColumn(format="%.3f")
+                                    for c in ["candidate test PR-AUC", "production PR-AUC (same data)"]})
+    else:
+        st.info("No automated retrain recorded yet.")
+    if model:
+        st.markdown(f"<div class='note'>The live API serves <b>v{model.get('registry_version')}</b> "
+                    f"({pretty(model.get('model_name', ''))}, MLflow run <code>{model.get('mlflow_run_id')}</code>, "
+                    f"data version <code>{model.get('data_version')}</code>).</div>", unsafe_allow_html=True)
+
+    st.markdown("<div class='sec'>Recorded demo run (clean start)</div><div class='note' style='margin:-6px 0 10px 0'>"
+                "A separate, reproducible recording made by <code>scripts/build_showcase.py</code> from a clean start: "
+                "the first training run, then the four feedback-loop batches shown on the Feedback loop tab. Its "
+                "version numbers are its own and differ from the live registry above.</div>", unsafe_allow_html=True)
+    first = pd.DataFrame(lin.get("stages", {}).get("model_comparison", []))
+    if len(first):
+        with st.expander("First training run: model comparison (data up to Feb 2026)"):
+            st.dataframe(first, hide_index=True, width="stretch")
     vers = pd.DataFrame(exp.get("versions", []))
     runs = {r["run_id"]: r for r in exp.get("runs", [])}
     if len(vers):
@@ -295,14 +376,10 @@ def render_models(model: dict | None):
         vers["gate"] = vers["tags"].map(lambda t: t.get("gate_decision", ""))
         vers["why"] = vers["tags"].map(lambda t: t.get("gate_reason", ""))
         vers["aliases"] = vers["aliases"].map(", ".join)
-        st.dataframe(vers[["version", "model", "gate", "why", "aliases", "test_pr_auc", "data_version", "created",
-                           "run_id"]], hide_index=True, width="stretch")
-    if model:
-        st.markdown(f"<div class='note'>The live API serves <b>v{model.get('registry_version')}</b> "
-                    f"({model.get('model_name', '').replace('_', ' ')}, MLflow run <code>{model.get('mlflow_run_id')}</code>, "
-                    f"data version <code>{model.get('data_version')}</code>), the model as it was before the recorded "
-                    "feedback-loop run, so every demo starts from the same known state.</div>", unsafe_allow_html=True)
-    sec("Experiment runs (MLflow)")
+        with st.expander("Recorded registry versions"):
+            st.dataframe(vers[["version", "model", "gate", "why", "aliases", "test_pr_auc", "data_version", "created",
+                               "run_id"]], hide_index=True, width="stretch")
+    sec("Experiment runs (MLflow, recorded demo run)")
     rr = []
     for r in exp.get("runs", []):
         m = r["metrics"]
@@ -539,8 +616,43 @@ def _newer_model_note(scored_version) -> str:
             "(that would be testing on training data); this tab shows how the model it replaced held up. ")
 
 
+def render_weekly_checks():
+    """The live model scored on each new weekly batch before any retraining: unseen data by construction."""
+    last = live_json("latest_batch.json")
+    hist = live_log("history.jsonl")
+    if not last and not hist:
+        return
+    sec("Latest weekly check: the live model on brand-new runs",
+        "Every Monday the retrain workflow collects new runs from GitHub and scores them with the model that is live "
+        "<b>before</b> any retraining, so the model has never seen them. Updated automatically by each retrain pull "
+        "request.")
+    if last and last.get("live_metrics"):
+        m, v = last["live_metrics"], last.get("validation", {})
+        k = st.columns(5)
+        k[0].metric("New runs", f"{v.get('rows', 0):,}", f"{m.get('base_rate', 0):.0%} failed", delta_color="off")
+        k[1].metric("ROC-AUC", f"{m['roc_auc']:.2f}")
+        k[2].metric("PR-AUC", f"{m['pr_auc']:.2f}")
+        k[3].metric("Precision", f"{m['precision']:.0%}")
+        k[4].metric("Recall", f"{m['recall']:.0%}")
+        st.markdown(f"<div class='note'>Batch <code>{html.escape(str(last.get('batch')))}</code> "
+                    f"({str(v.get('start', ''))[:10]} to {str(v.get('end', ''))[:10]}, {v.get('repos', '?')} repos), "
+                    f"scored by live model v{last.get('production_model')}. Outcome: "
+                    f"{html.escape(str(last.get('action', '')))}.</div>", unsafe_allow_html=True)
+    else:
+        st.markdown("<div class='note'>Scores for the next weekly batch appear here after the next retrain run.</div>",
+                    unsafe_allow_html=True)
+    if hist:
+        with st.expander(f"All automated runs ({len(hist)})"):
+            st.dataframe(pd.DataFrame([{"finished": str(h.get("finished_at", ""))[:16].replace("T", " "),
+                                        "batch": h.get("batch"), "retrain triggered": h.get("retrain_triggered"),
+                                        "why": "; ".join(h.get("trigger_reasons") or []), "result": h.get("action"),
+                                        "candidate version": h.get("candidate_version")} for h in reversed(hist)]),
+                         hide_index=True, width="stretch")
+
+
 def render_unseen():
     st.markdown(CSS, unsafe_allow_html=True)
+    render_weekly_checks()
     rep = load_external()
     if not rep:
         st.info("No external evaluation yet. Run `python scripts/external_eval.py evaluate "
@@ -548,7 +660,7 @@ def render_unseen():
         return
     o, t, g = rep["overall"], rep["original_test"], rep.get("by_group", {})
     w0, w1 = rep["window"][0][:10], rep["window"][1][:10]
-    sec("How does the model do on data it has never seen?",
+    sec(f"Deep evaluation on fresh GitHub runs (one-off, model v{rep['model'].get('registry_version')})",
         f"<b>{rep['n_collected']:,}</b> real GitHub Actions runs from <b>{w0}</b> to <b>{w1}</b>, collected from the "
         "GitHub API months after the training data ends, scored by the unchanged production model "
         f"(v{rep['model'].get('registry_version')}, threshold {rep['threshold']:.2f}). "
