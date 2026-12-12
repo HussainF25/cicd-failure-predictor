@@ -280,8 +280,17 @@ def render_models(model: dict | None):
             f"On the unseen test set it reaches PR-AUC {best['pr_auc']:.3f} and ROC-AUC {best['roc_auc']:.3f}"
             + (f", against {base_pr:.3f} for the simple no-ML rule" if base_pr is not None else "")
             + f" and {best['base_rate']:.2f} for random guessing. PR-AUC is the main metric because only about 1 run in "
-            "10 fails. The four ML models are close; Random Forest won narrowly on validation.</div>",
+            "10 fails. The four ML models are close; " + best["label"].title() + " won narrowly on validation.</div>",
             unsafe_allow_html=True)
+        live_name = (model or {}).get("model_name")
+        if live_name and live_name != best["model"]:
+            st.markdown(
+                f"<div class='note'><b>Why the live model is different:</b> this comparison is the <b>first training "
+                f"run</b> (data up to Feb 2026), where {best['label'].title()} won. The weekly retrain has since "
+                f"re-run the same comparison on newer data and, by the same rule (best validation PR-AUC), picked "
+                f"<b>{live_name.replace('_', ' ').title()}</b>; the promotion gate accepted it because it beat the "
+                f"model it replaced on the same latest data. That model, <b>v{model.get('registry_version')}</b>, is "
+                "what the live API serves (see the header).</div>", unsafe_allow_html=True)
         with st.expander("Full comparison table"):
             st.dataframe(comp.drop(columns=["label"]), hide_index=True, width="stretch")
     sec("Model registry (MLflow)", "Every trained model gets a version; the promotion gate tags it promoted or "
@@ -300,8 +309,9 @@ def render_models(model: dict | None):
     if model:
         st.markdown(f"<div class='note'>The live API serves <b>v{model.get('registry_version')}</b> "
                     f"({model.get('model_name', '').replace('_', ' ')}, MLflow run <code>{model.get('mlflow_run_id')}</code>, "
-                    f"data version <code>{model.get('data_version')}</code>), the model as it was before the recorded "
-                    "feedback-loop run, so every demo starts from the same known state.</div>", unsafe_allow_html=True)
+                    f"data version <code>{model.get('data_version')}</code>). The registry table above is the recorded showcase "
+                    "run (initial training, then the feedback-loop batches); the live registry is kept separately by "
+                    "the weekly retrain workflow, so version numbers there can differ.</div>", unsafe_allow_html=True)
     sec("Experiment runs (MLflow)")
     rr = []
     for r in exp.get("runs", []):
